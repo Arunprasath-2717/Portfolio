@@ -1,0 +1,21 @@
+/* Warm amber: editorial accent, not a new surface color. */
+:root{--warm-amber:#d89a2b;--amber-muted:#b97818;--amber-rule:#d89a2b44}
+.evidence-preview-shell :is(.studio-section-top,.journal-index)>span:first-child{color:var(--warm-amber)}
+.evidence-preview-shell :is(.studio-section-top,.studio-about-stats,.journal-case-hero .journal-index){border-color:var(--amber-rule)}
+.evidence-preview-shell :is(.studio-about-stats dd,.studio-education article>strong,.journal-case-facts dd){color:var(--warm-amber)}
+.evidence-preview-shell :is(.studio-about-stats small,.studio-education small){color:var(--amber-muted)}
+.evidence-preview-shell .studio-credentials li strong{color:var(--warm-amber)}
+.evidence-preview-shell .studio-skill-top span:first-child{color:var(--warm-amber)}
+.evidence-preview-shell .work-cover-index{color:var(--warm-amber);border-color:var(--amber-rule)}
+.evidence-preview-shell .work-gallery-stack{color:var(--warm-amber)}
+.evidence-preview-shell .work-gallery-stack span{border-color:var(--amber-rule)}
+.evidence-preview-shell .work-cover-link:hover{border-color:var(--amber-muted)}
+.evidence-preview-shell .work-gallery-copy h3 a:hover{color:var(--warm-amber)}
+.evidence-preview-shell .studio-email{color:var(--warm-amber);border-color:var(--amber-muted)}
+.evidence-preview-shell :is(.journal-case-architecture .journal-mono,.journal-build-list li>span,.journal-case-next>a>.journal-mono){color:var(--warm-amber)}
+.evidence-preview-shell :is(.journal-links,.studio-actions) a:not(.studio-primary):hover{color:var(--warm-amber);border-color:var(--amber-muted)}
+.evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :focus-visible{outline-color:var(--warm-amber)}
+#portfolio-opening .opening-kicker{color:var(--warm-amber)}
+#portfolio-opening .opening-divider{background:linear-gradient(90deg,transparent,var(--warm-amber),transparent)}
+#portfolio-opening .opening-edge{color:var(--amber-muted)}
+/* Retain the white hero name, dark cherry WebGL shader, CTA and petal artwork. */

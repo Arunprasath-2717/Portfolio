@@ -42,8 +42,9 @@ void main(){
  float pulse=.76+.24*sin(pane*.78+uTime*.15);
  float illumination=(.035+.965*side)*pulse;
  vec3 base=vec3(.033,.033,.039);
- vec3 red=vec3(.80,.008,.105)*stream+vec3(1.,.025,.12)*glint*.75;
- vec3 col=base+(red+vec3(.65,.52,.55)*chrome*.19)*illumination*(.68+.32*bulge);
+ vec3 red=vec3(.39,.018,.058)*stream+vec3(.48,.031,.082)*glint*.48;
+ red=min(red,vec3(.53,.046,.115));
+ vec3 col=base+(red+vec3(.61,.40,.17)*chrome*.19)*illumination*(.68+.32*bulge);
  col+=vec3(.13,.11,.12)*bevel*(.40+.60*side);
  col*=1.-shadow*.54;
  float grain=hash(gl_FragCoord.xy)-.5;
@@ -71,18 +72,20 @@ export default function LiquidMetal(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let raf=0,last=0,elapsed=0,visible=true,lost=false;
   const resize=()=>{const dpr=Math.min(devicePixelRatio,innerWidth<700?1:1.5);canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
-  const draw=(now:number)=>{raf=0;if(!visible||document.hidden||lost)return;
+  const blocked=()=>{const c=document.documentElement.classList;return (c.contains('portfolio-boot')&&!c.contains('portfolio-reveal'))||c.contains('sakura-project-active');};
+  const draw=(now:number)=>{raf=0;if(!visible||document.hidden||lost||blocked())return;
     const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!reduced.matches)elapsed+=dt;
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(time,reduced.matches?0:elapsed);gl.uniform1f(aspect,canvas.width/canvas.height);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);canvas.dataset.ready='true';canvas.dataset.time=elapsed.toFixed(3);
     if(!reduced.matches)raf=requestAnimationFrame(draw);
   };
-  const wake=()=>{cancelAnimationFrame(raf);last=0;if(visible&&!document.hidden&&!lost)raf=requestAnimationFrame(draw);};
+  const wake=()=>{cancelAnimationFrame(raf);last=0;if(visible&&!document.hidden&&!lost&&!blocked())raf=requestAnimationFrame(draw);};
+  const gate=new MutationObserver(wake);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   const ro=new ResizeObserver(()=>{resize();wake();});ro.observe(canvas);
   const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)wake();else cancelAnimationFrame(raf);});io.observe(canvas);
   const onLost=(e:Event)=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);delete canvas.dataset.ready;};
   canvas.addEventListener('webglcontextlost',onLost);document.addEventListener('visibilitychange',wake);reduced.addEventListener('change',wake);resize();wake();
-  return()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();canvas.removeEventListener('webglcontextlost',onLost);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener('change',wake);gl.deleteBuffer(vbo);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+  return()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();gate.disconnect();canvas.removeEventListener('webglcontextlost',onLost);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener('change',wake);gl.deleteBuffer(vbo);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
  },[]);
  return <div className="liquid-metal" aria-hidden="true"><div className="liquid-metal-fallback"/><canvas ref={ref}/><div className="liquid-metal-veil"/></div>;
 }

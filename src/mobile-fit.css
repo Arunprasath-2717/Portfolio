@@ -1,0 +1,84 @@
+/* Phone and tablet finishing pass. Desktop composition is unchanged. */
+@media(max-width:900px){
+ .evidence-preview-shell .quiet-nav{top:max(12px,env(safe-area-inset-top));}
+ .evidence-preview-shell .quiet-links{background:#080808;border-color:var(--amber-rule)}
+ .evidence-preview-shell .quiet-link{min-height:48px}
+ .evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) input:not([type=range]):not([type=checkbox]):not([type=radio]),
+ .evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :is(textarea,select){font-size:16px;max-width:100%;min-width:0}
+ .studio-section,.editorial-case .journal-section{min-width:0}
+ .editorial-case .journal-case-next>a>div>h2{min-width:0;overflow-wrap:anywhere;font-size:clamp(1.8rem,6vw,3.6rem)}
+ .editorial-case .journal-case-next>a>div>span{flex:0 0 auto;font-size:1.8rem}
+ .editorial-case .journal-case-next>a>div{gap:.65rem}
+ .journal-case-architecture>div,.journal-case-facts>div,.journal-decision-list article{min-width:0}
+ .standalone-project .journal-demo-body{min-width:0}
+ .standalone-project .demo{min-width:0;max-width:100%}
+ .standalone-project .demo :is(.demo-in,.demo-out,.claim-text,.claim-note,.chain-entry){min-width:0;overflow-wrap:anywhere}
+ .standalone-project .journal-case-stack{overflow-wrap:anywhere}
+ .studio-email{max-width:100%;overflow-wrap:anywhere}
+ .studio-archive .journal-filter button,.studio-actions a,.journal-links a{min-height:44px}
+ .studio-compose .form-acts{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ .evidence-preview-shell :is(.studio-content,.studio-footer) .studio-section{padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right));padding-block:clamp(2.6rem,9vw,4rem);scroll-margin-top:84px}
+ .chapter-home .elite-hero-stage{min-height:0}
+ .chapter-home .elite-hero{position:relative;height:auto;min-height:100svh;padding: max(6.3rem,calc(env(safe-area-inset-top) + 5rem)) max(18px,env(safe-area-inset-left),env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
+ .chapter-home .elite-hero .mv-hero-inner{flex:1;display:grid;place-items:center;width:100%;min-width:0}
+ .chapter-home .elite-hero .mv-hero-copy{width:100%;min-width:0;padding:1.1rem 0}
+ .chapter-home .elite-hero .recut-name{font-size:clamp(1.75rem,9.5vw,4.4rem);letter-spacing:-.045em;max-width:100%;line-height:1.12;white-space:nowrap}
+ .chapter-home .elite-hero .recut-description{font-size:1rem;line-height:1.55;margin-top:1rem;max-width:34ch}
+ .chapter-home .elite-hero .elite-specialty{font-size:clamp(.73rem,3.5vw,.95rem);letter-spacing:0;margin-top:1rem}
+ .chapter-home .elite-hero .recut-actions{gap:.65rem;margin-top:1.3rem}
+ .recut-actions a{min-height:48px}
+ .chapter-home .elite-hero .recut-footer{font-size:.65rem;gap:.45rem;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .recut-footer>span{overflow-wrap:normal}
+ .evidence-preview-shell .studio-about-layout h2{font-size:clamp(2.25rem,10vw,4rem);max-width:100%}
+ .evidence-preview-shell :is(.studio-content,.studio-footer) .studio-heading-row h2{font-size:clamp(2.1rem,9vw,3.6rem);overflow-wrap:anywhere}
+ .studio-heading-row>p{font-size:1rem;line-height:1.5}
+ .studio-section-top{font-size:.68rem;flex-wrap:wrap;gap:.35rem .8rem}
+ .studio-about-stats dd{font-size:clamp(1.85rem,8vw,3rem)}
+ .work-gallery-copy h3,.work-gallery-item-0 .work-gallery-copy h3{font-size:clamp(2rem,8vw,3.2rem)}
+ .work-gallery-copy>p:not(.studio-meta){font-size:1rem}
+ .gallery-evidence dd{font-size:clamp(1.18rem,5vw,1.6rem)}
+ .work-gallery-stack{font-size:.77rem}
+ .studio-actions{gap:.6rem .9rem}
+ .standalone-project .journal-section{padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .standalone-project .journal-case-hero h1{font-size:clamp(2.25rem,9.5vw,4.5rem);overflow-wrap:anywhere}
+ .standalone-project .journal-case-lede>p{font-size:1.35rem;line-height:1.35}
+ .standalone-project .journal-case-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:.25rem}
+ .standalone-project .journal-case-facts>div{padding:.8rem .55rem;border-bottom:1px solid var(--amber-rule)}
+ .standalone-project .journal-case-facts>div:nth-child(even){border-right:0}
+ .standalone-project .journal-case-facts dd{font-size:clamp(1rem,5vw,1.45rem)}
+ .standalone-nav{padding: max(.6rem,env(safe-area-inset-top)) max(.85rem,env(safe-area-inset-right)) .6rem max(.85rem,env(safe-area-inset-left))}
+ .standalone-nav>span{min-width:0;overflow-wrap:anywhere;text-align:center}
+ .standalone-nav>a{flex-shrink:0}
+ .standalone-footer{padding-bottom:max(.8rem,env(safe-area-inset-bottom))}
+ #portfolio-opening .opening-intro{width:100%;padding:0 max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #portfolio-opening .opening-title{font-size:clamp(2.65rem,13vw,6rem);line-height:1.22;white-space:nowrap}
+ #portfolio-opening .opening-kicker{font-size:clamp(.57rem,2.65vw,.8rem);letter-spacing:.075em}
+ #portfolio-opening .opening-sub{font-size:clamp(1.3rem,6vw,2.2rem)}
+ #portfolio-opening .opening-edge{bottom:max(1.3rem,env(safe-area-inset-bottom))}
+ .project-film-center{width:96%;padding-inline:8px}
+ .project-film-title{font-size:clamp(1.55rem,8.1vw,4.4rem);white-space:nowrap}
+ .project-film-tagline{white-space:normal;max-width:100%;line-height:1.3}
+}
+@media(max-width:360px){
+ .evidence-preview-shell .quiet-nav{max-width:calc(100% - 20px);gap:6px;padding-left:12px}
+ .chapter-home .elite-hero .recut-name{font-size:9.3vw}
+ .chapter-home .elite-hero .recut-actions a{font-size:.77rem;gap:.5rem}
+ .studio-availability{font-size:.78rem}
+ .standalone-nav{font-size:.67rem;gap:.45rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .chapter-home .elite-hero-stage{min-height:0}
+ .chapter-home .elite-hero{position:relative;height:auto;min-height:100svh;padding-top:5.3rem;padding-bottom:1rem}
+ .chapter-home .elite-hero .mv-hero-copy{padding:.6rem 0}
+ .chapter-home .elite-hero .recut-name{font-size:clamp(2rem,6.3vw,4.5rem);line-height:1.08}
+ .chapter-home .elite-hero .elite-specialty{margin:.5rem auto 0}
+ .chapter-home .elite-hero .recut-description{margin:.55rem auto 0;font-size:.9rem}
+ .chapter-home .elite-hero .recut-actions{margin:.65rem auto 0}
+ #portfolio-opening .opening-title{font-size:min(12vw,23svh);line-height:1.05;padding:0}
+ #portfolio-opening .opening-divider{margin:.7rem auto}
+ #portfolio-opening .opening-sub{font-size:clamp(1.15rem,4.8vh,1.8rem)}
+ .project-film-title{font-size:min(8.2vw,22svh)}
+ .project-film-tagline{font-size:clamp(1.2rem,5vh,1.8rem)}
+}

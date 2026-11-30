@@ -1,0 +1,29 @@
+/* Unified warm amber / dark cherry theme. Amber carries legible text; cherry is the deeper material accent. */
+:root{--warm-amber:#D89A2B;--amber-muted:#B97818;--amber-rule:#D89A2B48;--dark-cherry:#7A0C1E;--cherry-deep:#520713;--cherry-hover:#8F1528}
+.evidence-preview-shell{--e-accent:var(--dark-cherry);--hot:var(--dark-cherry);--dark-cherry:#7A0C1E}
+.studio-content,.studio-footer,.editorial-case{--s-red:var(--warm-amber);--j-accent:var(--warm-amber);--j-red:var(--dark-cherry);--s-line:var(--amber-rule);--j-rule:var(--amber-rule)}
+.evidence-preview-shell :is(.studio-section-top,.studio-meta,.journal-index,.journal-mono,.work-gallery-stack,.work-cover-index,.archive-result-count,.journal-case-stack>span,.studio-skill-top,.studio-about-purpose){color:var(--warm-amber)}
+.evidence-preview-shell :is(.studio-about-stats dd,.gallery-evidence dd,.studio-education article>strong,.studio-credentials li strong,.archive-total,.journal-case-facts dd){color:var(--warm-amber)}
+.evidence-preview-shell :is(.studio-focus,.studio-education){border-color:var(--amber-rule);border-top-color:var(--dark-cherry)}
+.evidence-preview-shell .studio-focus h3 em{color:var(--warm-amber)}
+.evidence-preview-shell :is(.studio-credentials ul,.studio-skill-grid,.work-gallery-item,.gallery-evidence,.studio-experience article,.studio-events article,.studio-compose,.journal-case-architecture,.journal-case-next,.journal-case-facts,.journal-case-experiment,.standalone-nav,.standalone-footer){border-color:var(--amber-rule)}
+.evidence-preview-shell :is(.studio-skill-grid,.studio-credentials ul){background:var(--amber-rule)}
+.evidence-preview-shell .work-cover-link{border-color:var(--amber-rule)}
+.evidence-preview-shell :is(.work-cover-open,.work-cover-index){color:var(--warm-amber);border-color:var(--amber-rule)}
+.evidence-preview-shell .work-cover-link:hover .work-cover-open{background:var(--dark-cherry);color:white}
+.evidence-preview-shell .studio-content .studio-primary,.evidence-preview-shell .studio-compose .form-acts .btn--ink,.evidence-preview-shell .studio-lab .journal-run,.chapter-home .elite-hero .recut-work{background:var(--dark-cherry);border-color:var(--cherry-hover);color:#fff}
+.evidence-preview-shell .studio-content .studio-primary:hover,.evidence-preview-shell .studio-compose .form-acts .btn--ink:hover,.chapter-home .elite-hero .recut-work:hover{background:var(--cherry-hover);border-color:var(--warm-amber);color:#fff;box-shadow:none}
+.evidence-preview-shell .studio-archive .journal-filter button[aria-pressed=true],.evidence-preview-shell .studio-lab .journal-options button[aria-pressed=true]{background:var(--cherry-deep);border-color:var(--warm-amber);color:#fff}
+.evidence-preview-shell .studio-availability i{background:var(--dark-cherry);outline:1px solid var(--warm-amber)}
+.evidence-preview-shell .studio-contact h2,.evidence-preview-shell .studio-email{color:var(--warm-amber)}
+.evidence-preview-shell .quiet-brand span{color:var(--warm-amber)}
+.evidence-preview-shell .quiet-selector::after{background:var(--dark-cherry);box-shadow:0 0 0 1px var(--warm-amber)}
+.evidence-preview-shell .quiet-nav{border-color:var(--amber-rule)}
+.chapter-home .elite-hero .elite-specialty span,.chapter-home .elite-hero .recut-contact:hover,.chapter-home .elite-hero .recut-footer .recut-scroll:hover{color:var(--warm-amber)}
+.chapter-home .elite-hero .recut-footer{border-color:var(--amber-rule)}
+#portfolio-opening .opening-mark b,#portfolio-opening .opening-title span{color:var(--dark-cherry);text-shadow:none}
+#portfolio-opening .opening-track i{background:var(--dark-cherry)}
+#portfolio-opening .opening-kicker,#portfolio-opening .opening-sub,#portfolio-opening .opening-edge,#portfolio-opening .opening-status,.project-film-kicker,.project-film-tagline,.project-film-top{color:var(--warm-amber)}
+#portfolio-opening .opening-divider{background:linear-gradient(90deg,transparent,var(--warm-amber),transparent)}
+.project-film-rule i{background:var(--dark-cherry)}
+.evidence-preview-shell :focus-visible{outline-color:var(--warm-amber)}

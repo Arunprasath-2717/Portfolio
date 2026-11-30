@@ -1,16 +1,16 @@
 /* Route interlude: cover, title, then open the destination. */
 .route-content{display:contents}
 .project-film{position:fixed;inset:0;z-index:10000;isolation:isolate;display:grid;place-items:center;overflow:hidden;overscroll-behavior:contain;touch-action:none;background:#08090b;color:#f2f4f3;font-family:'Plus Jakarta Sans Variable',sans-serif;animation:project-film-cover .42s cubic-bezier(.76,0,.24,1) both}
-.project-film-frame{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 85%,#d2042d24,transparent 65%),linear-gradient(155deg,#151015,#08090b 48%);pointer-events:none}
+.project-film-frame{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 85%,#7a0c1e24,transparent 65%),linear-gradient(155deg,#151015,#08090b 48%);pointer-events:none}
 .project-film-top{position:absolute;top:clamp(1.5rem,5vw,4rem);left:clamp(1.5rem,5vw,4rem);right:clamp(1.5rem,5vw,4rem);display:flex;justify-content:space-between;gap:1rem;color:#b9bbc4;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;animation:project-film-small .45s .32s both}
 .project-film-center{width:min(92%,1200px);text-align:center;padding:1rem}
 .project-film-mask{overflow:hidden}
 .project-film-kicker{font-size:.75rem;letter-spacing:.15em;color:#c3c4cc;font-weight:600;animation:project-film-type .5s .27s cubic-bezier(.16,1,.3,1) both}
-.project-film-kicker span{color:#ff899a}
+.project-film-kicker span{color:#d89a2b}
 .project-film-title{font:700 clamp(3rem,10vw,10rem)/1.04 'Space Grotesk Variable',sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere;padding:.1em 0 .14em;animation:project-film-type .56s .32s cubic-bezier(.16,1,.3,1) both}
 .project-film-tagline{font-size:clamp(.9rem,1.6vw,1.35rem);color:#c7c8d0;line-height:1.5;animation:project-film-type .48s .45s cubic-bezier(.16,1,.3,1) both}
 .project-film-rule{width:min(200px,55%);height:1px;background:#ffffff25;margin:1.7rem auto 0;overflow:hidden}
-.project-film-rule i{display:block;background:#d2042d;width:100%;height:100%;transform-origin:left;animation:project-film-rule .58s .35s cubic-bezier(.16,1,.3,1) both}
+.project-film-rule i{display:block;background:#7a0c1e;width:100%;height:100%;transform-origin:left;animation:project-film-rule .58s .35s cubic-bezier(.16,1,.3,1) both}
 .project-film--exit{animation:project-film-open .62s cubic-bezier(.65,0,.25,1) both}
 .project-film--exit .project-film-center,.project-film--exit .project-film-top{animation:project-film-fade .27s ease both}
 @keyframes project-film-cover{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}

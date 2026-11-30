@@ -60,6 +60,46 @@ export type Flagship = {
 
 export const FLAGSHIPS: Flagship[] = [
   {
+    slug: 'verifai',
+    code: 'VRFY',
+    name: 'VerifAI',
+    ink: 'amber',
+    tagline: 'Fact-checking engine for LLM answers',
+    intake: 'Answers from ChatGPT, Claude, Gemini, DeepSeek, Perplexity',
+    decides: 'Per-claim verdicts with an audit trail',
+    stack: ['Python', 'FastAPI', 'BM25', 'Chrome MV3', 'Pytest', 'Ruff', 'Mypy'],
+    repo: 'https://github.com/Arunprasath-2717/VerifAI',
+    year: '2026',
+    problem:
+      'LLM answers mix true and invented statements in the same paragraph, and a single "this looks wrong" flag is useless. VerifAI splits an answer into claims and checks each one against evidence.',
+    built: [
+      'A five-stage pipeline: claim extraction, taxonomy classification, evidence retrieval, a multi-judge engine, and a decision engine that arbitrates a consensus verdict.',
+      'Retrieval that searches a private knowledge base first and only then cascades to live web evidence.',
+      'A Chrome Manifest V3 extension that intercepts responses on the major chat platforms, plus a CLI and a REST API.',
+      'Hardening: SSRF validation on every ingested URL and prompt-injection text treated as untrusted data rather than instructions.',
+    ],
+    decisions: [
+      {
+        title: 'Independent judges',
+        body: 'A rule-based judge and a semantic judge score each claim separately; the decision engine only agrees when the evidence does.',
+      },
+      {
+        title: 'Works offline',
+        body: 'Local BM25 and fallback retrievers keep verification running when third-party search APIs are unreachable.',
+      },
+      {
+        title: 'CI as a gate',
+        body: 'Ruff, Mypy, and Pytest run in GitHub Actions on every push to the backend.',
+      },
+    ],
+    facts: [
+      { k: 'Pipeline stages', v: '5' },
+      { k: 'Platforms read', v: '5' },
+      { k: 'Fallback', v: 'local BM25' },
+      { k: 'Client', v: 'Chrome MV3' },
+    ],
+  },
+  {
     slug: 'atlox-ai',
     code: 'ATLX',
     name: 'Atlox AI',
@@ -98,46 +138,6 @@ export const FLAGSHIPS: Flagship[] = [
       { k: 'Data APIs', v: '8' },
       { k: 'RSS feeds', v: '18+' },
       { k: 'Dedup threshold', v: 'cos > 0.95' },
-    ],
-  },
-  {
-    slug: 'verifai',
-    code: 'VRFY',
-    name: 'VerifAI',
-    ink: 'amber',
-    tagline: 'Fact-checking engine for LLM answers',
-    intake: 'Answers from ChatGPT, Claude, Gemini, DeepSeek, Perplexity',
-    decides: 'Per-claim verdicts with an audit trail',
-    stack: ['Python', 'FastAPI', 'BM25', 'Chrome MV3', 'Pytest', 'Ruff', 'Mypy'],
-    repo: 'https://github.com/Arunprasath-2717/VerifAI',
-    year: '2026',
-    problem:
-      'LLM answers mix true and invented statements in the same paragraph, and a single "this looks wrong" flag is useless. VerifAI splits an answer into claims and checks each one against evidence.',
-    built: [
-      'A five-stage pipeline: claim extraction, taxonomy classification, evidence retrieval, a multi-judge engine, and a decision engine that arbitrates a consensus verdict.',
-      'Retrieval that searches a private knowledge base first and only then cascades to live web evidence.',
-      'A Chrome Manifest V3 extension that intercepts responses on the major chat platforms, plus a CLI and a REST API.',
-      'Hardening: SSRF validation on every ingested URL and prompt-injection text treated as untrusted data rather than instructions.',
-    ],
-    decisions: [
-      {
-        title: 'Independent judges',
-        body: 'A rule-based judge and a semantic judge score each claim separately; the decision engine only agrees when the evidence does.',
-      },
-      {
-        title: 'Works offline',
-        body: 'Local BM25 and fallback retrievers keep verification running when third-party search APIs are unreachable.',
-      },
-      {
-        title: 'CI as a gate',
-        body: 'Ruff, Mypy, and Pytest run in GitHub Actions on every push to the backend.',
-      },
-    ],
-    facts: [
-      { k: 'Pipeline stages', v: '5' },
-      { k: 'Platforms read', v: '5' },
-      { k: 'Fallback', v: 'local BM25' },
-      { k: 'Client', v: 'Chrome MV3' },
     ],
   },
   {
@@ -274,6 +274,7 @@ export const RAIL: RailItem[] = [
 
 export const CERTS: Field[] = [
   { k: 'NPTEL', v: 'Python for Data Science' },
+  { k: 'NPTEL', v: 'Cloud Computing' },
   { k: 'Udemy', v: 'JavaScript (ES6+)' },
   { k: 'IBM / Cognizant', v: 'Prompt Engineering' },
   { k: 'Coursera', v: 'Excel Skills for Business' },

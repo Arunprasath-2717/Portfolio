@@ -15,7 +15,7 @@ export default function CaseStudy({project:f}:{project:Flagship}){
     <h1 id="case-h">{f.name}</h1>
     <div className="journal-case-lede"><p>{f.tagline}</p><div><p>{f.problem}</p><div className="journal-links"><Link to={f.repo}>Source code ↗</Link>{f.live&&<Link to={f.live}>Live project ↗</Link>}</div></div></div>
    </header>
-   <figure className="standalone-project-cover"><img src={'/project-covers/'+f.slug+'.svg'} alt={f.name+' conceptual project illustration'} width="1200" height="720"/><figcaption>Conceptual project illustration</figcaption></figure>
+   <figure className="standalone-project-cover"><img src={'/project-covers/'+f.slug+'.webp'} alt={f.name+' application interface screenshot'} width="1424" height="900"/><figcaption>{f.slug==='cadastravision'?'Actual frontend screenshot — local build':'Actual interface screenshot — public deployment'} · Displayed UI values are not independently verified metrics.</figcaption></figure>
    <div className="journal-case-architecture" aria-label="System overview">
     <div><span className="journal-mono">01 / INPUT</span><p>{f.intake}</p></div>
     <div><span className="journal-mono">02 / PROCESS</span><p>{f.built[0]}</p></div>

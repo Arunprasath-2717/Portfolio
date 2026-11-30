@@ -2,21 +2,21 @@
 
 Personal engineering portfolio focused on backend engineering, MLOps, DevOps and applied AI.
 
-**Live preview:** [Explore the portfolio](https://cheaper-mixing-everything-significance.trycloudflare.com/) (temporary Cloudflare tunnel; available while the preview host is running).
+**Portfolio:** [arunprasath.me](https://arunprasath.me/) · [Development preview](https://cheaper-mixing-everything-significance.trycloudflare.com/) (temporary tunnel; requires the preview host to be running).
 
 ## Featured projects
 
 | Project | Focus | Case study |
 | --- | --- | --- |
-| Atlox AI | Real-time global news intelligence | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/atlox-ai.html) |
-| VerifAI | Evidence-backed LLM claim verification | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/verifai.html) |
-| CadastraVision | Geospatial land records and auditable edits | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/cadastravision.html) |
+| VerifAI | Evidence-backed LLM claim verification | [Explore](https://arunprasath.me/work/verifai.html) |
+| Atlox AI | Real-time global news intelligence | [Explore](https://arunprasath.me/work/atlox-ai.html) |
+| CadastraVision | Geospatial land records and auditable edits | [Explore](https://arunprasath.me/work/cadastravision.html) |
 
-The homepage features original SVG project illustrations. Detailed architecture, engineering decisions and illustrative interactive demos are available on separate HTML case-study pages.
+The homepage features actual project interface screenshots (VerifAI and Atlox AI from live deployments, CadastraVision from a local frontend build). Detailed architecture, engineering decisions and illustrative interactive demos are available on separate HTML case-study pages.
 
 ## Technology
 
-React 19, TypeScript, Vite, WebGL/GLSL, GSAP and Lenis. The interface uses an animated metallic hero, responsive layouts, cinematic project transitions and reduced-motion support. The production build prerenders HTML with page metadata and canonical URLs.
+React 19, TypeScript, Vite, WebGL/GLSL, Canvas 2D, GSAP and Lenis. The interface uses a dark-cherry metallic hero, warm amber accents, a mandatory cinematic loader, layered real-time red leaf animation, locally hosted fonts, responsive layouts and reduced-motion support. The production build prerenders HTML with page metadata and canonical URLs.
 
 ## Local development
 
@@ -38,7 +38,9 @@ The development server defaults to port 5173; production preview defaults to por
 - `src/pages/` — homepage, project gallery and standalone case-study layouts.
 - `src/components/` — WebGL hero, navigation, typography and motion.
 - `src/demos/` — illustrative, browser-side project demonstrations.
-- `public/project-covers/` — original project artwork.
+- `public/project-covers/` — optimized screenshots of actual project interfaces.
+- `src/lib/petalStorm.ts` — real-time, two-layer leaf rendering.
+- `src/mobile-fit.css` — responsive layout, safe-area handling and touch-friendly controls.
 - `scripts/prerender.mjs` — static HTML generation and SEO metadata.
 
 ## Deployment

@@ -1,0 +1,89 @@
+/* Mandatory first-paint gate and original red sakura sequence. */
+#portfolio-opening{--sakura:#7a0c1e;font-family:'Space Grotesk Variable',Arial,sans-serif!important}
+#portfolio-opening .opening-intro{position:relative;z-index:2;text-align:center;width:min(92vw,1300px);padding:1.25rem}
+#portfolio-opening .opening-intro p{margin:0}
+#portfolio-opening .opening-kicker{font-size:clamp(.64rem,1.05vw,.83rem);letter-spacing:.16em;text-transform:uppercase;color:#bcbcbc}
+#portfolio-opening .opening-title{font-weight:700;letter-spacing:-.065em;font-size:clamp(2.1rem,8vw,8rem);line-height:1.04;margin:1rem auto;max-width:100%;color:#f2f4f3}
+#portfolio-opening .opening-title span{color:#7a0c1e}
+#portfolio-opening .opening-sub{font-size:clamp(.72rem,1.1vw,.93rem);color:#bcbcbc;letter-spacing:.04em}
+#portfolio-opening .opening-divider{height:1px;width:min(160px,50%);background:#7a0c1e;margin:1.35rem auto;transform-origin:center}
+#portfolio-opening .opening-edge{position:absolute;bottom:clamp(1.5rem,4vw,3.5rem);left:clamp(1.5rem,4vw,3.5rem);right:clamp(1.5rem,4vw,3.5rem);justify-content:space-between;gap:1rem;font-size:.68rem;letter-spacing:.1em;color:#858585;text-transform:uppercase}
+#portfolio-opening[data-phase=intro] .opening-loader,#portfolio-opening[data-phase=reveal] .opening-loader{display:none}
+#portfolio-opening[data-phase=intro] .opening-intro,#portfolio-opening[data-phase=reveal] .opening-intro{display:block;animation:opening-title-in .85s cubic-bezier(.16,1,.3,1) both}
+#portfolio-opening[data-phase=intro] .opening-edge,#portfolio-opening[data-phase=reveal] .opening-edge{display:flex}
+#portfolio-opening[data-phase=intro] .opening-petals,#portfolio-opening[data-phase=reveal] .opening-petals{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* Wind-driven petals, three depth planes and varied asymmetric silhouettes. */
+.opening-petal{position:absolute;left:var(--x);top:0;width:var(--size);height:var(--size);background:var(--petal-image,url('/sakura-petal.svg?v=dark-cherry-4')) center/contain no-repeat;opacity:var(--alpha);will-change:transform;animation:opening-petal-storm var(--duration) var(--delay) linear infinite;transform-origin:42% 65%;backface-visibility:visible}
+.petal-shape-2{--petal-image:url('/sakura-petal-2.svg?v=dark-cherry-4')}
+.petal-shape-3{--petal-image:url('/sakura-petal-3.svg?v=dark-cherry-4')}
+.petal-far{z-index:0;filter:blur(.65px)}
+.petal-mid{z-index:1}
+.petal-near{z-index:3;filter:blur(.35px)}
+@keyframes opening-petal-storm{
+ 0%{transform:translate3d(0,-16vh,0) rotate(var(--rot)) rotateY(20deg)}
+ 22%{transform:translate3d(calc(var(--drift)*.16),13vh,0) rotate(calc(var(--rot) + var(--spin)*.19)) rotateY(95deg)}
+ 42%{transform:translate3d(calc(var(--drift)*.48 + var(--sway)),36vh,0) rotate(calc(var(--rot) + var(--spin)*.46)) rotateY(210deg)}
+ 64%{transform:translate3d(calc(var(--drift)*.72),58vh,0) rotate(calc(var(--rot) + var(--spin)*.64)) rotateY(290deg)}
+ 82%{transform:translate3d(calc(var(--drift)*.84 - var(--sway)),82vh,0) rotate(calc(var(--rot) + var(--spin)*.88)) rotateY(390deg)}
+ 100%{transform:translate3d(var(--drift),114vh,0) rotate(calc(var(--rot) + var(--spin))) rotateY(505deg)}
+}
+@keyframes opening-title-in{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#portfolio-opening[data-phase=reveal]{animation:opening-iris .95s cubic-bezier(.7,0,.2,1) both}
+#portfolio-opening[data-phase=reveal] .opening-intro{animation:opening-title-out .35s ease both}
+@keyframes opening-title-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes opening-iris{0%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:1}}
+@media(max-width:600px){#portfolio-opening .opening-title{font-size:clamp(2rem,9vw,4rem)}#portfolio-opening .opening-edge{font-size:.56rem}.opening-petal.petal-desktop-only{display:none}}
+@media(prefers-reduced-motion:reduce){#portfolio-opening .opening-petal{animation:none;transform:translateY(var(--static-y)) rotate(var(--rot))}#portfolio-opening[data-phase=intro] .opening-intro,#portfolio-opening[data-phase=reveal],#portfolio-opening[data-phase=reveal] .opening-intro{animation:none!important}}
+/* Black surfaces; cherry red remains an accent, not a page fill. */
+.evidence-preview-shell{background:#000}
+.studio-content,.studio-footer,.editorial-case{--s-bg:#000;--s-panel:#000;--j-bg:#000;background:#000!important}
+.evidence-preview-shell :is(.studio-focus,.studio-skill-group,.studio-education,.studio-contact,.studio-compose,.studio-project-stage,.work-cover-link,.journal-build-list li,.journal-case-architecture,.journal-case-facts,.standalone-trace .journal-experiment,.journal-headline-pair>div,.standalone-nav,.standalone-footer,.standalone-project){background:#000}
+.evidence-preview-shell .editorial-case .journal-case-experiment{background:#000;--e-paper:#000;--e-panel:#000}
+.evidence-preview-shell :is(.studio-project-demo,.journal-case-experiment) .demo :is(.demo-out,.claim,.chain-row,.chain-entry){background:#000}
+.evidence-preview-shell :is(.studio-project-demo,.journal-case-experiment) .demo :is(textarea,input:not([type=range]):not([type=checkbox]):not([type=radio]),select),.evidence-preview-shell .studio-compose :is(input,textarea){background:#000}
+.evidence-preview-shell .studio-archive .journal-filter button[aria-pressed=true],.evidence-preview-shell .studio-lab .journal-options button[aria-pressed=true]{background:#000;border-color:#8f1528;color:#fff}
+.evidence-preview-shell .journal-shell,.evidence-preview-shell .journal-figure{background:#000}
+
+/* Optical depth: independent stacking planes, with opaque leaves above the title. */
+#portfolio-opening .opening-petals-back{z-index:1}
+#portfolio-opening .opening-intro{z-index:2;perspective:1000px}
+#portfolio-opening .opening-petals-front{z-index:4}
+#portfolio-opening .opening-edge{z-index:5}
+#portfolio-opening .opening-title{
+ color:#f2f4f3;
+ text-shadow:0 1px 0 #c4c2bd,0 2px 0 #98948e,0 3px 0 #77726e,
+  0 4px 0 #55514f,0 5px 0 #353133,0 6px 0 #201d20,
+  0 8px 12px #000d,0 16px 35px #000b;
+}
+#portfolio-opening .opening-title span{
+ color:#7a0c1e;text-shadow:0 1px 0 #7a0c1e,0 2px 0 #930c28,
+  0 3px 0 #6d091d,0 4px 0 #3f0412,0 7px 12px #000b;
+}
+:is(#portfolio-opening,.project-film) .opening-petals-front .opening-petal{
+ opacity:clamp(.76,var(--alpha),1);
+ filter:drop-shadow(1px 3px 4px #0009);
+}
+:is(#portfolio-opening,.project-film) .opening-petals-front .petal-near{
+ opacity:.96;filter:drop-shadow(2px 4px 5px #000a);
+ width:calc(var(--size)*1.18);height:calc(var(--size)*1.18);
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(#portfolio-opening,.project-film) .opening-petals-front .petal-crossing{
+  left:0;opacity:.98;
+  animation:opening-title-cross var(--cross-speed) var(--cross-delay) linear infinite;
+ }
+ @keyframes opening-title-cross{
+  0%{transform:translate3d(var(--cross-start),-15vh,0) rotate(var(--rot)) rotateY(15deg)}
+  33%{transform:translate3d(calc(var(--cross-start) + var(--cross-drift)*.3),29vh,0) rotate(calc(var(--rot) + 80deg)) rotateY(65deg)}
+  52%{transform:translate3d(calc(var(--cross-start) + var(--cross-drift)*.52),51vh,0) rotate(calc(var(--rot) + 155deg)) rotateY(155deg)}
+  75%{transform:translate3d(calc(var(--cross-start) + var(--cross-drift)*.8),79vh,0) rotate(calc(var(--rot) + 230deg)) rotateY(245deg)}
+  100%{transform:translate3d(calc(var(--cross-start) + var(--cross-drift)),115vh,0) rotate(calc(var(--rot) + 340deg)) rotateY(350deg)}
+ }
+}
+@media(max-width:600px){
+ #portfolio-opening .opening-title{text-shadow:0 1px 0 #aaa6a0,0 2px 0 #77726e,0 3px 0 #353133,0 5px 10px #000d}
+}
+
+/* Only two animated surfaces; DOM leaves remain as progressive enhancement. */
+.storm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.storm-rendering .opening-petal{display:none!important;animation:none!important}

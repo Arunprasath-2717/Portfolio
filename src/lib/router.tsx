@@ -1,3 +1,5 @@
+import {startPetalStorm} from './petalStorm';
+import ProjectPetals from '../components/ProjectPetals';
 import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
 import {FLAGSHIPS,type Flagship} from '../content';
 import {
@@ -11,7 +13,7 @@ export const useRouter = () => useContext(Ctx);
 
 export function normalizePath(path: string) {
   const clean = path.replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
-  return clean === '' ? '/' : clean;
+  return clean === '' || clean === '/index' ? '/' : clean;
 }
 function scrollToHash(hash: string) {
   if (hash) requestAnimationFrame(() => {scrollToTarget(hash);});
@@ -21,9 +23,10 @@ type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
  const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{dialog.current?.focus({preventScroll:true});},[]);
- return <div className={'project-film project-film--'+film.phase} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
+ useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');const stop=startPetalStorm(el);return()=>{stop();document.documentElement.classList.remove('sakura-project-active');};},[]);
+ return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
    <div className="project-film-frame" aria-hidden="true"/>
+   <ProjectPetals side="back"/>
    <div className="project-film-top" aria-hidden="true"><span>Selected work</span><span>0{index} / 0{FLAGSHIPS.length}</span></div>
    <div className="project-film-center">
      <div className="project-film-mask"><p className="project-film-kicker">{p.code} <span>/</span> {p.year}</p></div>
@@ -31,6 +34,7 @@ function ProjectFilm({film}:{film:Film}){
      <div className="project-film-mask"><p className="project-film-tagline">{p.tagline}</p></div>
      <div className="project-film-rule" aria-hidden="true"><i/></div>
    </div>
+   <ProjectPetals side="front"/>
  </div>;
 }
 export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
@@ -56,7 +60,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     stopScroll();setFilm({project:p.project,phase:'enter'});
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
-    },950));
+    },2600));
   },[finish]);
   useEffect(() => {
     const onPop = () => {
@@ -69,7 +73,20 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     const media=matchMedia('(prefers-reduced-motion: reduce)');
     const onReduce=()=>{if(media.matches&&pending.current)finish();};
     const onKey=(e:KeyboardEvent)=>{if(!pending.current)return;if(e.key==='Escape'){e.preventDefault();finish();}else if(e.key==='Tab'){e.preventDefault();document.querySelector<HTMLDivElement>('.project-film')?.focus({preventScroll:true});}};
-    const onShow=(e:PageTransitionEvent)=>{if(e.persisted)cancel();};
+    const onShow=(e:PageTransitionEvent)=>{
+      if(!e.persisted)return;
+      cancel();
+      if(normalizePath(window.location.pathname)==='/'){
+        // A cached history return must go through the same first-paint loader.
+        const screen=document.getElementById('portfolio-opening');
+        const root=document.getElementById('root');
+        if(screen){screen.hidden=false;screen.dataset.phase='load';}
+        if(root)root.inert=true;
+        document.documentElement.classList.remove('portfolio-reveal');
+        document.documentElement.classList.add('portfolio-boot','cine-opening');
+        window.location.reload();
+      }
+    };
     window.addEventListener('pageshow',onShow);
     window.addEventListener('popstate', onPop);window.addEventListener('keydown',onKey);media.addEventListener('change',onReduce);
     const hashTimer=window.location.hash?window.setTimeout(()=>scrollToHash(window.location.hash),300):0;

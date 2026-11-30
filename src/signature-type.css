@@ -1,0 +1,63 @@
+/* Editorial type system, locally hosted Latin glyphs. */
+:root{--signature-display:'Space Grotesk Variable',sans-serif;--signature-numeric:'Space Grotesk Variable',sans-serif;--signature-calligraphy:'Island Moments',cursive;--signature-body:'Tiro Bangla',serif;--signature-label:'Quintessential',serif;--signature-script:'Charm',cursive}
+body,.evidence-preview-shell,.editorial-content,.journal-footer,.editorial-case{font-family:var(--signature-body)}
+.studio-content,.studio-footer,.editorial-case{--j-display:var(--signature-display);--j-body:var(--signature-body);--j-mono:var(--signature-label)}
+.evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :is(h1,h2,h3,h4){font-family:var(--signature-display);font-weight:400;letter-spacing:-.018em;line-height:1.12}
+.evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :is(p,li,dt,dd,label,button,input,textarea,select,a){font-family:inherit}
+.evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :is(h2,h3,h4) a{font-family:inherit}
+.evidence-preview-shell :is(.studio-section-top,.studio-meta,.journal-mono,.journal-index,.journal-stack,.work-gallery-stack,.work-cover-index,.archive-result-count,.studio-skill-top){font-family:var(--signature-label);font-weight:400;letter-spacing:.04em}
+.evidence-preview-shell :is(.studio-about-stats dd,.studio-education article>strong,.gallery-evidence dd,.journal-case-facts dd,.journal-score,.archive-total){font-family:var(--signature-numeric);font-weight:400;letter-spacing:-.025em}
+.evidence-preview-shell .studio-about-purpose{font-family:var(--signature-body);font-style:italic}
+.evidence-preview-shell .studio-focus h3 em{font-family:var(--signature-script);font-weight:700;letter-spacing:0}
+.evidence-preview-shell .studio-email{font-family:var(--signature-body);font-weight:400}
+.evidence-preview-shell .journal-case-lede>p{font-family:var(--signature-label);font-weight:400;letter-spacing:0}
+.evidence-preview-shell .studio-contact h2{font-family:var(--signature-script);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.evidence-preview-shell .quiet-nav,.evidence-preview-shell .standalone-nav,.evidence-preview-shell .standalone-footer{font-family:var(--signature-body)}
+.evidence-preview-shell .quiet-brand{font-family:var(--signature-numeric);font-weight:400;letter-spacing:-.035em}
+.chapter-home .elite-hero .recut-name{font-family:var(--signature-numeric);font-weight:400;letter-spacing:-.035em;font-size:clamp(2.9rem,7.5vw,9.1rem);line-height:1.08}
+.chapter-home .elite-hero .recut-name .prism-name{font-weight:400}
+.chapter-home .elite-hero .elite-specialty{font-family:var(--signature-label);font-weight:400;letter-spacing:.04em;font-size:clamp(.84rem,1.4vw,1.2rem)}
+.chapter-home .elite-hero :is(.recut-description,.recut-actions,.recut-footer){font-family:var(--signature-body)}
+#portfolio-opening .opening-mark{font-family:var(--signature-numeric);font-weight:400}
+#portfolio-opening .opening-kicker,#portfolio-opening .opening-edge,#portfolio-opening .opening-status{font-family:var(--signature-label)}
+#portfolio-opening .opening-title{font-family:var(--signature-numeric);font-weight:400;letter-spacing:-.035em;font-size:clamp(2rem,7.4vw,7.8rem)}
+#portfolio-opening .opening-sub{font-family:var(--signature-script);font-size:clamp(1.1rem,1.9vw,1.65rem);font-weight:700;letter-spacing:0;color:var(--warm-amber)}
+/* Project interlude: reuse the original full-depth sakura storm. */
+.project-film{background:#000;font-family:var(--signature-body)}
+.project-film-frame{background:radial-gradient(ellipse at 50% 80%,#77051b12,transparent 65%),#000}
+.project-film .opening-petals{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.project-film .opening-petals-back{z-index:1}
+.project-film-center{position:relative;z-index:2}
+.project-film .opening-petals-front{z-index:4}
+.project-film-top{z-index:5;font-family:var(--signature-label);color:var(--warm-amber)}
+.project-film-kicker{font-family:var(--signature-label);color:var(--warm-amber);font-weight:400}
+.project-film-title{font-family:var(--signature-display);font-weight:400;letter-spacing:-.015em;text-shadow:0 1px 0 #b6b2ae,0 2px 0 #807b77,0 3px 0 #514b4b,0 5px 0 #262222,0 9px 18px #000c}
+.project-film-tagline{font-family:var(--signature-script);font-weight:700;color:var(--warm-amber);font-size:clamp(.8rem,2vw,1.65rem)}
+.project-film-rule i{background:#7a0c1e}
+@media(max-width:760px){.chapter-home .elite-hero .recut-name{font-size:clamp(1.65rem,7.7vw,4.4rem);letter-spacing:-.04em}.chapter-home .elite-hero .elite-specialty{font-size:.8rem}.project-film-title{font-size:8.5vw}.project-film-tagline{white-space:normal;font-size:clamp(.85rem,4vw,1.15rem)}}
+@media(max-width:600px){#portfolio-opening .opening-title{font-size:clamp(1.65rem,7.6vw,4rem)}}
+@media(prefers-reduced-motion:reduce){.project-film .opening-petal{animation:none;transform:translateY(var(--static-y)) rotate(var(--rot))}}
+
+
+/* Scale short names up on mobile, keep the long cadastral title on one line. */
+@media(max-width:760px){.chapter-home .elite-hero .recut-name{font-size:clamp(1.65rem,9vw,4.4rem)}.project-film:is([data-project=verifai],[data-project=atlox-ai]) .project-film-title{font-size:clamp(2rem,14vw,5rem)}}
+
+/* Signature calligraphy and clean metallic hero type. */
+.chapter-home .elite-hero .recut-name{font-family:var(--signature-numeric);font-weight:700;letter-spacing:-.052em;font-size:clamp(3rem,8.2vw,9.6rem)}
+.chapter-home .elite-hero .recut-name .prism-name{font-weight:700}
+.evidence-preview-shell .quiet-brand,#portfolio-opening .opening-mark{font-weight:700}
+.evidence-preview-shell :is(.studio-about-stats dd,.studio-education article>strong,.gallery-evidence dd,.journal-case-facts dd,.journal-score,.archive-total){font-weight:650}
+#portfolio-opening .opening-title{font-family:var(--signature-calligraphy);font-weight:400;letter-spacing:0;font-size:clamp(3.8rem,10vw,11rem);line-height:1.3;padding:.12em .12em .18em;text-shadow:0 1px 0 #b6b2ae,0 2px 0 #716d6b,0 3px 0 #393436,0 8px 18px #000c}
+#portfolio-opening .opening-title span{text-shadow:0 1px 0 #930c28,0 2px 0 #3f0412}
+.evidence-preview-shell .studio-contact h2{font-family:var(--signature-calligraphy);font-weight:400;letter-spacing:0;line-height:1.3;max-width:none;padding:.06em .1em .12em;font-size:clamp(3rem,6vw,6.8rem)}
+@media(max-width:760px){.chapter-home .elite-hero .recut-name{font-size:clamp(1.9rem,9.2vw,5.2rem);letter-spacing:-.045em}#portfolio-opening .opening-title{font-size:clamp(2.8rem,12vw,5.4rem)}}
+
+/* Clean bold type instead of distressed stencil faces. */
+.evidence-preview-shell :is(.studio-content,.studio-footer,.editorial-case) :is(h1,h2,h3,h4){font-family:var(--signature-display);font-weight:700;letter-spacing:-.047em;line-height:1.06}
+.evidence-preview-shell .studio-focus h3 em{font-family:var(--signature-calligraphy);font-weight:400;letter-spacing:0;font-size:1.18em;line-height:1.16}
+.evidence-preview-shell .studio-contact h2{font-family:var(--signature-calligraphy);font-weight:400;letter-spacing:0;line-height:1.3}
+.evidence-preview-shell .studio-about-layout h2{font-size:clamp(2.8rem,5.5vw,6.5rem)}
+#portfolio-opening .opening-title{font-size:clamp(4rem,11.3vw,11.8rem);line-height:1.2;text-shadow:0 1px 0 #b6b2ae,0 2px 0 #5f5858,0 6px 15px #000c}
+#portfolio-opening .opening-sub,.project-film-tagline{font-family:var(--signature-calligraphy);font-weight:400;font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.2}
+.project-film-title{font-family:var(--signature-display);font-weight:700;letter-spacing:-.045em}
+@media(max-width:760px){#portfolio-opening .opening-title{font-size:clamp(3.2rem,14vw,6rem)}.project-film-tagline{font-size:clamp(1.35rem,5.5vw,1.9rem)}}

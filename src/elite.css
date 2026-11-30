@@ -7,7 +7,7 @@
 .chapter-home .elite-hero .mv-hero-inner{max-width:1600px;width:100%;min-height:0}
 .chapter-home .elite-hero .mv-hero-copy{max-width:100%;padding:1.5rem 0}
 .elite-specialty{font-size:clamp(.73rem,1.2vw,1rem);font-weight:500;letter-spacing:.045em;color:#d2d3d9;margin-bottom:1.8rem}
-.elite-specialty span{color:#ff899a;padding:0 .35em}
+.elite-specialty span{color:#d89a2b;padding:0 .35em}
 .chapter-home .elite-hero .recut-name{font:700 clamp(3rem,8.7vw,10rem)/1.03 var(--chapter-display);letter-spacing:-.055em;white-space:normal;max-width:100%;margin:0 auto;text-wrap:balance;text-shadow:0 12px 45px #0007}
 .chapter-home .elite-hero .recut-description{font-size:clamp(.95rem,1.3vw,1.15rem);max-width:49ch;margin:1.5rem auto 0;line-height:1.65}
 .chapter-home .elite-hero .recut-actions{margin-top:2rem;gap:1.5rem}
@@ -26,9 +26,9 @@
 .linux-tools span{padding-bottom:.35rem;border-bottom:1px solid #ffffff35}
 .linux-terminal{background:#101115;border:1px solid #ffffff30;border-radius:10px;overflow:hidden;min-width:0;box-shadow:0 15px 45px #0003}
 .linux-terminal-bar,.linux-terminal-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.68rem;color:#b8bac4;padding:.75rem 1rem;background:#191a20}
-.linux-terminal-bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d2042d;margin-right:.4rem}
+.linux-terminal-bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7a0c1e;margin-right:.4rem}
 .linux-terminal-body{padding:1.2rem;font:400 clamp(.72rem,1.1vw,.9rem)/1.9 'B612 Mono',monospace;color:#e6e6ea;overflow-wrap:anywhere}
-.linux-terminal-body p>span{color:#ff899a;margin-right:.5em}.linux-terminal-body .linux-comment{color:#9497a2}
+.linux-terminal-body p>span{color:#d89a2b;margin-right:.5em}.linux-terminal-body .linux-comment{color:#9497a2}
 .linux-terminal-body .linux-comment:not(:first-child){margin-top:.65rem}
 .linux-terminal-foot{border-top:1px solid #ffffff1c;background:#101115}
 @media(min-width:1801px){.chapter-home .mv-wrap,.evidence-preview-shell .e-case-wrap{max-width:none}.evidence-preview-shell .chapter-finale>.wrap{max-width:none}}
@@ -50,15 +50,15 @@
 @media(max-width:760px){.liquid-metal-veil{background:radial-gradient(ellipse 78% 38% at 50% 48%,#08090bd9,#08090b8c 55%,transparent),linear-gradient(0deg,#08090b,transparent 20%,transparent 85%,#08090b44)}}
 
 /* Neon light accents, with cherry red retained as the base. */
-.evidence-preview-shell{--neon-red:#ff073a}
-.elite-specialty span,.quiet-brand span{color:var(--neon-red)}
-.quiet-selector::after{background:var(--neon-red);box-shadow:0 0 7px #ff073a80}
-.recut-work:hover{background:#ff073a;border-color:#ff073a;box-shadow:0 0 20px #ff073a35}
-.recut-scroll:hover{border-color:var(--neon-red)}
+.evidence-preview-shell{--dark-cherry:#7a0c1e}
+.elite-specialty span,.quiet-brand span{color:var(--dark-cherry)}
+.quiet-selector::after{background:var(--dark-cherry);box-shadow:0 0 7px #7a0c1e80}
+.recut-work:hover{background:#7a0c1e;border-color:#7a0c1e;box-shadow:0 0 20px #7a0c1e35}
+.recut-scroll:hover{border-color:var(--dark-cherry)}
 
 /* Prismatic film glass: stationary fins with animated internal reflections. */
 .liquid-metal-veil{background:radial-gradient(ellipse 38% 39% at 50% 48%,#08090b68 0%,#08090b28 57%,transparent 100%),linear-gradient(0deg,#08090b 0%,#08090b05 13%,transparent 88%,#08090b24 100%)}
-.liquid-metal-fallback{background:repeating-linear-gradient(121deg,transparent 0%,transparent 8.9%,#ffffff0c 9%,#0005 9.3%,transparent 9.5%),linear-gradient(121deg,#ad082b,#1a0b11 20%,#08090b 35%,#08090b 60%,#9e0828 82%,#ef123b)}
+.liquid-metal-fallback{background:repeating-linear-gradient(121deg,transparent 0%,transparent 8.9%,#ffffff0c 9%,#0005 9.3%,transparent 9.5%),linear-gradient(121deg,#7a0c1e,#1a0b11 20%,#08090b 35%,#08090b 60%,#7a0c1e 82%,#7a0c1e)}
 .chapter-home .elite-hero .recut-name{letter-spacing:-.055em;font-size:clamp(3rem,8.7vw,10rem);text-shadow:none;color:#ede7e5}
 .chapter-home .elite-hero .recut-name .prism-name{display:inline;background-color:#e0d9d7;background-image:url('/metal-title.svg');background-size:175% 170%;background-position:18% 46%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:prism-title-flow 19s ease-in-out infinite alternate}
 @keyframes prism-title-flow{0%{background-position:0% 36%}50%{background-position:50% 65%}100%{background-position:100% 28%}}

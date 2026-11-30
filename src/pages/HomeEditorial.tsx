@@ -36,9 +36,9 @@ function Archive(){
  const projects=WORKS.filter(p=>!p.route),filters=['all',...new Set(projects.map(p=>p.ink))] as ('all'|Ink)[];
  return <section id="work" className="studio-section studio-archive" aria-labelledby="other-work-heading">
   <div className="studio-section-top"><span>04 — Archive</span><span>More builds</span></div><div className="studio-heading-row"><ScrollFloat id="other-work-heading">Beyond the flagships.</ScrollFloat><p>Smaller applications, experiments and data studies.</p></div>
-  <div className="journal-filter" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} type="button" aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f==='all'?'All work':INK_LABEL[f]} <sup>{projects.filter(p=>f==='all'||p.ink===f).length}</sup></button>)}</div>
-  <div className="journal-table-head" aria-hidden="true"><span>PROJECT</span><span>STACK</span><span>LINKS</span></div>
-  <ul className="journal-archive-list" role="list">{projects.filter(p=>filter==='all'||p.ink===filter).map(p=><li key={p.code}><div><h3>{p.name}</h3><p>{p.blurb}</p></div><p className="journal-stack">{p.stack.join(' / ')}</p><div className="journal-links"><Link to={p.href}>Code ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></li>)}</ul>
+  <div className="archive-spread"><aside className="archive-rail"><p className="studio-meta">Repository index</p><strong className="archive-total">{String(projects.length).padStart(2,'0')}</strong><p>Additional builds and data experiments.</p><div className="journal-filter" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} type="button" aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f==='all'?'All work':INK_LABEL[f]} <sup>{projects.filter(p=>f==='all'||p.ink===f).length}</sup></button>)}</div><Link className="archive-profile-link" to={PROFILE.github}>Browse GitHub ↗</Link></aside>
+  <div className="archive-results"><p className="archive-result-count" aria-live="polite">{projects.filter(p=>filter==='all'||p.ink===filter).length} projects shown</p><div className="journal-table-head" aria-hidden="true"><span>PROJECT</span><span>STACK</span><span>LINKS</span></div>
+  <ul className="journal-archive-list" role="list">{projects.filter(p=>filter==='all'||p.ink===filter).map(p=><li key={p.code}><div><h3>{p.name}</h3><p>{p.blurb}</p></div><p className="journal-stack">{p.stack.join(' / ')}</p><div className="journal-links"><Link to={p.href}>Code ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></li>)}</ul></div></div>
  </section>;
 }
 
@@ -48,9 +48,9 @@ const WORK_SUMMARIES:Record<string,string>={
  'cadastravision':'Spatial records, validated boundaries and auditable edits.'
 };
 const COVER_ALT:Record<string,string>={
- 'atlox-ai':'Illustrated globe with intersecting news signals',
- 'verifai':'Illustrated verification lens over evidence documents',
- 'cadastravision':'Illustrated cadastral map with highlighted parcel'
+ 'atlox-ai':'Atlox AI global intelligence landing page screenshot',
+ 'verifai':'VerifAI live landing page screenshot',
+ 'cadastravision':'CadastraVision locally rendered landing page screenshot'
 };
 function ProjectShowcase(){
  return <section id="flagships" className="studio-section studio-work work-gallery" aria-labelledby="flagships-heading">
@@ -58,12 +58,12 @@ function ProjectShowcase(){
   <div className="studio-heading-row"><ScrollFloat id="flagships-heading">Selected work.</ScrollFloat><p>Three systems exploring news intelligence, AI reliability and geospatial engineering.</p></div>
   <div className="work-gallery-grid">{FLAGSHIPS.map((p,i)=><article className={'work-gallery-item work-gallery-item-'+i} key={p.slug} id={'project-'+p.slug} data-slide={i%2?'right':'left'}>
    <Link className="work-cover-link" to={'/work/'+p.slug+'.html'} aria-label={'Explore '+p.name}>
-    <img src={'/project-covers/'+p.slug+'.svg'} alt={COVER_ALT[p.slug]} width="1200" height="720" loading="lazy" decoding="async"/>
+    <img src={'/project-covers/'+p.slug+'.webp'} alt={COVER_ALT[p.slug]} width="1424" height="900" loading="lazy" decoding="async"/>
     <span className="work-cover-index">0{i+1} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span className="work-cover-open" aria-hidden="true">↗</span>
    </Link>
-   <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
+   <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><dl className="gallery-evidence">{(p.slug==='cadastravision'?[p.facts[3],p.facts[0]]:p.facts.slice(0,2)).map(f=><div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
   </article>)}</div>
-  <p className="work-cover-caption">Original project illustrations — not application screenshots.</p>
+  <p className="work-cover-caption">Actual project interface screenshots · VerifAI and Atlox AI captured from live sites; CadastraVision rendered locally. UI values are not independently validated performance measurements.</p>
  </section>;
 }
 
@@ -81,8 +81,8 @@ export default function HomeEditorial(){
  return <div className="editorial-content studio-content">
   <section id="about" className="studio-section studio-about" aria-labelledby="about-heading">
    <div className="studio-section-top"><span>01 — About</span><span>{PROFILE.base}</span></div>
-   <div className="studio-about-layout"><div><p className="studio-meta">Computer Science & Engineering</p><ScrollFloat id="about-heading">Engineering systems that work.</ScrollFloat><p className="studio-about-lead">{PROFILE.lede}</p><div className="studio-actions"><Link className="studio-primary" to={PROFILE.github}>GitHub ↗</Link><Link to={PROFILE.linkedin}>LinkedIn ↗</Link></div></div>
-    <div className="studio-about-aside"><div className="studio-focus" data-slide="right"><span className="studio-meta">Current direction</span><h3>Backend.<br/>MLOps.<br/><em>Applied AI.</em></h3><p>{JOURNAL.focus}</p></div><dl className="studio-about-stats"><div><dt>CGPA</dt><dd>{PROFILE.cgpa}<small>/10</small></dd></div><div><dt>Graduation</dt><dd>2028</dd></div></dl></div>
+   <div className="studio-about-layout"><div><p className="studio-meta">Computer Science & Engineering</p><ScrollFloat id="about-heading">Engineering systems that work.</ScrollFloat><p className="studio-about-lead">{PROFILE.lede}</p><p className="studio-about-purpose">{PROFILE.statement}</p><div className="studio-actions"><Link className="studio-primary" to={PROFILE.github}>GitHub ↗</Link><Link to={PROFILE.linkedin}>LinkedIn ↗</Link><Link to={PROFILE.leetcode}>LeetCode ↗</Link></div></div>
+    <div className="studio-about-aside"><div className="studio-focus" data-slide="right"><span className="studio-meta">Current direction</span><h3>Backend.<br/>MLOps.<br/><em>Applied AI.</em></h3><p>{JOURNAL.focus}</p></div><dl className="studio-about-stats"><div><dt>CGPA</dt><dd>{PROFILE.cgpa}<small>/10</small></dd></div><div><dt>Graduation</dt><dd>2028</dd></div></dl><div className="studio-availability"><i aria-hidden="true"/><span>{PROFILE.availability}</span><Link to="/#contact">Contact ↗</Link></div></div>
    </div>
   </section>
   <ProjectShowcase/>
