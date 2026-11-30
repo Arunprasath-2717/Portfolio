@@ -1,35 +1,50 @@
-# Arun Prasath P, portfolio
+# Arun Prasath P — Portfolio
 
-Vite + React 19 + TypeScript single-page site with GSAP/Lenis motion and a mailto contact form.
+Personal engineering portfolio focused on backend engineering, MLOps, DevOps and applied AI.
 
-## Run
+**Live preview:** [Explore the portfolio](https://cheaper-mixing-everything-significance.trycloudflare.com/) (temporary Cloudflare tunnel; available while the preview host is running).
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # typecheck + production build into dist/
-npm run preview    # serve dist/ on http://localhost:4173
+## Featured projects
+
+| Project | Focus | Case study |
+| --- | --- | --- |
+| Atlox AI | Real-time global news intelligence | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/atlox-ai.html) |
+| VerifAI | Evidence-backed LLM claim verification | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/verifai.html) |
+| CadastraVision | Geospatial land records and auditable edits | [Explore](https://cheaper-mixing-everything-significance.trycloudflare.com/work/cadastravision.html) |
+
+The homepage features original SVG project illustrations. Detailed architecture, engineering decisions and illustrative interactive demos are available on separate HTML case-study pages.
+
+## Technology
+
+React 19, TypeScript, Vite, WebGL/GLSL, GSAP and Lenis. The interface uses an animated metallic hero, responsive layouts, cinematic project transitions and reduced-motion support. The production build prerenders HTML with page metadata and canonical URLs.
+
+## Local development
+
+Use Node.js 22 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-## Edit content
+The development server defaults to port 5173; production preview defaults to port 4173. The build generates `dist/index.html`, three `dist/work/<slug>.html` documents and `dist/404.html`. No environment variables or API keys are required. The contact form opens the visitor's email application rather than sending mail from a backend.
 
-Every word on the site lives in `src/content.ts`:
+## Structure
 
-- `PROFILE`: name, role, email, social links, `resume` (put a PDF in `public/` and set `'/resume.pdf'`).
-- `FLAGSHIPS`: the four case-study projects (routes `/work/<slug>`).
-- `WORKS`: every project on the board.
-- `RAIL`: education, internships and events. `CAPABILITIES`, `CERTS`: skills and certifications.
+- `src/content.ts` — profile, project facts, skills and experience.
+- `src/pages/` — homepage, project gallery and standalone case-study layouts.
+- `src/components/` — WebGL hero, navigation, typography and motion.
+- `src/demos/` — illustrative, browser-side project demonstrations.
+- `public/project-covers/` — original project artwork.
+- `scripts/prerender.mjs` — static HTML generation and SEO metadata.
 
-Interactive case-study demos are in `src/demos/Demos.tsx`. Design rules are in `DESIGN.md`.
+## Deployment
 
-## Contact
+Deploy the `dist/` output to a static host supporting clean URLs, or import the repository into Vercel using the Vite preset and `npm run build`. The intended canonical domain is `https://www.arunprasath.me`; verify the production deployment before replacing the temporary preview URL. Update `SITE_ORIGIN`, `public/sitemap.xml` and `public/robots.txt` together if the permanent domain changes.
 
-The contact form has no backend. Submitting it opens the visitor's mail app with a pre-filled `mailto:` to `arunprasath6035@gmail.com` (set in `PROFILE.email`). A "Copy email" button is the fallback for visitors without a mail app. No env vars or secrets are needed.
+## Connect
 
-## Deploy (Vercel) on www.arunprasath.me
-
-1. Import the repo in Vercel (framework preset: Vite). No environment variables are required.
-2. Project, Settings, Domains: add `www.arunprasath.me` and `arunprasath.me` (redirect the apex to `www`).
-3. At your domain registrar, add the DNS records Vercel shows (typically `CNAME www -> cname.vercel-dns.com` and an `A` record for the apex).
-
-The canonical URL is set in `index.html`, `src/lib/meta.ts`, `public/robots.txt` and `public/sitemap.xml`.
+[GitHub](https://github.com/Arunprasath-2717) · [LinkedIn](https://www.linkedin.com/in/arun-prasath-p-6ar01333/)

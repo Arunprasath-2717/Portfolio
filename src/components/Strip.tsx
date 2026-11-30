@@ -3,8 +3,6 @@ import { INK_LABEL } from '../content';
 import { Link } from '../lib/router';
 import { Arrow } from './Icons';
 
-export const INK_VAR = { amber: 'var(--amber)', cobalt: 'var(--cobalt)', red: 'var(--red)' } as const;
-
 // A flagship rendered as a flight progress strip: holder, callsign, then ruled data fields.
 export function FlagshipStrip({ f, index }: { f: Flagship; index: number }) {
   const to = `/work/${f.slug}`;
@@ -16,7 +14,7 @@ export function FlagshipStrip({ f, index }: { f: Flagship; index: number }) {
       <div className="strip-call">
         <span className="strip-code" aria-hidden="true">{f.code}</span>
         <h3 className="strip-name">
-          <Link to={to} curtain={{ label: f.name, ink: INK_VAR[f.ink] }} className="strip-hit">{f.name}</Link>
+          <Link to={to} className="strip-hit">{f.name}</Link>
         </h3>
         <p className="strip-tag">{f.tagline}</p>
       </div>

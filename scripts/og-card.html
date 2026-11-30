@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arun Prasath P — Evidence trail social card</title>
+  <style>
+    @font-face {
+      font-family: Newsreader;
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('../node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body { background: #f4f0e7; color: #171717; font-family: 'IBM Plex Sans', Arial, sans-serif; }
+    .card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.97fr);
+      gap: 48px;
+      width: 1200px;
+      aspect-ratio: 40 / 21;
+      padding: 52px 62px 48px;
+      overflow: hidden;
+      border: 1px solid rgba(23, 23, 23, 0.2);
+      background: #f4f0e7;
+    }
+    .identity { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
+    .masthead { display: flex; width: 100%; align-items: center; gap: 13px; color: #6b675f; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .mark { display: inline-grid; width: 41px; height: 41px; place-items: center; flex: none; border: 1px solid #171717; border-right: 5px solid #b53f29; font-family: Newsreader, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.08em; }
+    .folio-number { margin-left: auto; color: #b53f29; font-size: 12px; }
+    h1 { margin: 76px 0 0; font: 600 83px/0.91 Newsreader, Georgia, serif; letter-spacing: -0.065em; }
+    .role { margin: 17px 0 0; color: #3e3b35; font-size: 19px; font-weight: 600; letter-spacing: 0.005em; }
+    .statement { max-width: 15ch; margin: 42px 0 0; font: 600 34px/1.16 Newsreader, Georgia, serif; letter-spacing: -0.035em; }
+    .statement em { color: #b53f29; font-style: normal; }
+    .site-url { display: flex; width: 100%; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(23, 23, 23, 0.2); color: #6b675f; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .site-url::before { content: ''; width: 23px; height: 2px; background: #b53f29; }
+    .trace {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      min-width: 0;
+      padding: 22px 24px 20px;
+      border-top: 3px solid #b53f29;
+      border-bottom: 1px solid rgba(23, 23, 23, 0.2);
+      background: #ebe5d8;
+    }
+    .trace-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid rgba(23, 23, 23, 0.2); }
+    .trace-head strong, .trace-head span { color: #6b675f; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .trace-head span { color: #b53f29; }
+    .trace-flow { display: grid; flex: 1; align-content: space-between; gap: 15px; margin-top: 16px; padding-left: 18px; border-left: 1px solid #b53f29; }
+    .step { min-width: 0; }
+    .step-label { color: #6b675f; font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+    .step-label b { color: #b53f29; }
+    .input-copy { margin: 5px 0 0; color: #3e3b35; font: 600 20px/1.25 Newsreader, Georgia, serif; }
+    .process-copy { margin: 5px 0 0; color: #3e3b35; font-size: 14px; font-weight: 600; line-height: 1.55; }
+    .decision-copy { margin: 5px 0 0; color: #171717; font: 600 27px/1.04 Newsreader, Georgia, serif; letter-spacing: -0.025em; }
+    .reason { margin: 6px 0 0; color: #6b675f; font-size: 12px; line-height: 1.4; }
+    .disclaimer { margin: 17px 0 0; padding-top: 11px; border-top: 1px solid rgba(23, 23, 23, 0.2); color: #6b675f; font-size: 11px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="Arun Prasath P portfolio social card">
+    <section class="identity">
+      <div class="masthead">
+        <span class="mark" aria-hidden="true">AP</span>
+        <span>Portfolio / Backend + applied AI</span>
+        <span class="folio-number">01—04</span>
+      </div>
+      <h1>Arun Prasath P</h1>
+      <p class="role">Software engineer, backend + applied AI</p>
+      <p class="statement">I turn noisy input into <em>decisions</em> you can trace to evidence.</p>
+      <p class="site-url">www.arunprasath.me</p>
+    </section>
+    <section class="trace" aria-label="Illustrative Atlox AI evidence trace">
+      <header class="trace-head"><strong>Evidence trace / ATLX</strong><span>Illustrative</span></header>
+      <div class="trace-flow">
+        <div class="step">
+          <span class="step-label"><b>01</b> / Input</span>
+          <p class="input-copy">Several feeds carry the same story in different wording.</p>
+        </div>
+        <div class="step">
+          <span class="step-label"><b>02</b> / Process</span>
+          <p class="process-copy">Compare article meaning<br />Check cosine similarity<br />Group duplicate coverage</p>
+        </div>
+        <div class="step">
+          <span class="step-label"><b>03</b> / Decision</span>
+          <p class="decision-copy">Cluster as one event</p>
+          <p class="reason">Atlox deduplicates coverage using cosine similarity with a threshold above 0.95.</p>
+        </div>
+      </div>
+      <p class="disclaimer">Synthetic input · simplified explanation · not a live model result</p>
+    </section>
+  </main>
+</body>
+</html>

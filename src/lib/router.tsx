@@ -1,103 +1,113 @@
+import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
+import {FLAGSHIPS,type Flagship} from '../content';
 import {
   createContext, useCallback, useContext, useEffect, useRef, useState,
   type AnchorHTMLAttributes, type MouseEvent, type ReactNode,
 } from 'react';
-import { gsap, prefersReducedMotion, scrollToTarget, scrollToTop, ScrollTrigger } from './smooth';
 
-type Curtain = { label: string; ink: string };
-type RouterCtx = { path: string; navigate: (to: string, curtain?: Curtain) => void };
-
+type RouterCtx = { path: string; navigate: (to: string) => void };
 const Ctx = createContext<RouterCtx>({ path: '/', navigate: () => {} });
 export const useRouter = () => useContext(Ctx);
 
-export function normalizePath(p: string) {
-  const clean = p.replace(/\/+$/, '').toLowerCase();
+export function normalizePath(path: string) {
+  const clean = path.replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
   return clean === '' ? '/' : clean;
 }
-
-function settle(hash: string) {
-  requestAnimationFrame(() => {
-    ScrollTrigger.refresh();
-    if (hash) scrollToTarget(hash);
-  });
+function scrollToHash(hash: string) {
+  if (hash) requestAnimationFrame(() => {scrollToTarget(hash);});
 }
-
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
-  const busy = useRef(false);
-  const curtainRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-
+type Pending = {project:Flagship;next:string;hash:string;committed:boolean};
+type Film = {project:Flagship;phase:'enter'|'exit'};
+function ProjectFilm({film}:{film:Film}){
+ const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
+ const dialog=useRef<HTMLDivElement>(null);
+ useEffect(()=>{dialog.current?.focus({preventScroll:true});},[]);
+ return <div className={'project-film project-film--'+film.phase} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
+   <div className="project-film-frame" aria-hidden="true"/>
+   <div className="project-film-top" aria-hidden="true"><span>Selected work</span><span>0{index} / 0{FLAGSHIPS.length}</span></div>
+   <div className="project-film-center">
+     <div className="project-film-mask"><p className="project-film-kicker">{p.code} <span>/</span> {p.year}</p></div>
+     <div className="project-film-mask"><p className="project-film-title">{p.name}</p></div>
+     <div className="project-film-mask"><p className="project-film-tagline">{p.tagline}</p></div>
+     <div className="project-film-rule" aria-hidden="true"><i/></div>
+   </div>
+ </div>;
+}
+export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
+  const [path, setPath] = useState(() => normalizePath(initialPath));
+  const [film,setFilm]=useState<Film|null>(null);
+  const pending=useRef<Pending|null>(null);
+  const timers=useRef<number[]>([]);
+  const lastFocus=useRef<HTMLElement|null>(null);
+  const clear=useCallback(()=>{timers.current.forEach(t=>window.clearTimeout(t));timers.current=[];},[]);
+  const cancel=useCallback(()=>{clear();pending.current=null;setFilm(null);startScroll();},[clear]);
+  const commit=useCallback(()=>{
+    const p=pending.current;if(!p||p.committed)return;
+    p.committed=true;
+    window.location.assign(p.next+'.html'+p.hash);
+  },[]);
+  const finish=useCallback(()=>{
+    const p=pending.current;if(!p)return;
+    commit();
+  },[commit]);
+  const play=useCallback((p:Pending)=>{
+    pending.current=p;
+    lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    stopScroll();setFilm({project:p.project,phase:'enter'});
+    timers.current.push(window.setTimeout(()=>{
+      if(pending.current!==p)return;finish();
+    },950));
+  },[finish]);
   useEffect(() => {
     const onPop = () => {
+      const wasPending=!!pending.current;cancel();
       setPath(normalizePath(window.location.pathname));
-      scrollToTop();
-      settle(window.location.hash);
+      if (window.location.hash) scrollToHash(window.location.hash);
+      else scrollToTop();
+      if(wasPending)requestAnimationFrame(()=>{if(lastFocus.current?.isConnected)lastFocus.current.focus({preventScroll:true});});
     };
-    window.addEventListener('popstate', onPop);
-    if (window.location.hash) setTimeout(() => scrollToTarget(window.location.hash), 300);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
+    const media=matchMedia('(prefers-reduced-motion: reduce)');
+    const onReduce=()=>{if(media.matches&&pending.current)finish();};
+    const onKey=(e:KeyboardEvent)=>{if(!pending.current)return;if(e.key==='Escape'){e.preventDefault();finish();}else if(e.key==='Tab'){e.preventDefault();document.querySelector<HTMLDivElement>('.project-film')?.focus({preventScroll:true});}};
+    const onShow=(e:PageTransitionEvent)=>{if(e.persisted)cancel();};
+    window.addEventListener('pageshow',onShow);
+    window.addEventListener('popstate', onPop);window.addEventListener('keydown',onKey);media.addEventListener('change',onReduce);
+    const hashTimer=window.location.hash?window.setTimeout(()=>scrollToHash(window.location.hash),300):0;
+    return () => {window.removeEventListener('pageshow',onShow);window.removeEventListener('popstate', onPop);window.removeEventListener('keydown',onKey);media.removeEventListener('change',onReduce);window.clearTimeout(hashTimer);clear();pending.current=null;startScroll();};
+  }, [cancel,clear,finish]);
 
-  const navigate = useCallback((to: string, curtain?: Curtain) => {
+  const navigate = useCallback((to: string) => {
+    if(pending.current)return;
     const url = new URL(to, window.location.origin);
     const next = normalizePath(url.pathname);
     const hash = url.hash;
     if (next === normalizePath(window.location.pathname)) {
-      if (hash) {
-        history.pushState(null, '', next + hash);
-        scrollToTarget(hash);
-      } else scrollToTop();
+      if (hash) {history.pushState(null, '', next + hash);scrollToHash(hash);}
+      else scrollToTop();
       return;
     }
-    if (busy.current) return;
-    const swap = () => {
-      history.pushState(null, '', next + hash);
-      setPath(next);
-      scrollToTop();
-    };
-    const el = curtainRef.current;
-    if (prefersReducedMotion || !el) {
-      swap();
-      settle(hash);
-      return;
-    }
-    busy.current = true;
-    el.style.setProperty('--curtain-ink', curtain?.ink ?? 'var(--board)');
-    if (labelRef.current) labelRef.current.textContent = curtain?.label ?? 'Board';
-    gsap.timeline({ onComplete: () => { busy.current = false; settle(hash); } })
-      .set(el, { visibility: 'visible' })
-      .fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.55, ease: 'expo.inOut' })
-      .fromTo(labelRef.current, { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' }, '-=0.15')
-      .add(swap)
-      .to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.6, ease: 'expo.inOut', delay: 0.12 })
-      .set(el, { visibility: 'hidden' });
-  }, []);
+    const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
+    if(project){if(prefersReducedMotion())window.location.assign(next+'.html'+hash);else play({project,next,hash,committed:false});return;}
+    if(normalizePath(window.location.pathname).startsWith('/work/')){window.location.assign(next+hash);return;}
+    history.pushState(null, '', next + hash);
+    setPath(next);scrollToTop();scrollToHash(hash);
+  }, [play]);
 
-  return (
-    <Ctx.Provider value={{ path, navigate }}>
-      {children}
-      <div ref={curtainRef} className="curtain" aria-hidden="true">
-        <span className="curtain-mask"><span ref={labelRef} className="curtain-label" /></span>
-      </div>
-    </Ctx.Provider>
-  );
+  return <Ctx.Provider value={{ path, navigate }}><div className="route-content" inert={film!==null}>{children}</div>{film&&<ProjectFilm film={film}/>}</Ctx.Provider>;
 }
 
-type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; curtain?: Curtain };
-
-export function Link({ to, curtain, children, onClick, ...rest }: LinkProps) {
+type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string };
+export function Link({ to, children, onClick, ...rest }: LinkProps) {
   const { navigate } = useRouter();
   const external = /^(https?:|mailto:)/.test(to);
   if (external) {
     const ext = to.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
     return <a href={to} {...ext} {...rest} onClick={onClick}>{children}</a>;
   }
-  const handle = (e: MouseEvent<HTMLAnchorElement>) => {
-    onClick?.(e);
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    navigate(to, curtain);
+  const handle = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.target==='_blank' || rest.download) return;
+    event.preventDefault();navigate(to);
   };
   return <a href={to} {...rest} onClick={handle}>{children}</a>;
 }

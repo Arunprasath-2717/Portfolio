@@ -1,0 +1,10 @@
+/* Card entrance and opt-in perimeter glints. */
+[data-slide]{min-width:0}
+[data-slide]:focus-within{transform:none!important;opacity:1!important}
+[data-star]{position:relative;isolation:isolate}
+.star-border-track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible;color:#ff073a;opacity:0;transition:opacity .4s ease;filter:drop-shadow(0 0 3px #ff073acc) drop-shadow(0 0 9px #ff073a44)}
+[data-star]:hover>.star-border-track,[data-star]:focus-within>.star-border-track{opacity:.9}
+[data-star]:hover>.star-border-track rect,[data-star]:focus-within>.star-border-track rect{animation:star-lap 5s linear infinite}
+@keyframes star-lap{to{stroke-dashoffset:-100}}
+.evidence-preview-shell{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){[data-slide]{transform:none!important;opacity:1!important}.star-border-track rect{animation:none!important}.star-border-track{transition:none}}

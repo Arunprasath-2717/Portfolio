@@ -1,26 +1,43 @@
-import { useEffect, useRef, type ReactNode, type PointerEvent as RPE } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPE } from 'react';
 import {
   motion, useInView, useMotionValue, useScroll, useSpring, useTransform, useVelocity, useAnimationFrame,
   useMotionTemplate,
 } from 'motion/react';
 import { prefersReducedMotion } from '../../lib/smooth';
 
-const finePointer = typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-export const richMotion = !prefersReducedMotion && finePointer;
+function useRichMotion() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setEnabled(pointer.matches && !reduced.matches);
+    update();
+    pointer.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    return () => {
+      pointer.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
+  return enabled;
+}
 
 /* React Bits "BlurText": words rise out of a blur, staggered. Text stays readable for assistive tech. */
 export function BlurHeading({ text, as: Tag = 'h2', id, className }: { text: string; as?: 'h2' | 'h3'; id?: string; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const [motionReady, setMotionReady] = useState(false);
   const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   const words = text.split(' ');
   const MotionTag = Tag === 'h2' ? motion.h2 : motion.h3;
-  if (prefersReducedMotion) return <Tag id={id} className={className}>{text}</Tag>;
+  useEffect(() => {
+    if (!prefersReducedMotion()) setMotionReady(true);
+  }, []);
   return (
     <MotionTag ref={ref} id={id} className={className} aria-label={text}>
       {words.map((w, i) => (
         <motion.span
           key={i} aria-hidden="true" className="bw"
-          initial={{ opacity: 0, y: '0.35em', filter: 'blur(8px)' }}
+          initial={motionReady ? { opacity: 0, y: '0.35em', filter: 'blur(8px)' } : false}
           animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 }}
         >{w}{i < words.length - 1 ? '\u00a0' : ''}</motion.span>
@@ -31,11 +48,12 @@ export function BlurHeading({ text, as: Tag = 'h2', id, className }: { text: str
 
 /* React Bits "Magnet": the element leans toward the pointer with an interruptible spring. */
 export function Magnet({ children, strength = 0.28, className }: { children: ReactNode; strength?: number; className?: string }) {
+  const enabled = useRichMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 260, damping: 22, mass: 0.6 });
   const sy = useSpring(y, { stiffness: 260, damping: 22, mass: 0.6 });
-  if (!richMotion) return <span className={className}>{children}</span>;
+  if (!enabled) return <span className={className}>{children}</span>;
   const move = (e: RPE<HTMLSpanElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * strength);
@@ -51,6 +69,7 @@ export function Magnet({ children, strength = 0.28, className }: { children: Rea
 
 /* Aceternity card spotlight + 3D tilt. Writes motion values only: no React renders per frame. */
 export function TiltSpot({ children, className, max = 4 }: { children: ReactNode; className?: string; max?: number }) {
+  const enabled = useRichMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const rx = useSpring(useTransform(py, [0, 1], [max, -max]), { stiffness: 180, damping: 20 });
@@ -58,7 +77,7 @@ export function TiltSpot({ children, className, max = 4 }: { children: ReactNode
   const gx = useTransform(px, (v) => `${v * 100}%`);
   const gy = useTransform(py, (v) => `${v * 100}%`);
   const glare = useMotionTemplate`radial-gradient(520px circle at ${gx} ${gy}, rgba(255,255,255,0.42), transparent 45%)`;
-  if (!richMotion) return <div className={className}>{children}</div>;
+  if (!enabled) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={`tilt ${className ?? ''}`}
@@ -94,7 +113,7 @@ export function VelocityMarquee({ items, base = 3 }: { items: string[]; base?: n
   const dir = useRef(1);
   const x = useTransform(offset, (v) => `${(((v % 50) + 50) % 50) * -1}%`);
   useAnimationFrame((_, delta) => {
-    if (!inView || prefersReducedMotion) return;
+    if (!inView || prefersReducedMotion()) return;
     const f = factor.get();
     if (f < 0) dir.current = -1; else if (f > 0) dir.current = 1;
     offset.set(offset.get() + dir.current * base * (delta / 1000) * (1 + Math.abs(f)));
@@ -110,13 +129,16 @@ export function VelocityMarquee({ items, base = 3 }: { items: string[]; base?: n
 /* Staggered chip entrance for skill lists. */
 export function StaggerList({ items, className }: { items: string[]; className?: string }) {
   const ref = useRef<HTMLUListElement>(null);
+  const [motionReady, setMotionReady] = useState(false);
   const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
-  if (prefersReducedMotion) return <ul className={className} role="list">{items.map((it) => <li key={it}>{it}</li>)}</ul>;
+  useEffect(() => {
+    if (!prefersReducedMotion()) setMotionReady(true);
+  }, []);
   return (
     <ul ref={ref} className={className} role="list">
       {items.map((it, i) => (
         <motion.li key={it}
-          initial={{ opacity: 0, y: 10, scale: 0.94 }}
+          initial={motionReady ? { opacity: 0, y: 10, scale: 0.94 } : false}
           animate={inView ? { opacity: 1, y: 0, scale: 1 } : undefined}
           transition={{ type: 'spring', bounce: 0, duration: 0.55, delay: 0.05 + i * 0.045 }}
         >{it}</motion.li>
@@ -127,6 +149,7 @@ export function StaggerList({ items, className }: { items: string[]; className?:
 
 /* React Bits "TargetCursor": a crosshair that snaps around interactive targets. Fine pointers only. */
 export function TargetCursor() {
+  const enabled = useRichMotion();
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const w = useMotionValue(28);
@@ -139,7 +162,7 @@ export function TargetCursor() {
   const ring = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!richMotion) return;
+    if (!enabled) return;
     document.documentElement.classList.add('has-cursor');
     let locked: Element | null = null;
     const onMove = (e: PointerEvent) => {
@@ -175,9 +198,9 @@ export function TargetCursor() {
       window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [x, y, w, h]);
+  }, [enabled, x, y, w, h]);
 
-  if (!richMotion) return null;
+  if (!enabled) return null;
   return (
     <>
       <motion.div ref={ring} className="cur-ring" aria-hidden="true" style={{ x: sx, y: sy, width: sw, height: sh }}>

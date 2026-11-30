@@ -1,0 +1,9 @@
+/* Shared inertial scrolling and optical chapter transitions. */
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.iris-home.fluid-motion-ready [data-reveal],.iris-home.fluid-motion-ready [data-iris],.iris-home.fluid-motion-ready [data-cine],.evidence-preview-shell:has(.fluid-motion-ready) .footer [data-cine]{transition:none}
+.iris-home [data-cine="title"]{clip-path:inset(0 0 calc((1 - var(--cine-progress))*8%) 0)}
+.iris-home [data-cine="panel"]{clip-path:inset(calc((1 - var(--cine-progress))*3%) 0 round 10px)}
+@media(prefers-reduced-motion:reduce){.iris-home [data-cine],.iris-home [data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}}

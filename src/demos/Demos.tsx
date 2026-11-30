@@ -54,9 +54,9 @@ export function CaneDemo() {
 
 // VerifAI: split an answer into claims, judge each against a tiny evidence base.
 const KB: { test: RegExp; verdict: 'supported' | 'contradicted'; note: string }[] = [
-  { test: /water (freezes|boils).*(0|zero)\s*°?\s*c/i, verdict: 'supported', note: 'Matches KB: water freezes at 0 °C at 1 atm.' },
-  { test: /water boils.*(100)\s*°?\s*c/i, verdict: 'supported', note: 'Matches KB: water boils at 100 °C at 1 atm.' },
-  { test: /water boils.*(50|60|70|80|90)\s*°?\s*c/i, verdict: 'contradicted', note: 'KB says 100 °C at sea level.' },
+  { test: /water freezes.*\b(?:0|zero)\s*°?\s*c\b/i, verdict: 'supported', note: 'Matches KB: water freezes at 0 °C at 1 atm.' },
+  { test: /water boils.*\b100\s*°?\s*c\b/i, verdict: 'supported', note: 'Matches KB: water boils at 100 °C at 1 atm.' },
+  { test: /water boils.*\b(?:50|60|70|80|90)\s*°?\s*c\b/i, verdict: 'contradicted', note: 'KB says 100 °C at sea level.' },
   { test: /great wall.*visible.*(space|moon)/i, verdict: 'contradicted', note: 'KB: not visible to the naked eye from orbit.' },
   { test: /python.*(created|released).*guido/i, verdict: 'supported', note: 'Matches KB: created by Guido van Rossum.' },
   { test: /fastapi.*(built on|uses).*starlette/i, verdict: 'supported', note: 'Matches KB: FastAPI is built on Starlette.' },

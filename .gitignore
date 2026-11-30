@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Environment variables
 .env
@@ -44,3 +43,6 @@ Desktop.ini
 # Impeccable local state
 .impeccable/review/
 .impeccable/config.local.json
+
+# Temporary SSR build
+.ssr-temp/

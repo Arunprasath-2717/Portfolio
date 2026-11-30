@@ -1,0 +1,71 @@
+/* Architectural hero: static lighting, sticky opening, no tracking effects. */
+.evidence-preview-shell{--e-gutter:clamp(1.1rem,2.8vw,3.6rem)}
+.chapter-home .mv-wrap,.evidence-preview-shell .e-case-wrap{width:100%;max-width:1800px}
+.evidence-preview-shell .chapter-finale>.wrap{max-width:1800px}
+.elite-hero-stage{position:relative;min-height:124svh;background:#08090b}
+.chapter-home .elite-hero{position:sticky;top:0;height:100svh;min-height:100svh;overflow:hidden;isolation:isolate;background:#0b0b0e;padding:clamp(5.5rem,12vh,8rem) var(--e-gutter) 1.5rem}
+.chapter-home .elite-hero .mv-hero-inner{max-width:1600px;width:100%;min-height:0}
+.chapter-home .elite-hero .mv-hero-copy{max-width:100%;padding:1.5rem 0}
+.elite-specialty{font-size:clamp(.73rem,1.2vw,1rem);font-weight:500;letter-spacing:.045em;color:#d2d3d9;margin-bottom:1.8rem}
+.elite-specialty span{color:#ff899a;padding:0 .35em}
+.chapter-home .elite-hero .recut-name{font:700 clamp(3rem,8.7vw,10rem)/1.03 var(--chapter-display);letter-spacing:-.055em;white-space:normal;max-width:100%;margin:0 auto;text-wrap:balance;text-shadow:0 12px 45px #0007}
+.chapter-home .elite-hero .recut-description{font-size:clamp(.95rem,1.3vw,1.15rem);max-width:49ch;margin:1.5rem auto 0;line-height:1.65}
+.chapter-home .elite-hero .recut-actions{margin-top:2rem;gap:1.5rem}
+.chapter-home .elite-hero .recut-footer{padding-top:.9rem;border-top:1px solid #ffffff19}
+.chapter-home .mv-about{position:relative;background:#08090b;padding-block:clamp(3.5rem,6vw,6.5rem)}
+.chapter-home .mv-work{padding-top:clamp(2.5rem,5vw,5rem);padding-bottom:clamp(3rem,6vw,6rem);border-top:1px solid #ffffff1b}
+.chapter-home .mv-lab{padding-block:clamp(3rem,5vw,5.5rem)}
+.chapter-home .mv-skills{padding-block:clamp(3.5rem,6vw,6.5rem) 2.5rem}
+.chapter-home .mv-archive{padding-block:clamp(2.5rem,5vw,5rem);border-top:1px solid #ffffff1b}
+.chapter-home .folio-grid{column-gap:clamp(1.2rem,3vw,3rem)}
+.chapter-home .folio-cover .iris-visual{aspect-ratio:1.65}
+.linux-workspace{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;border-block:1px solid #ffffff24;margin-top:clamp(2rem,5vw,4rem);padding:clamp(1.5rem,4vw,3rem) 0}
+.linux-copy h3{font:700 clamp(2rem,4vw,4.2rem)/1.05 var(--chapter-display);letter-spacing:-.055em;margin:.7rem 0 1rem}
+.linux-copy>p:not(.chapter-overline){font-size:.95rem;line-height:1.7;color:#c4c6cf;max-width:40ch}
+.linux-tools{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1.3rem;font-size:.76rem;color:#d1d2d8}
+.linux-tools span{padding-bottom:.35rem;border-bottom:1px solid #ffffff35}
+.linux-terminal{background:#101115;border:1px solid #ffffff30;border-radius:10px;overflow:hidden;min-width:0;box-shadow:0 15px 45px #0003}
+.linux-terminal-bar,.linux-terminal-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.68rem;color:#b8bac4;padding:.75rem 1rem;background:#191a20}
+.linux-terminal-bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d2042d;margin-right:.4rem}
+.linux-terminal-body{padding:1.2rem;font:400 clamp(.72rem,1.1vw,.9rem)/1.9 'B612 Mono',monospace;color:#e6e6ea;overflow-wrap:anywhere}
+.linux-terminal-body p>span{color:#ff899a;margin-right:.5em}.linux-terminal-body .linux-comment{color:#9497a2}
+.linux-terminal-body .linux-comment:not(:first-child){margin-top:.65rem}
+.linux-terminal-foot{border-top:1px solid #ffffff1c;background:#101115}
+@media(min-width:1801px){.chapter-home .mv-wrap,.evidence-preview-shell .e-case-wrap{max-width:none}.evidence-preview-shell .chapter-finale>.wrap{max-width:none}}
+@media(max-width:760px){.elite-hero-stage{min-height:112svh}.chapter-home .elite-hero{padding:5.7rem var(--e-gutter) 1rem}.chapter-home .elite-hero .recut-name{font-size:clamp(3rem,10.5vw,5.4rem);max-width:10ch;line-height:1.05}.elite-specialty{font-size:.72rem;margin-bottom:1.1rem;line-height:1.6}.chapter-home .elite-hero .recut-description{font-size:.9rem;max-width:34ch}.chapter-home .elite-hero .recut-footer{font-size:.58rem}.linux-workspace{grid-template-columns:1fr;gap:1.4rem}.chapter-home .folio-cover .iris-visual{aspect-ratio:1.45}.linux-terminal-foot{font-size:.6rem}}
+@media(max-height:600px){.elite-hero-stage{min-height:0}.chapter-home .elite-hero{position:relative;height:auto;min-height:100svh;padding-top:5.5rem}.chapter-home .elite-hero .recut-name{font-size:clamp(2.8rem,7vw,5.5rem)}.elite-specialty{margin-bottom:.6rem}.chapter-home .elite-hero .recut-description{margin-top:.65rem}.chapter-home .elite-hero .recut-actions{margin-top:1rem}}
+@media(prefers-reduced-motion:reduce){.elite-hero-stage{min-height:0}.chapter-home .elite-hero{position:relative}}
+
+/* Full-bleed liquid metal, calm autonomous motion. */
+.chapter-home .elite-hero{background:#08090b}
+.liquid-metal{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#08090b}
+.liquid-metal canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.liquid-metal-fallback{position:absolute;inset:0;background:linear-gradient(117deg,#08090b 0%,#45101b 15%,#1d0e14 25%,#08090b 37%,#241017 58%,#7a0d25 72%,#201018 87%,#08090b 100%)}
+.liquid-metal:has(canvas[data-ready=true]) .liquid-metal-fallback{display:none}
+.liquid-metal-veil{position:absolute;inset:0;background:radial-gradient(ellipse 48% 42% at 50% 49%,#08090bc9 0%,#08090b99 45%,#08090b15 100%),linear-gradient(0deg,#08090b 0%,#08090b33 17%,transparent 38%,transparent 82%,#08090b44 100%)}
+.chapter-home .elite-hero .recut-name{text-shadow:0 3px 40px #000a}
+@media(max-width:760px){.liquid-metal-veil{background:radial-gradient(ellipse 84% 46% at 50% 49%,#08090bd9,#08090b90 55%,transparent 100%),linear-gradient(0deg,#08090b,transparent 24%,transparent 83%,#08090b55)}}
+
+.liquid-metal-veil{background:radial-gradient(ellipse 45% 40% at 50% 48%,#08090bd9 0%,#08090ba6 45%,#08090b0d 100%),linear-gradient(0deg,#08090b,transparent 18%,transparent 85%,#08090b40)}
+@media(max-width:760px){.liquid-metal-veil{background:radial-gradient(ellipse 78% 38% at 50% 48%,#08090bd9,#08090b8c 55%,transparent),linear-gradient(0deg,#08090b,transparent 20%,transparent 85%,#08090b44)}}
+
+/* Neon light accents, with cherry red retained as the base. */
+.evidence-preview-shell{--neon-red:#ff073a}
+.elite-specialty span,.quiet-brand span{color:var(--neon-red)}
+.quiet-selector::after{background:var(--neon-red);box-shadow:0 0 7px #ff073a80}
+.recut-work:hover{background:#ff073a;border-color:#ff073a;box-shadow:0 0 20px #ff073a35}
+.recut-scroll:hover{border-color:var(--neon-red)}
+
+/* Prismatic film glass: stationary fins with animated internal reflections. */
+.liquid-metal-veil{background:radial-gradient(ellipse 38% 39% at 50% 48%,#08090b68 0%,#08090b28 57%,transparent 100%),linear-gradient(0deg,#08090b 0%,#08090b05 13%,transparent 88%,#08090b24 100%)}
+.liquid-metal-fallback{background:repeating-linear-gradient(121deg,transparent 0%,transparent 8.9%,#ffffff0c 9%,#0005 9.3%,transparent 9.5%),linear-gradient(121deg,#ad082b,#1a0b11 20%,#08090b 35%,#08090b 60%,#9e0828 82%,#ef123b)}
+.chapter-home .elite-hero .recut-name{letter-spacing:-.055em;font-size:clamp(3rem,8.7vw,10rem);text-shadow:none;color:#ede7e5}
+.chapter-home .elite-hero .recut-name .prism-name{display:inline;background-color:#e0d9d7;background-image:url('/metal-title.svg');background-size:175% 170%;background-position:18% 46%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:prism-title-flow 19s ease-in-out infinite alternate}
+@keyframes prism-title-flow{0%{background-position:0% 36%}50%{background-position:50% 65%}100%{background-position:100% 28%}}
+@media(max-width:760px){.liquid-metal-veil{background:radial-gradient(ellipse 76% 40% at 50% 48%,#08090b72,#08090b36 55%,transparent),linear-gradient(0deg,#08090b,transparent 16%,transparent 85%,#08090b32)}.chapter-home .elite-hero .recut-name{font-size:clamp(2.5rem,10.5vw,5.4rem);max-width:100%}}
+@media(prefers-reduced-motion:reduce){.chapter-home .elite-hero .recut-name .prism-name{animation:none!important}}
+/* Retain uppercase name and the approved prismatic lighting. */
+.chapter-home .elite-hero .recut-name{font-size:clamp(3rem,8.2vw,9.6rem);letter-spacing:-.052em;text-transform:uppercase}
+.chapter-home .elite-hero .recut-name .prism-name{font-weight:700;text-transform:uppercase}
+.chapter-home .elite-hero .elite-specialty{margin:1.1rem auto 0}
+@media(max-width:760px){.chapter-home .elite-hero .recut-name{font-size:clamp(1.9rem,9.2vw,5.2rem);letter-spacing:-.045em}.chapter-home .elite-hero .elite-specialty{margin-top:1rem}}

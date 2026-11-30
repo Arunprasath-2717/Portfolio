@@ -6,7 +6,7 @@ import { gsap, prefersReducedMotion } from '../lib/smooth';
 import { useMeta } from '../lib/meta';
 import { Link } from '../lib/router';
 import { CAPABILITIES, CERTS, FLAGSHIPS, INK_LABEL, LINKS, PROFILE, RAIL, WORKS, type Ink } from '../content';
-import { FlagshipStrip, INK_VAR } from '../components/Strip';
+import { FlagshipStrip } from '../components/Strip';
 import { Arrow } from '../components/Icons';
 import { useReveals } from '../lib/reveal';
 import { BlurHeading, StaggerList, TiltSpot, VelocityMarquee } from '../components/fx/Motion';
@@ -17,6 +17,14 @@ gsap.registerPlugin(Flip);
 type Filter = 'all' | Ink;
 const TICKER = CAPABILITIES.filter((c) => c.title !== 'Core CS').flatMap((c) => c.items);
 const FILTERS: Filter[] = ['all', 'amber', 'cobalt', 'red'];
+
+function FlapLine({ text }: { text: string }) {
+  return (
+    <span className="flap-line" data-flap="" aria-hidden="true">
+      {Array.from(text).map((char, index) => <span className="flap" key={`${char}-${index}`}>{char}</span>)}
+    </span>
+  );
+}
 
 function Header() {
   const ref = useRef<HTMLElement>(null);
@@ -30,9 +38,8 @@ function Header() {
       <div className="strip strip--self" data-ink="amber">
         <div className="strip-holder" aria-hidden="true"><span>Active</span></div>
         <div className="self-call">
-          <h1 id="hero-h" className="self-name">
-            <span className="flap-line" data-flap="">Arun</span>
-            <span className="flap-line" data-flap="">Prasath P</span>
+          <h1 id="hero-h" className="self-name" aria-label={PROFILE.name}>
+            <FlapLine text="Arun" />{' '}<FlapLine text="Prasath P" />
           </h1>
           <p className="self-role" data-hero-fade="">{PROFILE.role}</p>
         </div>
@@ -79,7 +86,7 @@ function WorkBoard() {
 
   const choose = (f: Filter) => {
     if (f === filter) return;
-    if (!prefersReducedMotion && listRef.current) flipState.current = Flip.getState(listRef.current.children);
+    if (!prefersReducedMotion() && listRef.current) flipState.current = Flip.getState(listRef.current.children);
     setFilter(f);
   };
 
@@ -118,15 +125,15 @@ function WorkBoard() {
             <div className="slot-main">
               <h3 className="slot-name">
                 {w.route
-                  ? <Link to={w.route} curtain={{ label: w.name, ink: INK_VAR[w.ink] }}>{w.name}</Link>
+                  ? <Link to={w.route}>{w.name}</Link>
                   : <Link to={w.href}>{w.name}</Link>}
               </h3>
               <p className="slot-blurb">{w.blurb}</p>
             </div>
             <p className="slot-stack">{w.stack.join(' · ')}</p>
             <div className="slot-acts">
-              {w.route && <Link to={w.route} className="slot-act" curtain={{ label: w.name, ink: INK_VAR[w.ink] }} aria-label={`${w.name} case study`}>Case <Arrow /></Link>}
-              <Link to={w.href} className="slot-act" aria-label={`${w.name} source on GitHub`}>Code <Arrow dir="out" /></Link>
+              {w.route && <Link to={w.route} className="slot-act" aria-label={`${w.name} case study`}>Case <Arrow /></Link>}
+              <Link to={w.href} className="slot-act" aria-label={`Code — ${w.name} source on GitHub`}>Code <Arrow dir="out" /></Link>
               {w.live && <Link to={w.live} className="slot-act" aria-label={`${w.name} live demo`}>Live <Arrow dir="out" /></Link>}
             </div>
           </li>
@@ -192,7 +199,7 @@ export default function Home() {
   const scope = useRef<HTMLElement>(null);
   useMeta(
     'Arun Prasath P | Software Engineer, Backend + Applied AI',
-    'Portfolio of Arun Prasath P, a CSE student building FastAPI backends and NLP pipelines: Atlox AI, VerifAI, CANE, CadastraVision.',
+    'Portfolio of Arun Prasath P, a CSE student building FastAPI backends and NLP pipelines: Atlox AI, VerifAI, CadastraVision.',
     '/',
   );
   useReveals(scope, true);

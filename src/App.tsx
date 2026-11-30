@@ -1,34 +1,52 @@
-import { useEffect } from 'react';
+import CardMotion from './components/CardMotion';
+import {useEffect} from 'react';
+import {initSmoothScroll,destroySmoothScroll} from './lib/smooth';
+import CinematicIntro from './components/CinematicIntro';
 import { RouterProvider, useRouter } from './lib/router';
-import { initSmoothScroll } from './lib/smooth';
 import { FLAGSHIPS } from './content';
 import { Nav, Footer } from './components/Chrome';
-import Home from './pages/Home';
+import HomePreview from './pages/HomePreview';
 import CaseStudy from './pages/CaseStudy';
 import NotFound from './pages/NotFound';
-import { ScrollProgress, TargetCursor } from './components/fx/Motion';
-import { installClickSpark } from './components/fx/anime';
+
+export type AppProps = { initialPath?: string; buildYear: number };
 
 function Routes() {
   const { path } = useRouter();
-  if (path === '/') return <Home />;
-  const m = path.match(/^\/work\/([a-z0-9-]+)$/);
-  const project = m && FLAGSHIPS.find((f) => f.slug === m[1]);
+  if (path === '/') return <HomePreview />;
+  const match = path.match(/^\/work\/([a-z0-9-]+)$/);
+  const project = match && FLAGSHIPS.find((item) => item.slug === match[1]);
   if (project) return <CaseStudy key={project.slug} project={project} />;
   return <NotFound />;
 }
 
-export default function App() {
-  useEffect(() => initSmoothScroll(), []);
-  useEffect(() => installClickSpark(), []);
+function AppFrame({ buildYear }: { buildYear: number }) {
+  const {path}=useRouter();
+  const project=FLAGSHIPS.find(p=>path==='/work/'+p.slug);
+  useEffect(()=>{const reduce=matchMedia('(prefers-reduced-motion:reduce)');const sync=()=>{if(reduce.matches)destroySmoothScroll();else initSmoothScroll();};sync();reduce.addEventListener('change',sync);return()=>{reduce.removeEventListener('change',sync);destroySmoothScroll();};},[]);
+  if(project)return <div className="evidence-preview-shell standalone-project">
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="standalone-nav"><a href="/#flagships" className="standalone-back">← Portfolio</a><span>{project.name}</span><a href={project.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a></header>
+    <CaseStudy key={project.slug} project={project}/>
+    <footer className="standalone-footer"><a href="/#flagships">← All selected projects</a><span>© {buildYear} Arun Prasath P</span><a href="/#contact">Contact ↗</a></footer>
+    <CardMotion/>
+  </div>;
   return (
-    <RouterProvider>
+    <div className="evidence-preview-shell">
       <a className="skip" href="#main">Skip to content</a>
-      <ScrollProgress />
       <Nav />
       <Routes />
-      <Footer />
-      <TargetCursor />
+      <Footer year={buildYear} />
+      <CardMotion/>
+      <CinematicIntro />
+    </div>
+  );
+}
+
+export default function App({ initialPath = '/', buildYear }: AppProps) {
+  return (
+    <RouterProvider initialPath={initialPath}>
+      <AppFrame buildYear={buildYear} />
     </RouterProvider>
   );
 }

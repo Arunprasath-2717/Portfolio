@@ -1,15 +1,12 @@
 import { animate } from 'animejs/animation';
-import { splitText, scrambleText } from 'animejs/text';
+import { scrambleText } from 'animejs/text';
 import { stagger } from 'animejs/utils';
 import { prefersReducedMotion } from '../../lib/smooth';
 
-/* Split-flap board reveal for the hero name: each letter flips down into place like a departures board.
-   Uses anime.js splitText (accessible mode keeps the original text for screen readers). */
+/* Split-flap board reveal for the hero name: each visible letter flips down into place. */
 export function splitFlap(root: HTMLElement | null, delay = 150) {
-  if (!root || prefersReducedMotion) return () => {};
-  const targets = root.querySelectorAll<HTMLElement>('[data-flap]');
-  const splits = Array.from(targets).map((t) => splitText(t, { chars: { class: 'flap' }, accessible: true }));
-  const chars = splits.flatMap((s) => s.chars as HTMLElement[]);
+  if (!root || prefersReducedMotion()) return () => {};
+  const chars = root.querySelectorAll<HTMLElement>('[data-flap] .flap');
   const anim = animate(chars, {
     rotateX: [{ from: -95, to: 12, duration: 520 }, { to: 0, duration: 380 }],
     opacity: { from: 0, to: 1, duration: 260 },
@@ -17,12 +14,12 @@ export function splitFlap(root: HTMLElement | null, delay = 150) {
     ease: 'out(4)',
     delay: stagger(42, { start: delay }),
   });
-  return () => { anim.revert(); splits.forEach((s) => s.revert()); };
+  return () => anim.revert();
 }
 
-/* Decrypt the data fields once the name has landed (React Bits DecryptedText / anime.js scrambleText). */
+/* Decrypt the data fields once the name has landed (anime.js scrambleText). */
 export function decode(root: HTMLElement | null, delay = 650) {
-  if (!root || prefersReducedMotion) return () => {};
+  if (!root || prefersReducedMotion()) return () => {};
   const els = root.querySelectorAll<HTMLElement>('[data-decode]');
   const anim = animate(els, {
     innerHTML: scrambleText({ chars: 'A-Z0-9', duration: 900 }),
@@ -33,7 +30,7 @@ export function decode(root: HTMLElement | null, delay = 650) {
 
 /* React Bits "ClickSpark": short-lived ticks burst from the press point. Delegated globally. */
 export function installClickSpark() {
-  if (prefersReducedMotion) return () => {};
+  if (prefersReducedMotion()) return () => {};
   const onDown = (e: PointerEvent) => {
     const t = (e.target as Element).closest('.btn, .filter, .self-link, .link-tag, .nav-mark');
     if (!t) return;

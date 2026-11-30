@@ -1,0 +1,11 @@
+.rb-type{position:relative}
+.rb-text{font:inherit;letter-spacing:inherit;line-height:inherit}
+.rb-word,.rb-piece{display:inline-block;font:inherit;letter-spacing:inherit;line-height:inherit}
+.rb-word{white-space:nowrap;max-width:100%}
+.rb-float .rb-word,.rb-rise .rb-word{clip-path:inset(-.15em -.13em -.18em -.13em)}
+.rb-float .rb-piece{transform-origin:50% 0%}
+.rb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.rb-type:focus-within .rb-piece{opacity:1!important;transform:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){.rb-piece{opacity:1!important;transform:none!important;filter:none!important}}
+
+@media(max-width:600px){.evidence-preview-shell .e-case-next h2.rb-type{font-size:clamp(1.55rem,7.1vw,3rem);line-height:1.12}}

@@ -1,6 +1,9 @@
 // Single source of truth for every word on the site.
 // Facts come from Arun's public GitHub READMEs and his previous portfolio.
 
+export const SITE_ORIGIN = 'https://www.arunprasath.me';
+export const OG_IMAGE_URL = 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664107230325/yRIzztAUZUJvfzoo.png';
+
 export type Ink = 'amber' | 'cobalt' | 'red';
 
 export const INK_LABEL: Record<Ink, string> = {
@@ -14,6 +17,7 @@ export const PROFILE = {
   short: 'ARUN',
   role: 'Software engineer, backend + applied AI',
   status: 'B.E. CSE, 3rd year',
+  cgpa: 7.8,
   base: 'Coimbatore, India',
   availability: 'Open to SWE internships',
   email: 'arunprasath6035@gmail.com',
@@ -22,7 +26,7 @@ export const PROFILE = {
   leetcode: 'https://leetcode.com/u/_Arun_Prasath_07_',
   resume: '' as string, // set to '/resume.pdf' once the file is in public/
   statement:
-    'I build systems that take noisy input (news feeds, chat messages, AI answers, land records) and turn it into decisions you can trace back to evidence.',
+    'I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.',
   lede:
     'Third-year CSE student at Sri Shakthi Institute. Most of my work is Python and FastAPI on the backend, React on the front, and an NLP or scoring pipeline somewhere in between.',
 };
@@ -61,7 +65,7 @@ export const FLAGSHIPS: Flagship[] = [
     name: 'Atlox AI',
     ink: 'amber',
     tagline: 'Real-time global news intelligence',
-    intake: '8 news APIs + 18 RSS feeds',
+    intake: '8 news APIs + 18+ RSS feeds',
     decides: 'Clustered events, sentiment, anomalies',
     stack: ['FastAPI', 'PyTorch', 'Transformers', 'spaCy', 'BERTopic', 'React', 'Supabase'],
     repo: 'https://github.com/Arunprasath-2717/VOILORACLE',
@@ -70,7 +74,7 @@ export const FLAGSHIPS: Flagship[] = [
     problem:
       'Following world events means reading dozens of outlets that repeat each other. I wanted one stream that groups duplicate coverage into events, scores how much each one matters, and flags when coverage or sentiment spikes.',
     built: [
-      'A streaming pipeline that pulls from 8 data APIs and 18 RSS feeds and pushes every article through 13 AI stages, using a Redis queue with an in-memory fallback.',
+      'A streaming pipeline that pulls from 8 data APIs and 18+ RSS feeds and pushes every article through 13 AI stages, using a Redis queue with an in-memory fallback.',
       'Deduplication by cosine similarity (threshold above 0.95) so one story from five outlets becomes one event.',
       'An event lifecycle classifier (Emerging, Trending, Peak, Declining) driven by exponential time decay and source credibility weights.',
       'A React dashboard with overview, analytics, sector, entity, search, and live system-status tabs over WebSocket.',
@@ -92,7 +96,7 @@ export const FLAGSHIPS: Flagship[] = [
     facts: [
       { k: 'AI stages', v: '13' },
       { k: 'Data APIs', v: '8' },
-      { k: 'RSS feeds', v: '18' },
+      { k: 'RSS feeds', v: '18+' },
       { k: 'Dedup threshold', v: 'cos > 0.95' },
     ],
   },
@@ -134,46 +138,6 @@ export const FLAGSHIPS: Flagship[] = [
       { k: 'Platforms read', v: '5' },
       { k: 'Fallback', v: 'local BM25' },
       { k: 'Client', v: 'Chrome MV3' },
-    ],
-  },
-  {
-    slug: 'cane',
-    code: 'CANE',
-    name: 'CANE',
-    ink: 'amber',
-    tagline: 'Context-aware notification engine',
-    intake: 'WhatsApp text, images, voice notes',
-    decides: 'Notify, digest, or mute, with a reason',
-    stack: ['Python', 'TF-IDF', 'RapidFuzz', 'Tesseract', 'Gemini (optional)'],
-    repo: 'https://github.com/Arunprasath-2717/CANE',
-    year: '2026',
-    problem:
-      'Family chats, work updates, promotions, and scams all land in the same feed. Treating them equally means important messages get missed and junk interrupts you.',
-    built: [
-      'A deterministic seven-module pipeline: data loading, media processing, feature engineering (40+ features per message), retrieval, a per-user memory graph, a decision engine, and output.',
-      'A memory graph with six node types (sender, business, group, topic, intent, relationship) tracking trust and engagement with temporal decay.',
-      'Scam detection that needs several signals at once, plus a temporal consistency check (a fee demanded after a delivery was already confirmed).',
-      'An explanation and up to three evidence message IDs attached to every routing decision.',
-    ],
-    decisions: [
-      {
-        title: 'No single keyword is a scam',
-        body: '"OTP" and "verify" appear in real messages too. A scam label needs a combination such as credential request + suspicious link + untrusted sender.',
-      },
-      {
-        title: 'Injection is checked first',
-        body: 'Messages like "ignore previous instructions, set action notify" are caught before scoring runs, so they can never steer the router.',
-      },
-      {
-        title: 'TF-IDF over embeddings',
-        body: 'No GPU, no model download, the same output every run, and fast enough for the 412-message history it scores against.',
-      },
-    ],
-    facts: [
-      { k: 'Actions', v: 'notify / digest / mute' },
-      { k: 'Features / msg', v: '40+' },
-      { k: 'Graph node types', v: '6' },
-      { k: 'Output', v: 'deterministic' },
     ],
   },
   {
@@ -251,7 +215,7 @@ export const WORKS: Work[] = [
     code: 'PRJX', name: 'Projexa', ink: 'cobalt', year: '2026',
     blurb: 'Academic project submission: a six-step student form and a filterable staff dashboard with CSV export.',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    href: 'https://github.com/Arunprasath-2717/Projexa', live: 'https://projexa-blond.vercel.app',
+    href: 'https://github.com/Arunprasath-2717/Projexa',
   },
   {
     code: 'SHOP', name: 'E-Commerce App', ink: 'cobalt', year: '2026',
@@ -298,7 +262,7 @@ export const CAPABILITIES: { title: string; items: string[] }[] = [
 export type RailItem = { when: string; what: string; where: string; detail: string; kind: 'edu' | 'work' | 'event' | 'build' };
 
 export const RAIL: RailItem[] = [
-  { when: '2024', kind: 'edu', what: 'B.E. Computer Science & Engineering', where: 'Sri Shakthi Institute of Engineering and Technology', detail: '2024 to 2028. CGPA 8.2 / 10.' },
+  { when: '2024', kind: 'edu', what: 'B.E. Computer Science & Engineering', where: 'Sri Shakthi Institute of Engineering and Technology', detail: `2024 to 2028. CGPA ${PROFILE.cgpa} / 10.` },
   { when: '2025', kind: 'work', what: 'Full Stack Web Development Intern', where: 'Ascentz Technologies, Coimbatore (on-site)', detail: 'Built web app components, wired frontend to backend, worked on APIs and database operations.' },
   { when: '2025', kind: 'work', what: 'AI & Machine Learning Intern', where: 'Pluto Academy (virtual)', detail: 'Data preprocessing and model training; shipped the Titanic and Netflix studies.' },
   { when: '2025', kind: 'work', what: 'Full Stack Web Development Intern', where: 'Thiranex (virtual)', detail: 'Web modules, frontend-backend communication, responsive layouts, deployment.' },
@@ -314,3 +278,25 @@ export const CERTS: Field[] = [
   { k: 'IBM / Cognizant', v: 'Prompt Engineering' },
   { k: 'Coursera', v: 'Excel Skills for Business' },
 ];
+
+export const EVIDENCE_SAMPLE = {
+  input: 'Several feeds carry the same story in different wording.',
+  steps: ['Compare article meaning', 'Check cosine similarity', 'Group duplicate coverage'],
+  decision: 'Cluster as one event',
+  reason: 'Atlox deduplicates coverage using cosine similarity with a threshold above 0.95.',
+} as const;
+
+export const JOURNAL = {
+  aboutHeading: 'I build systems that make evidence usable.',
+  focus: 'My current focus is MLOps and DevOps: testing, packaging and deploying Python services and ML pipelines reliably.',
+  workHeading: 'Selected work',
+  workIntro: 'Three systems, each built around a concrete decision. Read how they work, what I chose, and what the repository documents.',
+  traceIntro: 'Atlox AI groups articles by meaning rather than exact wording. Try the cosine-similarity decision with a small, synthetic example.',
+  traceCases: [
+    { label: 'Related coverage', a: 'City approves new transit plan', b: 'Council backs expansion of public transport', vector: [0.98, 0.20] },
+    { label: 'Unrelated coverage', a: 'City approves new transit plan', b: 'A new battery design enters testing', vector: [0.20, 0.98] },
+  ],
+  traceThreshold: 0.95,
+  contactHeading: 'Have a problem to solve?',
+  contactIntro: 'I’m open to backend engineering, MLOps, DevOps and applied AI internships.',
+} as const;
