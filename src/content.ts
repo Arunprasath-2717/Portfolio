@@ -20,7 +20,7 @@ export const PROFILE = {
   status: 'B.E. CSE, 3rd year',
   cgpa: 7.9,
   base: 'Coimbatore, India',
-  availability: 'Open to SWE internships',
+  availability: 'Open to backend, MLOps and AI internships',
   email: 'arunprasath6035@gmail.com',
   github: 'https://github.com/Arunprasath-2717',
   linkedin: 'https://www.linkedin.com/in/arun-prasath-p-6ar01333/',
@@ -29,7 +29,7 @@ export const PROFILE = {
   statement:
     'I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.',
   lede:
-    'Third-year CSE student at Sri Shakthi Institute. Most of my work is Python and FastAPI on the backend, React on the front, and an NLP or scoring pipeline somewhere in between.',
+    'I build Python and FastAPI services, React interfaces and NLP pipelines that make complex information useful.',
 };
 
 export const LINKS = [

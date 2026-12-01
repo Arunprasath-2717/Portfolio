@@ -1,4 +1,3 @@
-import {NOTES} from './pages/Notes';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
@@ -11,7 +10,7 @@ export type PageMetadata = {
   canonical: string;
 };
 
-export const PUBLIC_ROUTES = ['/', '/ops', '/notes', ...NOTES.map(n=>'/notes/'+n.slug), ...FLAGSHIPS.map((project) => `/work/${project.slug}`)];
+export const PUBLIC_ROUTES = ['/', ...FLAGSHIPS.map((project) => `/work/${project.slug}`)];
 
 export function getPageMetadata(path: string): PageMetadata | null {
   if (path === '/') {
@@ -23,8 +22,6 @@ export function getPageMetadata(path: string): PageMetadata | null {
     };
   }
 
-  if(path==='/notes'||NOTES.some(n=>'/notes/'+n.slug===path))return {path,title:(NOTES.find(n=>'/notes/'+n.slug===path)?.title||'Engineering notes')+' | '+PROFILE.name,description:'Unfinished engineering post outlines.',canonical:SITE_ORIGIN+path};
-  if(path==='/ops')return {path,title:'Engineering operations | '+PROFILE.name,description:'Cached engineering health and documented project evidence.',canonical:SITE_ORIGIN+path};
   const match = path.match(/^\/work\/([a-z0-9-]+)$/);
   const project = match && FLAGSHIPS.find((item) => item.slug === match[1]);
   if (!project) return null;

@@ -1,0 +1,14 @@
+/* One small utility surface, no additional panels. */
+.quick-access{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:18px;z-index:45;display:flex;align-items:center;gap:1px;padding:3px;border:1px solid #d89a2b55;background:#08090bf5;border-radius:999px;box-shadow:0 6px 20px #0005}
+.quick-access a{min-height:40px;padding:0 .8rem;display:flex;align-items:center;color:#f2f4f3;text-decoration:none;font:500 .74rem Arial,sans-serif;border-radius:999px}
+.quick-access a:hover,.quick-access a:focus-visible{color:#d89a2b;background:#ffffff0b}
+.portfolio-boot .quick-access,.sakura-project-active .quick-access{visibility:hidden}
+.portrait-about-layout .studio-about-aside{align-content:center}
+.portrait-about-layout .studio-about-main{align-self:center}
+.portrait-about-layout .portrait-feature{margin-inline:auto}
+.claim-chip{border-bottom:1px dotted #d89a2b80;padding:0;line-height:inherit}
+.claim-chip small{font-size:.48em;vertical-align:super}
+.claim-popover{z-index:90;text-align:left;line-height:1.5}
+.journal-case-facts .claim-chip{font-size:inherit}
+.studio-education .claim-chip{font-size:inherit}
+@media(max-width:740px){.quick-access{right:10px;bottom:max(10px,env(safe-area-inset-bottom))}.quick-access a{min-height:44px;font-size:.72rem}.journal-footer{padding-bottom:64px}.portrait-about-layout .portrait-feature{margin:0 auto}.claim-popover{font-size:.78rem}}

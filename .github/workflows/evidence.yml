@@ -1,18 +1,13 @@
-name: Refresh engineering evidence
+name: Check documented claims
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 4 * * 1'
 permissions:
   contents: write
   pull-requests: write
-  actions: read
-  deployments: read
-concurrency:
-  group: portfolio-evidence-refresh
-  cancel-in-progress: false
 jobs:
-  refresh:
+  check:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -22,18 +17,14 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-claims.mjs
-      - run: node scripts/refresh-ops.mjs
-      - run: node scripts/build-index.mjs
-      - name: Open or update evidence review PR
+      - name: Review changed claims
         run: |
+          git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/claims.json src/data/faq.json server/index.json public/data/ops.json
-          git diff --cached --quiet && exit 0
-          git fetch origin automation/evidence-refresh || true
-          git switch -c automation/evidence-refresh
-          git commit -m "Refresh cached engineering evidence"
-          git push --force-with-lease origin automation/evidence-refresh || git push origin automation/evidence-refresh
-          if ! gh pr list --head automation/evidence-refresh --state open --json number --jq 'length' | grep -qx '[1-9][0-9]*'; then
-            gh pr create --head automation/evidence-refresh --base "${{ github.event.repository.default_branch }}" --title 'Review refreshed engineering evidence' --body 'Scheduled source checks and observations. Review stale claims and metric provenance; no inferred test counts.'
-          fi
+          branch="automation/claims-${{ github.run_id }}"
+          git switch -c "$branch"
+          git add src/data/claims.json
+          git commit -m "Flag changed evidence assertions"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" --title 'Review changed evidence claims' --body 'Review the flagged source assertions. No replacement metrics have been inferred.'

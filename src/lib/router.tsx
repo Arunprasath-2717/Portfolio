@@ -1,4 +1,3 @@
-import {keepRoleHash,roleHashTarget} from './role';
 import {flushSync} from 'react-dom';
 import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
@@ -18,7 +17,7 @@ export function normalizePath(path: string) {
   return clean === '' || clean === '/index' ? '/' : clean;
 }
 function scrollToHash(hash: string) {
-  const target=roleHashTarget(hash);if (target) requestAnimationFrame(() => {scrollToTarget(target);});
+  if (hash) requestAnimationFrame(() => {scrollToTarget(hash);});
 }
 type Pending = {project:Flagship;next:string;hash:string;committed:boolean};
 type Film = {project:Flagship;phase:'enter'|'exit'};
@@ -109,7 +108,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     if(pending.current)return;
     const url = new URL(to, window.location.origin);
     const next = normalizePath(url.pathname);
-    const hash = next==='/' ? keepRoleHash(url.hash) : url.hash;
+    const hash = url.hash;
     if (next === normalizePath(window.location.pathname)) {
       if (hash) {history.pushState(null, '', next + hash);scrollToHash(hash);}
       else scrollToTop();

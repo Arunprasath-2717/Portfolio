@@ -68,7 +68,7 @@ try {
   const ssr = await import(pathToFileURL(resolve(ssrRoot, 'entry-server.js')).href);
   const template = await readFile(resolve(distRoot, 'index.html'), 'utf8');
   const routes = ssr.PUBLIC_ROUTES;
-  if (!Array.isArray(routes) || routes.length < 4) throw new Error(`Expected portfolio prerender routes, got ${routes?.length ?? 'none'}.`);
+  if (!Array.isArray(routes) || routes.length !== 4) throw new Error(`Expected four prerender routes, got ${routes?.length ?? 'none'}.`);
 
   for (const route of routes) {
     const metadata = ssr.getPageMetadata(route);
