@@ -103,5 +103,60 @@
     "title": "Profile — Code Rush placement",
     "text": "Code Rush placement: 2nd place. Source checked 2026-12-01. Evidence status: self-reported.",
     "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "VerifAI — repository documentation",
+    "text": "## Verification engine The engine operates on **claims**, not a single opaque confidence score. Evidence and model judgments are recorded separately; uncertainty is preserved when reliable support is missing or conflicting. flowchart TD",
+    "url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L159-L165"
+  },
+  {
+    "title": "VerifAI — repository documentation",
+    "text": "## Quality gates & test rehearsal The [fullstack CI workflow](.github/workflows/ci.yml) checks backend quality, isolated regression tests, dependency audit, frontend TypeScript, security checks, build, and smoke tests. The [benchmark workflow](.github/workflows/refresh-public-leaderboard.yml) is a separate data refresh concern.",
+    "url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L474-L476"
+  },
+  {
+    "title": "VerifAI — repository documentation",
+    "text": "**Most recent documented rehearsal (2 November 2026):** GitHub Actions on `Final` passed its frontend, Python 3.12 backend, and fullstack status jobs; the backend run reported **1,412 passed, 1 PostgreSQL-specific skipped**. A separate isolated PostgreSQL regression reported **1,413 passed**. Results are a dated snapshot, not a future CI guarantee.",
+    "url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L498"
+  },
+  {
+    "title": "Atlox AI — repository documentation",
+    "text": "It combines **8 live data source APIs** with a **13-stage AI pipeline** built on state-of-the-art Hugging Face Transformers, spaCy NER, HDBSCAN clustering, BERTopic discovery, and custom anomaly detection — all served through a **premium React dashboard** with real-time visualizations, semantic search, and glassmorphism aesthetics.",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40"
+  },
+  {
+    "title": "Atlox AI — repository documentation",
+    "text": "| **Streaming Pipeline Engine** | Asynchronously pulls global data through 13 AI stages. Uses Redis message queue with graceful in-memory fallback. | | **Intelligent Database Systems** | SQLite locally, scalable to PostgreSQL with JSON/pgvector and Supabase cloud sync. | | **Event Lifecycle Classifier** | Categorizes events as Emerging, Trending, Peak, or Declining via exponential time decay. | | **Deduplication Engine** | Cosine similarity threshold (>0.95) removes duplicate articles across sources. | | **Source Credibility Subsystem** | Weights outcomes based on outlet trust scores (Reuters 0.95, BBC 0.90, Bloomberg 0.92, etc.). |",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L102-L106"
+  },
+  {
+    "title": "Atlox AI — repository documentation",
+    "text": "| 7 | **RSS Feeds** | Free | 18+ enterprise feeds: Reuters, BBC, NPR, Guardian, TechCrunch, Verge, WSJ + regional coverage |",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L122"
+  },
+  {
+    "title": "CadastraVision — repository documentation",
+    "text": "CadastraVision is a full-stack land administration platform designed to streamline cadastral parcel management, topological validation, conflict resolution, tamper-evident audit logging, and geospatial exports.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L3"
+  },
+  {
+    "title": "CadastraVision — repository documentation",
+    "text": "### 2. Backend Pytest Test Suite (280/280 Passed)",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L114"
+  },
+  {
+    "title": "CadastraVision — repository documentation",
+    "text": "### 3. Security Unit & Integration Tests (48/48 Passed)",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L120"
+  },
+  {
+    "title": "CadastraVision — repository documentation",
+    "text": "### 5. Full End-to-End (E2E) Smoke Test (8/8 Passed)",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L132"
+  },
+  {
+    "title": "CadastraVision — repository documentation",
+    "text": "* **Audit Trail**: Tamper-evident SHA-256 hash chaining on all parcel mutation events.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L154"
   }
 ]
