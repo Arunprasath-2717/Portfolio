@@ -32,6 +32,7 @@ import '@fontsource/charm/latin-700';
 import './signature-type.css';
 import './amber-cherry.css';
 import './mobile-fit.css';
+import './portrait.css';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/manrope';

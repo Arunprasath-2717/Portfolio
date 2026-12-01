@@ -50,3 +50,7 @@ Deploy the `dist/` output to a static host supporting clean URLs, or import the 
 ## Connect
 
 [GitHub](https://github.com/Arunprasath-2717) · [LinkedIn](https://www.linkedin.com/in/arun-prasath-p-6ar01333/)
+
+## Animation and accessibility
+
+The opening preloads the original dark-cherry leaf textures and renders the storm before introducing the name. Project transitions reuse the same renderer. The About portrait is a transparent half-body crop of the original photograph, with a WebGL point-cloud interaction that is initialized ahead of hover. Both effects retain reduced-motion fallbacks.

@@ -1,0 +1,33 @@
+/* Isolated portrait experiment. Remove this file and component to revert. */
+.evidence-preview-shell .studio-about .portrait-about-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(2rem,5vw,5rem)}
+.portrait-feature{width:min(100%,415px);margin:0 auto;min-width:0;position:relative}
+.portrait-topline,.portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:.7rem;font:400 .74rem/1.4 var(--signature-label);color:var(--warm-amber);letter-spacing:.035em}
+.portrait-topline{padding:.65rem 0;border-top:1px solid var(--amber-rule)}
+.portrait-stage{position:relative;aspect-ratio:720/828;isolation:isolate;cursor:crosshair;min-width:0;background:transparent;outline:none}
+.portrait-stage img{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:1}
+.portrait-points{position:absolute;inset:-8%;width:116%;height:116%;z-index:2;pointer-events:none}
+.portrait-caption{padding:.65rem 0;border-bottom:1px solid var(--amber-rule);color:#c8c3ba;letter-spacing:0}
+.portrait-caption button{background:transparent;border:1px solid var(--amber-rule);color:var(--warm-amber);font:inherit;min-height:44px;padding:.4rem .8rem;cursor:pointer;white-space:nowrap}
+.portrait-caption button:hover,.portrait-caption button[aria-pressed=true]{background:var(--dark-cherry);color:#fff}
+.portrait-about-layout .studio-about-main{min-width:0}
+.portrait-about-layout .studio-focus{margin-top:1.8rem;padding:1.25rem 0 0;border:0;border-top:1px solid var(--amber-rule)}
+.portrait-about-layout .studio-focus h3{font-size:clamp(1.5rem,2.5vw,2.5rem);margin:.5rem 0;line-height:1.2}
+.portrait-about-layout .studio-focus h3 em{white-space:nowrap}
+.portrait-about-layout .studio-about-aside{grid-template-rows:auto;gap:1.2rem}
+.portrait-about-layout .studio-about-stats{width:min(100%,415px);margin:auto}
+.portrait-about-layout .studio-availability{width:min(100%,415px);margin:auto}
+@media(max-width:740px){
+ .evidence-preview-shell .studio-about .portrait-about-layout{grid-template-columns:minmax(0,1fr);gap:1.7rem}
+ .portrait-feature{width:min(100%,340px)}
+ .portrait-points{inset:0;width:100%;height:100%}
+ .portrait-stage{overflow:hidden;cursor:default}
+ .portrait-about-layout .studio-about-aside{gap:.9rem}
+ .portrait-about-layout .studio-about-stats,.portrait-about-layout .studio-availability{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.portrait-stage{cursor:default}.portrait-points{display:none}}
+
+
+/* Frameless half-body cutout, with room for the particle field. */
+.portrait-stage{overflow:visible}
+.portrait-feature{width:min(100%,430px)}
+@media(max-width:740px){.portrait-feature{width:min(100%,340px)}.portrait-stage{overflow:hidden}}

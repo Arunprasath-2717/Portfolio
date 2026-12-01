@@ -87,3 +87,18 @@
 /* Only two animated surfaces; DOM leaves remain as progressive enhancement. */
 .storm-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .storm-rendering .opening-petal{display:none!important;animation:none!important}
+
+/* The storm is visibly established before any title appears. */
+#portfolio-opening[data-phase=petals] .opening-loader{display:none}
+#portfolio-opening[data-phase=petals] .opening-petals{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#portfolio-opening[data-phase=petals] .opening-intro{display:none}
+#portfolio-opening[data-phase=intro] .opening-intro{will-change:transform,opacity}
+@keyframes opening-title-in{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* Wait for the project storm's first rendered frame, too. */
+.project-film:not([data-title-ready=true]) .project-film-center{visibility:hidden}
+.project-film[data-title-ready=true] .project-film-kicker{animation-delay:0s}
+.project-film[data-title-ready=true] .project-film-title{animation-delay:.06s}
+.project-film[data-title-ready=true] .project-film-tagline{animation-delay:.15s}
+.project-film[data-title-ready=true] .project-film-rule i{animation-delay:.10s}
+.project-film:not([data-title-ready=true]) :is(.project-film-kicker,.project-film-title,.project-film-tagline,.project-film-rule i){animation:none}
+@media(prefers-reduced-motion:reduce){.project-film .project-film-center{visibility:visible}}

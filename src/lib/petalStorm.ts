@@ -7,38 +7,40 @@ function loadTextures(){
   const image=new Image();image.onload=()=>{const sprite=document.createElement('canvas');sprite.width=sprite.height=128;const ctx=sprite.getContext('2d');if(!ctx){reject(new Error('Canvas unavailable'));return;}ctx.drawImage(image,0,0,128,128);resolve(sprite);};image.onerror=reject;image.src=src;
  }))).catch(e=>{textures=undefined;throw e;});
 }
+export function preloadPetalTextures(){return loadTextures().then(()=>true,()=>false);}
 type Leaf={x:number;y:number;size:number;speed:number;wind:number;spin:number;angle:number;phase:number;opacity:number;variant:number;near:boolean};
 function random(seed:number){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
-export function startPetalStorm(host:HTMLElement){
+export function startPetalStorm(host:HTMLElement,onReady?:()=>void){
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- let disposed=false,raf=0,active=false;
+ let disposed=false,raf=0,active=false,notified=false;
+ const notify=()=>{if(!disposed&&!notified){notified=true;onReady?.();}};
  const planes:Array<{layer:HTMLElement;canvas:HTMLCanvasElement;ctx:CanvasRenderingContext2D;leaves:Leaf[]}>= [];
  let width=0,height=0,dpr=1,last=0,elapsed=0,frames=0;
  const stop=()=>{
   cancelAnimationFrame(raf);raf=0;active=false;
   for(const p of planes)p.canvas.remove();
-  planes.length=0;host.classList.remove('storm-rendering');
+  planes.length=0;host.classList.remove('storm-rendering');delete host.dataset.stormFrames;
  };
  const resize=()=>{
   width=host.clientWidth;height=host.clientHeight;
-  dpr=Math.min(window.devicePixelRatio||1,width<=600?1.35:1.75);
+  dpr=Math.min(window.devicePixelRatio||1,width<=600?1.2:1.5,Math.sqrt(1400000/Math.max(1,width*height)));
   for(const p of planes){
    p.canvas.width=Math.max(1,Math.round(width*dpr));p.canvas.height=Math.max(1,Math.round(height*dpr));
    p.ctx.setTransform(dpr,0,0,dpr,0,0);
   }
  };
  const start=async()=>{
-  if(disposed||media.matches||active)return;
+  if(disposed||active)return;if(media.matches){notify();return;}
   let images:HTMLCanvasElement[];
-  try{images=await loadTextures();}catch{return;}
+  try{images=await loadTextures();}catch{notify();return;}
   if(disposed||media.matches||active)return;
   const mobile=host.clientWidth<=600;
   const seed=random(711);
   for(const front of [false,true]){
    const layer=host.querySelector<HTMLElement>(front?'.opening-petals-front':'.opening-petals-back');
-   if(!layer){stop();return;}
+   if(!layer){stop();notify();return;}
    const canvas=document.createElement('canvas');canvas.className='storm-canvas';canvas.setAttribute('aria-hidden','true');
-   const ctx=canvas.getContext('2d',{alpha:true});if(!ctx){stop();return;}
+   const ctx=canvas.getContext('2d',{alpha:true});if(!ctx){stop();notify();return;}
    const leaves:Leaf[]=[];
    const count=front?(mobile?22:45):(mobile?38:75);
    for(let i=0;i<count;i++){
@@ -47,12 +49,12 @@ export function startPetalStorm(host:HTMLElement){
    }
    layer.append(canvas);planes.push({layer,canvas,ctx,leaves});
   }
-  resize();active=true;host.classList.add('storm-rendering');host.dataset.stormCount=String(planes.reduce((n,p)=>n+p.leaves.length,0));last=0;elapsed=0;frames=0;
+  resize();active=true;host.dataset.stormCount=String(planes.reduce((n,p)=>n+p.leaves.length,0));last=0;elapsed=0;frames=0;
   const tick=(now:number)=>{
    if(disposed||!active)return;
    if(!last)last=now;
    const dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;
-   if(width!==host.clientWidth||height!==host.clientHeight)resize();
+
    // Wind accelerates in waves; tumbling uses a continuous phase.
    const gust=.6+.32*Math.sin(elapsed*2.1)+.16*Math.sin(elapsed*4.7);
    for(const p of planes){
@@ -71,12 +73,13 @@ export function startPetalStorm(host:HTMLElement){
      ctx.drawImage(images[l.variant],-size/2,-size/2,size,size);
     }
    }
-   frames++;if(frames%12===0)host.dataset.stormFrames=String(frames);
+   frames++;if(frames===1){host.classList.add('storm-rendering');host.dataset.stormFrames='1';notify();}else if(frames%12===0)host.dataset.stormFrames=String(frames);
    raf=requestAnimationFrame(tick);
   };
   raf=requestAnimationFrame(tick);
  };
- const change=()=>{if(media.matches)stop();else void start();};
+ const ro=new ResizeObserver(()=>{if(active)resize();});ro.observe(host);
+ const change=()=>{if(media.matches){stop();notify();}else void start();};
  media.addEventListener('change',change);void start();
- return ()=>{disposed=true;media.removeEventListener('change',change);stop();};
+ return ()=>{disposed=true;ro.disconnect();media.removeEventListener('change',change);stop();};
 }

@@ -1,3 +1,4 @@
+import ParticlePortrait from '../components/ParticlePortrait';
 import {useState} from 'react';
 import {CAPABILITIES,CERTS,FLAGSHIPS,INK_LABEL,JOURNAL,PROFILE,WORKS,type Ink} from '../content';
 import {Link} from '../lib/router';
@@ -81,8 +82,8 @@ export default function HomeEditorial(){
  return <div className="editorial-content studio-content">
   <section id="about" className="studio-section studio-about" aria-labelledby="about-heading">
    <div className="studio-section-top"><span>01 — About</span><span>{PROFILE.base}</span></div>
-   <div className="studio-about-layout"><div><p className="studio-meta">Computer Science & Engineering</p><ScrollFloat id="about-heading">Engineering systems that work.</ScrollFloat><p className="studio-about-lead">{PROFILE.lede}</p><p className="studio-about-purpose">{PROFILE.statement}</p><div className="studio-actions"><Link className="studio-primary" to={PROFILE.github}>GitHub ↗</Link><Link to={PROFILE.linkedin}>LinkedIn ↗</Link><Link to={PROFILE.leetcode}>LeetCode ↗</Link></div></div>
-    <div className="studio-about-aside"><div className="studio-focus" data-slide="right"><span className="studio-meta">Current direction</span><h3>Backend.<br/>MLOps.<br/><em>Applied AI.</em></h3><p>{JOURNAL.focus}</p></div><dl className="studio-about-stats"><div><dt>CGPA</dt><dd>{PROFILE.cgpa}<small>/10</small></dd></div><div><dt>Graduation</dt><dd>2028</dd></div></dl><div className="studio-availability"><i aria-hidden="true"/><span>{PROFILE.availability}</span><Link to="/#contact">Contact ↗</Link></div></div>
+   <div className="studio-about-layout portrait-about-layout"><div className="studio-about-main"><p className="studio-meta">Computer Science & Engineering</p><ScrollFloat id="about-heading">Engineering systems that work.</ScrollFloat><p className="studio-about-lead">{PROFILE.lede}</p><p className="studio-about-purpose">{PROFILE.statement}</p><div className="studio-actions"><Link className="studio-primary" to={PROFILE.github}>GitHub ↗</Link><Link to={PROFILE.linkedin}>LinkedIn ↗</Link><Link to={PROFILE.leetcode}>LeetCode ↗</Link></div><div className="studio-focus"><span className="studio-meta">Current direction</span><h3>Backend. MLOps. <em>Applied AI.</em></h3><p>{JOURNAL.focus}</p></div></div>
+    <div className="studio-about-aside"><ParticlePortrait/><dl className="studio-about-stats"><div><dt>CGPA</dt><dd>{PROFILE.cgpa}<small>/10</small></dd></div><div><dt>Graduation</dt><dd>2028</dd></div></dl><div className="studio-availability"><i aria-hidden="true"/><span>{PROFILE.availability}</span><Link to="/#contact">Contact ↗</Link></div></div>
    </div>
   </section>
   <ProjectShowcase/>

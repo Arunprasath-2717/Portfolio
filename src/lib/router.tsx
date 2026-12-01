@@ -1,4 +1,4 @@
-import {startPetalStorm} from './petalStorm';
+import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
 import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
 import {FLAGSHIPS,type Flagship} from '../content';
@@ -23,7 +23,7 @@ type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
  const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');const stop=startPetalStorm(el);return()=>{stop();document.documentElement.classList.remove('sakura-project-active');};},[]);
+ useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');let timer=0,shown=false;const show=()=>{if(shown)return;shown=true;clearTimeout(cap);timer=window.setTimeout(()=>{el.dataset.titleReady='true';},420);};const cap=window.setTimeout(show,750);const stop=startPetalStorm(el,show);return()=>{stop();clearTimeout(cap);clearTimeout(timer);delete el.dataset.titleReady;document.documentElement.classList.remove('sakura-project-active');};},[]);
  return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
    <div className="project-film-frame" aria-hidden="true"/>
    <ProjectPetals side="back"/>
@@ -58,11 +58,13 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     pending.current=p;
     lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     stopScroll();setFilm({project:p.project,phase:'enter'});
+    const hint=document.createElement('link');hint.rel='prefetch';hint.href=p.next+'.html';document.head.append(hint);
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
     },2600));
   },[finish]);
   useEffect(() => {
+    void preloadPetalTextures();
     const onPop = () => {
       const wasPending=!!pending.current;cancel();
       setPath(normalizePath(window.location.pathname));
