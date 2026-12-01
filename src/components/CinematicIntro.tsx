@@ -1,3 +1,4 @@
+import {roleHashTarget} from '../lib/role';
 import {startPetalStorm} from '../lib/petalStorm';
 import {useEffect} from 'react';
 import {useRouter} from '../lib/router';
@@ -19,7 +20,7 @@ export default function CinematicIntro(){
    html.classList.remove('portfolio-boot','portfolio-reveal','cine-opening');
    window.removeEventListener('keydown',onKey);
    stopStorm();screen.hidden=true;root.inert=false;startScroll();ScrollTrigger.refresh();
-   if(window.location.hash){const target=document.getElementById(window.location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant',block:'start'});else scrollToTarget(window.location.hash);}
+   if(window.location.hash){const target=document.getElementById(roleHashTarget(window.location.hash).slice(1));if(target)target.scrollIntoView({behavior:'instant',block:'start'});else if(roleHashTarget(window.location.hash))scrollToTarget(roleHashTarget(window.location.hash));}
    else scrollToTop();
   };
   const reveal=()=>{

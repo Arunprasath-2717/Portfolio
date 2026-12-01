@@ -1,3 +1,4 @@
+import {RoleProvider} from './lib/role';
 import Ops from './pages/Ops';
 import AskPortfolio from './components/AskPortfolio';
 import CardMotion from './components/CardMotion';
@@ -49,7 +50,7 @@ function AppFrame({ buildYear }: { buildYear: number }) {
 export default function App({ initialPath = '/', buildYear }: AppProps) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <AppFrame buildYear={buildYear} /><AskPortfolio/>
+      <RoleProvider><AppFrame buildYear={buildYear} /><AskPortfolio/></RoleProvider>
     </RouterProvider>
   );
 }

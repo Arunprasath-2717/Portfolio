@@ -1,3 +1,4 @@
+import {ROLES,useRole} from '../lib/role';
 import {ClaimChip,claimForFact} from '../components/ClaimChip';
 import ParticlePortrait from '../components/ParticlePortrait';
 import {useState} from 'react';
@@ -55,10 +56,11 @@ const COVER_ALT:Record<string,string>={
  'cadastravision':'CadastraVision locally rendered landing page screenshot'
 };
 function ProjectShowcase(){
+ const {role}=useRole();const order=ROLES[role].projects;const sorted=[...FLAGSHIPS].sort((a,b)=>order.indexOf(a.slug)-order.indexOf(b.slug));
  return <section id="flagships" className="studio-section studio-work work-gallery" aria-labelledby="flagships-heading">
   <div className="studio-section-top"><span>02 — Projects</span><span>2026 / {FLAGSHIPS.length} featured</span></div>
   <div className="studio-heading-row"><ScrollFloat id="flagships-heading">Selected work.</ScrollFloat><p>Three systems exploring news intelligence, AI reliability and geospatial engineering.</p></div>
-  <div className="work-gallery-grid">{FLAGSHIPS.map((p,i)=><article className={'work-gallery-item work-gallery-item-'+i} key={p.slug} id={'project-'+p.slug} data-slide={i%2?'right':'left'}>
+  <div className="work-gallery-grid">{sorted.map((p,i)=><article className={'work-gallery-item work-gallery-item-'+i} key={p.slug} id={'project-'+p.slug} data-slide={i%2?'right':'left'}>
    <Link className="work-cover-link" to={'/work/'+p.slug+'.html'} aria-label={'Explore '+p.name}>
     <img src={'/project-covers/'+p.slug+'.webp'} alt={COVER_ALT[p.slug]} width="1424" height="900" loading="lazy" decoding="async"/>
     <span className="work-cover-index">0{i+1} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span className="work-cover-open" aria-hidden="true">↗</span>
@@ -70,11 +72,12 @@ function ProjectShowcase(){
 }
 
 function SkillsStudio(){
+ const {role}=useRole();
  const groups=[{title:'Backend & APIs',names:['Backend','Languages'],lead:'Python · FastAPI'},{title:'AI & data',names:['Applied AI','Data'],lead:'Transformers · PostgreSQL'},{title:'DevOps & delivery',names:['Tooling'],lead:'Docker · GitHub Actions'},{title:'Frontend & fundamentals',names:['Frontend','Core CS'],lead:'React · TypeScript'}];
  return <section id="skills" className="studio-section studio-skills" aria-labelledby="skills-heading">
   <div className="studio-section-top"><span>03 — Toolkit</span><span>Technical skills</span></div>
   <div className="studio-heading-row"><ScrollFloat id="skills-heading">My engineering stack.</ScrollFloat><p>Tools used across backend services, applied AI projects and deployment workflows.</p></div>
-  <div className="studio-skill-grid">{groups.map((g,i)=><article key={g.title} className="studio-skill-group"><div className="studio-skill-top"><span>0{i+1}</span><span aria-hidden="true">{['{ }','∑','>_','⌘'][i]}</span></div><h3>{g.title}</h3><p>{g.lead}</p><ul>{CAPABILITIES.filter(c=>g.names.includes(c.title)).flatMap(c=>c.items).map(s=><li key={s}>{s}</li>)}</ul></article>)}</div>
+  <div className="studio-skill-grid">{[...groups].sort((a,b)=>ROLES[role].skills.indexOf(a.title)-ROLES[role].skills.indexOf(b.title)).map((g,i)=><article key={g.title} className="studio-skill-group"><div className="studio-skill-top"><span>0{i+1}</span><span aria-hidden="true">{['{ }','∑','>_','⌘'][i]}</span></div><h3>{g.title}</h3><p>{g.lead}</p><ul>{CAPABILITIES.filter(c=>g.names.includes(c.title)).flatMap(c=>c.items).map(s=><li key={s}>{s}</li>)}</ul></article>)}</div>
   <div className="studio-credentials"><h3>Certifications</h3><ul>{CERTS.map(c=><li key={c.v}><span>{c.k}</span><strong>{c.v}</strong></li>)}</ul></div>
  </section>;
 }
