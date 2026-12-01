@@ -1,3 +1,4 @@
+import {coverProps} from '../components/ProjectCover';
 import {enterTitle,fadeIn,fadeOut,type MotionControl} from './motionFX';
 import {startTransitionLight} from './transitionLight';
 import {flushSync} from 'react-dom';
@@ -62,7 +63,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   const commit=useCallback(()=>{
     const p=pending.current;if(!p||p.committed)return;
     p.committed=true;clear();
-    history.pushState(null,'',p.next+'.html'+p.hash);
+    history.pushState(null,'',p.next+p.hash);
     // Mount the destination while the fullscreen cover still hides the swap.
     flushSync(()=>setPath(p.next));scrollToTop();
     if(p.hash)scrollToHash(p.hash);
@@ -77,7 +78,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     pending.current=p;
     lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     stopScroll();setFilm({project:p.project,phase:'enter'});
-    const hint=new Image();hint.src='/project-covers/'+p.project.slug+'.webp';
+    const hint=new Image();const cover=coverProps(p.project.slug,false,true);hint.fetchPriority='high';if(cover.sizes)hint.sizes=cover.sizes;if(cover.srcSet)hint.srcset=cover.srcSet;hint.src=cover.src;
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
     },570));
@@ -118,7 +119,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
       return;
     }
     const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
-    if(project){if(prefersReducedMotion()){history.pushState(null,'',next+'.html'+hash);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);}else play({project,next,hash,committed:false});return;}
+    if(project){if(prefersReducedMotion()){history.pushState(null,'',next+hash);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);}else play({project,next,hash,committed:false});return;}
     history.pushState(null, '', next + hash);
     flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);
   }, [play]);

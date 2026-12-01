@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr-temp && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr-temp && node scripts/prerender.mjs && npm run check:seo",
     "preview": "node scripts/serve-preview.mjs",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "check:seo": "node scripts/check-discoverability.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

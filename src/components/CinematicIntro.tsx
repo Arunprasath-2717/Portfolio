@@ -15,7 +15,7 @@ export default function CinematicIntro(){
   const bootStart=performance.now();
   const status=screen.querySelector<HTMLElement>('.opening-status');
   const setPhase=(phase:string,label:string)=>{screen.dataset.phase=phase;if(status)status.textContent=label;};
-  root.inert=true;stopScroll();
+  setPhase('load','Preparing portfolio');root.inert=true;stopScroll();
   const finish=()=>{
    if(!alive)return;
    html.classList.remove('portfolio-boot','portfolio-reveal','cine-opening');

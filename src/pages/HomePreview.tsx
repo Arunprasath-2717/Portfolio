@@ -1,3 +1,5 @@
+import {HOME_TITLE,HOME_DESCRIPTION} from '../lib/discoverability';
+import HeroEntrance from '../components/HeroEntrance';
 import LiquidMetal from '../components/LiquidMetal';
 import {useMeta} from '../lib/meta';
 import {Link} from '../lib/router';
@@ -5,12 +7,12 @@ import {PROFILE} from '../content';
 import HomeEditorial from './HomeEditorial';
 
 export default function HomePreview(){
-  useMeta('Arun Prasath P | Backend Engineering, MLOps & Applied AI','Portfolio of Arun Prasath P, a CSE student building Python backends and applied AI systems, with a growing focus on MLOps, DevOps and reliable deployment.','/');
+  useMeta(HOME_TITLE,HOME_DESCRIPTION,'/');
   return (
     <main id="main" className="e-home mv-home iris-home chapter-home">
       <div className="elite-hero-stage">
         <section className="mv-hero hero-recut elite-hero" aria-labelledby="home-heading">
-          <LiquidMetal/>
+          <LiquidMetal/><HeroEntrance/>
           <div className="mv-hero-inner">
             <div className="mv-hero-copy">
               <h1 id="home-heading" className="recut-name"><span className="prism-name">ARUN PRASATH P</span></h1>

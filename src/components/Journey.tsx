@@ -10,7 +10,7 @@ const milestones:Milestone[]=[
  {date:'July 2026',category:'Internship',title:'AI & Machine Learning Intern',org:'Pluto Academy · Virtual',description:'Worked with classification models, data preprocessing, model evaluation and exploratory analysis.',skills:['Python','scikit-learn','Pandas'],proofs:[{label:'Titanic study',url:'https://github.com/Arunprasath-2717/titanic-survival-prediction'},{label:'Netflix study',url:'https://github.com/Arunprasath-2717/Netflix-EDA'}]},
  {date:'Aug–Oct 2026',category:'Cloud',title:'Cloud Computing',org:'NPTEL',description:'Built a foundation in cloud computing to complement backend and AI engineering.',skills:['Cloud infrastructure','Distributed systems']},
  {date:'Oct–Nov 2026',category:'Infrastructure',title:'Networking Basics',org:'Cisco Networking Academy',description:'Developed networking fundamentals for understanding how services communicate and are deployed.',skills:['Networking','Connectivity']},
- {date:'Nov 2026',category:'Engineering',title:'Testing evidence-grounded AI',org:'VerifAI',description:'A documented backend regression rehearsal backed the verification pipeline with reproducible test evidence.',skills:['FastAPI','Pytest','CI'],claim:'verifai-tests',proofs:[{label:'View case study',url:'/work/verifai.html'}]}
+ {date:'Nov 2026',category:'Engineering',title:'Testing evidence-grounded AI',org:'VerifAI',description:'A documented backend regression rehearsal backed the verification pipeline with reproducible test evidence.',skills:['FastAPI','Pytest','CI'],claim:'verifai-tests',proofs:[{label:'View case study',url:'/work/verifai'}]}
 ];
 export default function Journey(){
  return <section className="studio-section studio-journey journey-editorial" id="path" aria-labelledby="path-heading">

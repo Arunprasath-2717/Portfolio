@@ -1,3 +1,4 @@
+import {pageInfo,pageGraph,llmsDirectory} from './lib/discoverability';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
@@ -12,27 +13,8 @@ export type PageMetadata = {
 
 export const PUBLIC_ROUTES = ['/', ...FLAGSHIPS.map((project) => `/work/${project.slug}`)];
 
-export function getPageMetadata(path: string): PageMetadata | null {
-  if (path === '/') {
-    return {
-      path,
-      title: 'Arun Prasath P | Backend Engineering, MLOps & Applied AI',
-      description: 'Portfolio of Arun Prasath P, a CSE student building Python backends and applied AI systems, with a growing focus on MLOps, DevOps and reliable deployment.',
-      canonical: `${SITE_ORIGIN}/`,
-    };
-  }
-
-  const match = path.match(/^\/work\/([a-z0-9-]+)$/);
-  const project = match && FLAGSHIPS.find((item) => item.slug === match[1]);
-  if (!project) return null;
-
-  return {
-    path,
-    title: `${project.name}: ${project.tagline} | ${PROFILE.name}`,
-    description: `${project.name}: ${project.problem}`,
-    canonical: `${SITE_ORIGIN}${path}`,
-  };
-}
+export const getPageMetadata=pageInfo;
+export {pageGraph,llmsDirectory};
 
 export function getNotFoundMetadata() {
   return {

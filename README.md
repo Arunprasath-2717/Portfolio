@@ -2,15 +2,15 @@
 
 Personal engineering portfolio focused on backend engineering, MLOps, DevOps and applied AI.
 
-**Portfolio:** [arunprasath.me](https://arunprasath.me/) · [Development preview](https://cheaper-mixing-everything-significance.trycloudflare.com/) (temporary tunnel; requires the preview host to be running).
+**Official portfolio:** [arunprasath.me](https://www.arunprasath.me/) · [GitHub](https://github.com/Arunprasath-2717) · [LinkedIn](https://www.linkedin.com/in/arun-prasath-p-6ar01333/) · [LeetCode](https://leetcode.com/u/_Arun_Prasath_07_)
 
 ## Featured projects
 
 | Project | Focus | Case study |
 | --- | --- | --- |
-| VerifAI | Evidence-backed LLM claim verification | [Explore](https://arunprasath.me/work/verifai.html) |
-| Atlox AI | Real-time global news intelligence | [Explore](https://arunprasath.me/work/atlox-ai.html) |
-| CadastraVision | Geospatial land records and auditable edits | [Explore](https://arunprasath.me/work/cadastravision.html) |
+| VerifAI | Evidence-backed LLM claim verification | [Explore](https://www.arunprasath.me/work/verifai) |
+| Atlox AI | Real-time global news intelligence | [Explore](https://www.arunprasath.me/work/atlox-ai) |
+| CadastraVision | Geospatial land records and auditable edits | [Explore](https://www.arunprasath.me/work/cadastravision) |
 
 The homepage features actual project interface screenshots (VerifAI and Atlox AI from live deployments, CadastraVision from a local frontend build). Detailed architecture, engineering decisions and illustrative interactive demos are available on separate HTML case-study pages.
 
@@ -60,3 +60,15 @@ Project metrics are backed by src/data/claims.json and pinned repository sources
 
 ### Motion and component polish
 Native scrolling remains enabled. The existing Motion package's mini animation API coordinates one-time viewport reveals, the simultaneous title/petal introduction, and case-study entrance/exit animations. The workflow explorer uses the shadcn/ui Radix Tabs composition adapted to the existing CSS theme (no Tailwind migration). Short-lived, low-resolution WebGL lighting complements the existing canvas petals and is released after each transition. Reduced-motion preferences disable these effects. The certificate grid has no background-filled empty cells and balances four- or five-item collections. No new npm dependencies are required.
+
+### Immersive scroll motion
+The shared viewport observer now animates headings word by word and reveals visible project covers, content, skills, credentials and milestones in bounded batches using Motion's mini API. CSS view timelines draw the chapter rules and career timeline and provide desktop hero depth without an extra scroll-time JavaScript loop. Native scrolling remains in place; mobile motion uses shorter travel distances and durations, and reduced motion disables the reveals. All content remains visible when animation is unavailable. No new dependencies.
+
+### Responsive project previews and directional motion
+Screenshots use eager responsive WebP sources (480, 800 and 1200 pixels plus original files), inline low-resolution placeholders and priority hints. Case-study transitions request matching responsive sources. Viewport reveals alternate left, right, top and bottom, use a bounded animation budget and avoid overlapping parent/child transforms. Original screenshots remain available for large high-density screens.
+
+### Search, AI discovery and answer extraction
+The shared discoverability module provides route-specific titles, descriptions, social preview metadata, canonical links, and JSON-LD Person, WebSite, ProfilePage, BreadcrumbList and SoftwareSourceCode entities. Prerendering emits complete HTML and a sitemap from the public route registry. The client updates the same metadata on navigation. Case studies include direct summaries and a compact expandable list of crawlable pinned evidence sources, with historical-test qualifiers. Robots permits search crawling, and llms.txt is an optional human-readable directory, not an indexing requirement or ranking guarantee. No keyword stuffing, fabricated reviews, hidden FAQ content, or special AI-search markup is used. After production deployment, verify the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap. Search visibility depends on indexing and ranking systems; local Lighthouse scores are not ranking predictions.
+
+### Entity identity and answer-friendly evidence
+Build-time HTML is already rendered for all four indexable routes. The shared graph identifies the current CSE student by public handles and profile URLs, uses current college affiliation rather than alumni status, and identifies project source languages. Declarative metric summaries and the generated llms.txt use the same claims registry; reported historical counts are not claimed as live results. The intro is excluded from search snippets. Canonical host remains www.arunprasath.me because the apex redirects there. Google Search Console and Bing Webmaster Tools require verified owner access and sitemap submission after deployment.

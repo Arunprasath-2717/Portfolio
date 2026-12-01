@@ -30,8 +30,10 @@ function upsertCanonical(html, href) {
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
-function buildDocument(template, body, metadata, imageUrl, siteOrigin, isNotFound = false) {
+function buildDocument(template, body, metadata, imageUrl, siteOrigin, isNotFound = false, graph = null) {
   let html = template;
+  if(graph)html=html.replace('</head>', '<script id="portfolio-structured-data" type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\u003c')+'</script>\n</head>');
+  imageUrl=metadata.image??imageUrl;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${htmlEscape(metadata.title)}</title>`);
   html = upsertMeta(html, 'name', 'description', metadata.description);
   html = upsertMeta(html, 'property', 'og:type', 'website');
@@ -41,17 +43,17 @@ function buildDocument(template, body, metadata, imageUrl, siteOrigin, isNotFoun
   html = upsertMeta(html, 'property', 'og:image', imageUrl);
   html = upsertMeta(html, 'property', 'og:image:width', '1200');
   html = upsertMeta(html, 'property', 'og:image:height', '630');
-  html = upsertMeta(html, 'property', 'og:image:alt', 'Arun Prasath P — Software engineer, backend + applied AI');
+  html = upsertMeta(html, 'property', 'og:image:alt', metadata.alt??'Arun Prasath P — Engineering portfolio');
   html = upsertMeta(html, 'name', 'twitter:card', 'summary_large_image');
   html = upsertMeta(html, 'name', 'twitter:title', metadata.title);
   html = upsertMeta(html, 'name', 'twitter:description', metadata.description);
   html = upsertMeta(html, 'name', 'twitter:image', imageUrl);
-  html = upsertMeta(html, 'name', 'twitter:image:alt', 'Arun Prasath P — Software engineer, backend + applied AI');
+  html = upsertMeta(html, 'name', 'twitter:image:alt', metadata.alt??'Arun Prasath P — Engineering portfolio');
 
   if (metadata.canonical) {
     html = upsertCanonical(html, metadata.canonical);
     html = upsertMeta(html, 'property', 'og:url', metadata.canonical);
-    html = removeMeta(html, 'name', 'robots');
+    html = upsertMeta(html, 'name', 'robots', 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
   } else {
     html = upsertCanonical(html, null);
     html = removeMeta(html, 'property', 'og:url');
@@ -75,13 +77,15 @@ try {
     if (!metadata) throw new Error(`Missing metadata for route ${route}.`);
     const body = ssr.renderRoute(route, buildYear);
     const routeTemplate = route === '/' ? template : template.replace(/<link rel="preload" as="image" href="\/(?:portrait-|sakura-petal)[^>]+>\s*/g, '');
-    const html = buildDocument(routeTemplate, body, metadata, ssr.OG_IMAGE_URL, ssr.SITE_ORIGIN);
+    const html = buildDocument(routeTemplate, body, metadata, ssr.OG_IMAGE_URL, ssr.SITE_ORIGIN, false, ssr.pageGraph(route));
     const output = route === '/' ? resolve(distRoot, 'index.html') : resolve(distRoot, `${route.slice(1)}.html`);
     await mkdir(resolve(output, '..'), { recursive: true });
     await writeFile(output, html);
     console.log(`Prerendered ${route} -> ${output}`);
   }
 
+  await writeFile(resolve(distRoot,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(route=>'  <url><loc>'+htmlEscape(ssr.getPageMetadata(route).canonical)+'</loc></url>').join('\n')+'\n</urlset>\n');
+  await writeFile(resolve(distRoot,'llms.txt'),ssr.llmsDirectory());
   const notFound = ssr.getNotFoundMetadata();
   const errorHtml = buildDocument(
     template,

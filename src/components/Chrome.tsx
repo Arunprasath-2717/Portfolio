@@ -1,3 +1,4 @@
+import LiquidGlassNav from './LiquidGlassNav';
 import Journey from './Journey';
 import {ScrollFloat} from './ScrollTypography';
 import { useEffect, useState, useRef, type FormEvent } from 'react';
@@ -26,7 +27,7 @@ export function Nav(){
  useEffect(()=>{
   if(path!=='/')return;
   let frame=0,positions:{id:string;y:number}[]=[],current='';
-  const update=()=>{frame=0;const top=scrollY+innerHeight*.38;let next='';for(const item of positions)if(item.y<=top)next=item.id;
+  const update=()=>{frame=0;const nav=ref.current;const scrolled=scrollY>innerHeight*.72?'true':'false';if(nav&&nav.dataset.scrolled!==scrolled)nav.dataset.scrolled=scrolled;const top=scrollY+innerHeight*.38;let next='';for(const item of positions)if(item.y<=top)next=item.id;
    if(next!==current){current=next;setActive(next);}
   };
   const measure=()=>{positions=NAV.flatMap(item=>{const el=document.getElementById(item.id);return el?[{id:item.id,y:scrollY+el.getBoundingClientRect().top}]:[];});update();};
@@ -48,11 +49,12 @@ export function Nav(){
  },[active,path,open]);
  useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);ref.current?.querySelector<HTMLButtonElement>('.quiet-toggle')?.focus();}};const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false);};window.addEventListener('keydown',close);document.addEventListener('pointerdown',outside);return()=>{window.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside);};},[open]);
  return <header className="nav quiet-nav" ref={ref}>
+  <LiquidGlassNav host={ref}/>
   <Link to="/" className="quiet-brand" aria-label="Arun Prasath P, home" onClick={()=>setOpen(false)}>AP<span>.</span></Link>
   <nav className="quiet-links" id="quiet-links" aria-label="Primary navigation" data-open={open} data-lenis-prevent>
    <span className="quiet-selector" aria-hidden="true"/>
    {NAV.map(item=><Link key={item.id} to={item.to} className="quiet-link" aria-current={path==='/'&&active===item.id?'location':undefined} onClick={()=>setOpen(false)}>{item.label}</Link>)}
-   <ResumeLinks onSelect={()=>setOpen(false)}/>
+   <a className="quiet-resume" href={PROFILE.resume} target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
   </nav>
   <Link to="/#contact" className="quiet-contact" onClick={()=>setOpen(false)}>Contact <Arrow dir="out"/></Link>
   <button type="button" className="quiet-toggle" aria-expanded={open} aria-controls="quiet-links" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><span/><span/></button>

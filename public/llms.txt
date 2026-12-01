@@ -1,0 +1,80 @@
+# Arun Prasath P — Engineering portfolio
+
+> Arun Prasath P, CSE undergraduate in Coimbatore, builds Python/FastAPI, cloud and AI systems. Explore VerifAI, Atlox AI and CadastraVision.
+
+I’m Arun Prasath P, a Computer Science and Engineering undergraduate at Sri Shakthi Institute of Engineering and Technology. I build Python and FastAPI backends, cloud services and applied AI systems.
+I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.
+
+Current education status: undergraduate. Availability: Open to backend, cloud, MLOps and AI internships.
+
+## Official profile links
+- [Portfolio](https://www.arunprasath.me/)
+- [GitHub — Arunprasath-2717](https://github.com/Arunprasath-2717)
+- [LinkedIn](https://www.linkedin.com/in/arun-prasath-p-6ar01333/)
+- [LeetCode — _Arun_Prasath_07_](https://leetcode.com/u/_Arun_Prasath_07_)
+- [Résumé (PDF)](https://www.arunprasath.me/Arun_Prasath_P_Resume.pdf)
+
+## Education
+B.E. Computer Science & Engineering at Sri Shakthi Institute of Engineering and Technology. Expected graduation: 2028 (résumé-reported).
+
+## Skills
+- Languages: Python, JavaScript, TypeScript, Java, C, C++, SQL
+- Backend: FastAPI, Flask, Node.js, REST APIs, WebSockets, JWT + RBAC, SQLAlchemy
+- Applied AI: Hugging Face Transformers, spaCy NER, BERTopic, HDBSCAN, TF-IDF retrieval, scikit-learn
+- Data: PostgreSQL, PostGIS, MongoDB, Redis, SQLite, Supabase
+- Frontend: React, Next.js, Vite, Mapbox GL, Cesium, HTML/CSS
+- Cloud: AWS S3, GCP Cloud Run, Presigned URLs, Cloud storage orchestration, Kubernetes (foundational)
+- Tooling: Git, Docker Compose, GitHub Actions, Pytest, Ruff, Mypy, Vercel
+- Core CS: Data structures & algorithms, DBMS, OOP, Operating systems, Networks
+
+## Certifications
+- NPTEL: Python for Data Science
+- NPTEL: Cloud Computing
+- IBM / Cognizant: Prompt Engineering
+- Cisco Networking Academy: Networking Basics
+
+## Featured engineering projects
+
+### VerifAI
+VerifAI is an evidence-backed AI claim verification system that retrieves supporting sources and produces claim-level verdicts using Python and FastAPI.
+VerifAI describes a 5-stage conceptual claim-verification pipeline in Python and FastAPI. A historical repository regression report records 1,412 passing backend tests.
+
+- [Case study](https://www.arunprasath.me/work/verifai)
+- [Repository](https://github.com/Arunprasath-2717/VerifAI)
+- [Live demo](https://verifai-mauve.vercel.app/)
+- Stack: Python, FastAPI, BM25, Chrome MV3, Pytest, Ruff, Mypy
+- Architecture: Answers from ChatGPT, Claude, Gemini, DeepSeek, Perplexity → A claim-level pipeline: claim extraction, taxonomy classification, evidence retrieval, a multi-judge engine, and a decision engine that arbitrates a consensus verdict. → Per-claim verdicts with an audit trail.
+- Engineering decisions: Independent judges; Works offline; CI as a gate.
+- [Backend regression: 1,412 passed](https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L498) — historical; source checked 2026-12-01.
+- [Conceptual pipeline stages: 5](https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L159-L189) — conceptual; source checked 2026-12-01.
+
+### Atlox AI
+Atlox AI is a news intelligence platform that collects news, deduplicates similar articles and clusters coverage into events using NLP.
+The Atlox AI repository documents a 13-stage NLP pipeline using 8 data APIs and 18+ RSS feeds. Cosine similarity > 0.95 is the documented deduplication threshold.
+
+- [Case study](https://www.arunprasath.me/work/atlox-ai)
+- [Repository](https://github.com/Arunprasath-2717/VOILORACLE)
+- [Live demo](https://veiloracle.vercel.app)
+- Stack: FastAPI, PyTorch, Transformers, spaCy, BERTopic, React, Supabase
+- Architecture: News APIs and RSS feeds → A streaming pipeline that collects news APIs and RSS feeds and processes articles through NLP stages, using a Redis queue with an in-memory fallback. → Clustered events, sentiment, anomalies.
+- Engineering decisions: Density clustering, not k-means; Credibility is a weight, not a filter; SQLite locally, Postgres in the cloud.
+- [AI stages: 13](https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40) — documented; source checked 2026-12-01.
+- [Data APIs: 8](https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40) — documented; source checked 2026-12-01.
+- [RSS feeds: 18+](https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L122) — documented; source checked 2026-12-01.
+- [Dedup threshold: > 0.95](https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L105) — documented; source checked 2026-12-01.
+
+### CadastraVision
+CadastraVision is a geospatial land-record platform that validates parcel geometry with PostGIS, enforces access permissions and records auditable edits.
+CadastraVision uses SHA-256 hash chaining for tamper-evident audit records. Historical repository reports record 280 / 280 backend, 48 / 48 security and 8 / 8 end-to-end smoke tests passing.
+
+- [Case study](https://www.arunprasath.me/work/cadastravision)
+- [Repository](https://github.com/Arunprasath-2717/CadastraVision)
+- Stack: FastAPI, SQLAlchemy 2, PostGIS, Alembic, React, Mapbox GL, Docker
+- Architecture: Parcel geometry and survey edits → An async FastAPI backend on PostgreSQL/PostGIS with Alembic migrations and GeoJSON feature endpoints. → Validated parcels, conflicts, signed audit log.
+- Engineering decisions: Chain the audit log; Deterministic baseline first; Enforce roles on the server.
+- [Backend tests: 280 / 280](https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L114-L118) — historical; source checked 2026-12-01.
+- [Security tests: 48 / 48](https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L120-L124) — historical; source checked 2026-12-01.
+- [E2E smoke: 8 / 8](https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L132-L142) — historical; source checked 2026-12-01.
+- [Audit chain: SHA-256](https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L154) — documented; source checked 2026-12-01.
+
+Historical test results do not establish present-day test status, accuracy, uptime or model quality. Interactive demonstrations are illustrative. The linked case studies and pinned sources provide context.

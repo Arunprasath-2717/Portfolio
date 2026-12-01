@@ -39,6 +39,8 @@ import './responsive-finish.css';
 import './journey.css';
 import './flow-polish.css';
 import './motion-polish.css';
+import './immersive-motion.css';
+import './clear-glass.css';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/manrope';

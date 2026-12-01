@@ -1,0 +1,63 @@
+/* Visual motion is layered over the existing editorial layout, not a new theme. */
+@media(prefers-reduced-motion:no-preference){
+ .standalone-project .journal-case-opening{animation:none}
+ .studio-section-top,.journal-head>.journal-index{position:relative}
+ .studio-section-top::after,.journal-head>.journal-index::after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:1px;pointer-events:none;background:linear-gradient(90deg,var(--warm-amber,#d89a2b),#7a0c1e,transparent);transform-origin:left;opacity:.8}
+ .journey-timeline::after{content:"";position:absolute;left:calc(clamp(76px,9vw,122px) + 7px);top:9px;bottom:2rem;width:2px;background:linear-gradient(#d89a2b,#7a0c1e);transform-origin:top;pointer-events:none}
+ .journey-milestone:has(article[data-revealed=true])::before{animation:milestone-in .65s cubic-bezier(.22,1,.36,1) both}
+ @keyframes milestone-in{0%{transform:scale(.5);opacity:.4}45%{transform:scale(1.45);opacity:1}100%{transform:scale(1);opacity:1}}
+ .work-cover-link::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 15%,#d89a2b19 48%,#ffffff14 51%,transparent 70%);opacity:0;transform:translateX(-100%);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s}
+ .studio-actions a,.recut-actions a,.journal-links a,.quick-access a,.journey-next>a{transition:color .2s,background-color .2s,border-color .2s,translate .22s cubic-bezier(.22,1,.36,1)}
+ @media(hover:hover) and (pointer:fine){
+  .work-cover-link:hover::after{opacity:1;transform:translateX(100%)}
+  .studio-actions a:hover,.recut-actions a:hover,.journey-next>a:hover{translate:0 -2px}
+  .studio-credentials li,.studio-skill-group{transition:background-color .2s,border-color .2s,translate .28s cubic-bezier(.22,1,.36,1)}
+  .studio-credentials li:hover{translate:0 -3px}
+  .studio-skill-group:hover{background-color:#10100f}
+ }
+ .studio-actions a:active,.recut-actions a:active,.journey-next>a:active{translate:0 1px}
+ @supports(animation-timeline:view()){
+  /* Native scroll-linked progress runs without a JS scroll handler. */
+  .studio-section-top::after,.journal-head>.journal-index::after{animation:section-rule-grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .journey-timeline::after{animation:journey-line-grow linear both;animation-timeline:view();animation-range:entry 10% exit 65%}
+  @keyframes section-rule-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes journey-line-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @media(min-width:901px) and (hover:hover) and (pointer:fine){
+   .elite-hero .liquid-metal{animation:hero-depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+   @keyframes hero-depth{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,12%,0)}}
+   .work-cover-index{animation:cover-label-depth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+   @keyframes cover-label-depth{from{translate:0 8px}to{translate:0 -8px}}
+  }
+ }
+ @media(max-width:540px){.journey-timeline::after{left:4px}}
+}
+@media(prefers-reduced-motion:reduce){
+ .studio-section-top::after,.journey-timeline::after,.work-cover-link::after{display:none}
+ .studio-actions a,.recut-actions a,.journal-links a,.quick-access a,.journey-next>a,.studio-credentials li,.studio-skill-group{animation:none!important;transition:none!important;translate:none!important}
+}
+
+/* A tiny inline screenshot placeholder is visible from first paint, even on
+   slow connections. Responsive images replace it without a layout shift. */
+.project-cover-media{display:block;position:relative;width:100%;height:100%;min-width:0;overflow:hidden;background:#08090b var(--cover-placeholder) center/contain no-repeat}
+.evidence-preview-shell .work-cover-link .project-cover-media img{display:block;width:100%;height:100%;object-fit:contain}
+.evidence-preview-shell .standalone-project-cover .project-cover-media img{display:block;width:100%;height:auto;object-fit:contain}
+.standalone-project-cover .project-cover-media{height:auto}
+@media(max-width:900px){.work-cover-link .project-cover-media{height:auto}.evidence-preview-shell .work-cover-link .project-cover-media img{height:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .work-gallery-copy[data-revealed=true] .work-gallery-stack span{animation:stack-accent .65s ease-out both}
+ .work-gallery-copy[data-revealed=true] .work-gallery-stack span:nth-child(2){animation-delay:.09s}
+ .work-gallery-copy[data-revealed=true] .work-gallery-stack span:nth-child(3){animation-delay:.18s}
+ .work-gallery-copy[data-revealed=true] .work-gallery-stack span:nth-child(4){animation-delay:.27s}
+ @keyframes stack-accent{from{border-color:transparent}to{border-color:var(--amber-rule)}}
+ @supports(animation-timeline:view()){
+  .engineering-steps{position:relative}
+  .engineering-steps::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--warm-amber);pointer-events:none;transform-origin:left;animation:section-rule-grow linear both;animation-timeline:view();animation-range:entry 10% entry 100%}
+ }
+}
+.evidence-context{font-size:.86rem;line-height:1.6;color:var(--s-muted);max-width:75ch;margin:1.2rem 0 .65rem}
+.evidence-sources{border-block:1px solid var(--amber-rule);padding:.65rem 0;margin-bottom:1rem}
+.evidence-sources summary{cursor:pointer;color:var(--warm-amber);font-size:.85rem;min-height:44px;line-height:44px}
+.evidence-sources ul{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
+.evidence-sources li{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;padding:.5rem 0;border-top:1px solid var(--amber-rule);overflow-wrap:anywhere}
+.evidence-sources a{font-size:.85rem;color:var(--warm-amber)}
+.evidence-sources li span{font-size:.75rem;color:var(--s-muted)}
