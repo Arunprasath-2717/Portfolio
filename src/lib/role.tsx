@@ -6,7 +6,7 @@ export const ROLES:Record<Role,{label:string;line:string;projects:string[];skill
  mlops:{label:'MLOps',line:'Reproducible Python services, model pipelines, automated regression testing and deployment workflows.',projects:['verifai','atlox-ai','cadastravision'],skills:['DevOps & delivery','AI & data','Backend & APIs','Frontend & fundamentals'],proofs:['Documented GitHub Actions regression gates','NLP pipeline and queue fallback','Docker and isolated database workflows']},
  ai:{label:'Applied AI',line:'Evidence-grounded AI, claim retrieval, natural-language processing and event intelligence.',projects:['atlox-ai','verifai','cadastravision'],skills:['AI & data','Backend & APIs','DevOps & delivery','Frontend & fundamentals'],proofs:['NLP and HDBSCAN clustering','Evidence retrieval and independent judges','Quantitative evaluation with explicit limitations']}
 };
-const read=():Role=>{if(typeof window==='undefined')return 'neutral';const v=new URLSearchParams(location.hash.slice(1)).get('role');return v&&v in ROLES?v as Role:'neutral';};
+const read=():Role=>{if(typeof window==='undefined')return 'neutral';const v=new URLSearchParams(location.hash.slice(1)).get('role');return v&&Object.hasOwn(ROLES,v)?v as Role:'neutral';};
 const Context=createContext<{role:Role;setRole:(r:Role)=>void}>({role:'neutral',setRole:()=>{}});
 export function roleHashTarget(hash:string){const p=new URLSearchParams(hash.slice(1));return p.has('role')?(p.get('section')?'#'+p.get('section'):''):hash;}
 export function keepRoleHash(hash:string){const role=read();if(role==='neutral')return hash;const section=roleHashTarget(hash).slice(1);const p=new URLSearchParams({role});if(section)p.set('section',section);return '#'+p.toString();}

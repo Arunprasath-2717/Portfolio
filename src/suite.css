@@ -7,3 +7,5 @@
 /* Give the expanded navigation room, and prevent fixed shortcuts overlapping narrow phones. */
 @media(min-width:821px) and (max-width:1100px){.evidence-preview-shell .quiet-nav{width:min(calc(100% - 28px),420px);gap:8px}.quiet-brand{margin-right:auto}.quiet-toggle{display:flex}.quiet-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;border:1px solid #d89a2b44;border-radius:20px;padding:8px;background:#08090b;max-height:calc(100dvh - 100px);overflow:auto}.quiet-links[data-open=true]{display:flex}.quiet-link{justify-content:flex-start}.quiet-links .resume-links{border-left:0;padding:.5rem 12px}}
 @media(max-width:360px){.recruiter-bar{bottom:72px}.ask-trigger{bottom:16px}.palette-trigger{bottom:128px}}
+
+.suite-dialog{margin:auto}.role-switch{max-width:100%}.study-body section{min-width:0}.gallery-evidence dd .claim-chip{font-size:clamp(1.1rem,2.2vw,1.8rem)}.claim-popover{z-index:80}.recruiter-bar,.ask-trigger{max-width:calc(100vw - 16px)}

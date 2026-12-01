@@ -3,7 +3,7 @@ import PROJECTS from './data/projects.json';
 // Facts come from Arun's public GitHub READMEs and his previous portfolio.
 
 export const SITE_ORIGIN = 'https://www.arunprasath.me';
-export const OG_IMAGE_URL = 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664107230325/yRIzztAUZUJvfzoo.png';
+export const OG_IMAGE_URL = SITE_ORIGIN+'/og-card.png';
 
 export type Ink = 'amber' | 'cobalt' | 'red';
 

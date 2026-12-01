@@ -1,22 +1,40 @@
 {
-  "updated": "2026-12-01T08:48:28.261Z",
+  "updated": "2026-12-01T08:51:43.871Z",
   "projects": [
     {
       "id": "verifai",
       "name": "VerifAI",
       "repo": "https://github.com/Arunprasath-2717/VerifAI",
       "live": "https://verifai-mauve.vercel.app/",
-      "checkedAt": "2026-12-01T08:48:28.261Z",
-      "githubUpdatedAt": null,
-      "stale": true,
-      "ci": null,
+      "checkedAt": "2026-12-01T08:51:43.871Z",
+      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "stale": false,
+      "ci": {
+        "name": "Refresh public AI benchmark snapshot",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/46434925095",
+        "updated": "2026-11-30T14:04:45Z"
+      },
       "deployments": [],
-      "checks": [],
+      "checks": [
+        {
+          "name": "refresh",
+          "status": "success",
+          "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/46434925095/job/141904242567"
+        }
+      ],
       "history": [
         {
           "date": "2026-12-01T08:48:28.261Z",
           "status": "up",
           "ms": 685,
+          "code": 200
+        },
+        {
+          "date": "2026-12-01T08:51:43.871Z",
+          "status": "up",
+          "ms": 143,
           "code": 200
         }
       ],
@@ -40,17 +58,54 @@
       "name": "Atlox AI",
       "repo": "https://github.com/Arunprasath-2717/VOILORACLE",
       "live": "https://veiloracle.vercel.app",
-      "checkedAt": "2026-12-01T08:48:28.261Z",
-      "githubUpdatedAt": null,
-      "stale": true,
+      "checkedAt": "2026-12-01T08:51:43.871Z",
+      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "stale": false,
       "ci": null,
-      "deployments": [],
+      "deployments": [
+        {
+          "sha": "cc6229616827a73797de7e59fe1ae3f79d4ab246",
+          "date": "2026-05-21T17:05:01Z",
+          "state": "success",
+          "url": "https://github.com/Arunprasath-2717/VOILORACLE/commit/cc6229616827a73797de7e59fe1ae3f79d4ab246"
+        },
+        {
+          "sha": "cc6229616827a73797de7e59fe1ae3f79d4ab246",
+          "date": "2026-05-21T17:04:42Z",
+          "state": "inactive",
+          "url": "https://github.com/Arunprasath-2717/VOILORACLE/commit/cc6229616827a73797de7e59fe1ae3f79d4ab246"
+        },
+        {
+          "sha": "a8d07cf570332a68d393f96ef9ca469f66f2360c",
+          "date": "2026-04-22T22:04:19Z",
+          "state": "success",
+          "url": "https://github.com/Arunprasath-2717/VOILORACLE/commit/a8d07cf570332a68d393f96ef9ca469f66f2360c"
+        },
+        {
+          "sha": "a8d07cf570332a68d393f96ef9ca469f66f2360c",
+          "date": "2026-04-22T22:03:59Z",
+          "state": "failure",
+          "url": "https://github.com/Arunprasath-2717/VOILORACLE/commit/a8d07cf570332a68d393f96ef9ca469f66f2360c"
+        },
+        {
+          "sha": "a017f6422e6e03b6fe96551043e982727ed3e4bf",
+          "date": "2026-04-16T10:52:51Z",
+          "state": "success",
+          "url": "https://github.com/Arunprasath-2717/VOILORACLE/commit/a017f6422e6e03b6fe96551043e982727ed3e4bf"
+        }
+      ],
       "checks": [],
       "history": [
         {
           "date": "2026-12-01T08:48:28.261Z",
           "status": "up",
           "ms": 496,
+          "code": 200
+        },
+        {
+          "date": "2026-12-01T08:51:43.871Z",
+          "status": "up",
+          "ms": 334,
           "code": 200
         }
       ],
@@ -67,9 +122,9 @@
       "name": "CadastraVision",
       "repo": "https://github.com/Arunprasath-2717/CadastraVision",
       "live": null,
-      "checkedAt": "2026-12-01T08:48:28.261Z",
-      "githubUpdatedAt": null,
-      "stale": true,
+      "checkedAt": "2026-12-01T08:51:43.871Z",
+      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "stale": false,
       "ci": null,
       "deployments": [],
       "checks": [],

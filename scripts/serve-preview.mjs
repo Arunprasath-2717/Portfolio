@@ -1,3 +1,4 @@
+import ask from '../api/ask.mjs';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
@@ -75,7 +76,10 @@ function sendFile(req, res, file, statusCode) {
   }
 }
 
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
+  if(new URL(req.url||'/', 'http://localhost').pathname==='/api/ask'){
+    let size=0;const parts=[];try{for await(const chunk of req){size+=chunk.length;if(size>4096){res.writeHead(413).end();return;}parts.push(chunk);}req.body=Buffer.concat(parts).toString('utf8');res.status=(n)=>{res.statusCode=n;return res;};res.json=(data)=>res.end(JSON.stringify(data));await ask(req,res);}catch{if(!res.headersSent)res.writeHead(500).end();}return;
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end('Method not allowed.');
     return;

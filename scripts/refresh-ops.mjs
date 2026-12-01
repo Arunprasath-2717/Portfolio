@@ -1,11 +1,11 @@
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 const config=JSON.parse(await fs.readFile('src/data/projects.json','utf8'));
 const claims=JSON.parse(await fs.readFile('src/data/claims.json','utf8'));
 const path='public/data/ops.json';
 const old=await fs.readFile(path,'utf8').then(JSON.parse).catch(()=>({projects:[]}));
 const now=new Date().toISOString();
-const headers={Accept:'application/vnd.github+json','User-Agent':'portfolio-ops',...(process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{})};
-async function gh(repo,suffix){const url='https://api.github.com/repos/'+new URL(repo).pathname.slice(1)+suffix;const r=await fetch(url,{headers,signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('GitHub '+r.status);return r.json();}
+async function gh(repo,suffix){return JSON.parse(execFileSync('gh',['api','repos/'+new URL(repo).pathname.slice(1)+suffix],{encoding:'utf8',timeout:20000,stdio:['ignore','pipe','ignore'],maxBuffer:4000000}));}
 const output=[];
 for(const [id,p] of Object.entries(config)){
  const prior=old.projects.find(x=>x.id===id)||{};
