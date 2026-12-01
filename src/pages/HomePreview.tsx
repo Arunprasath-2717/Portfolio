@@ -1,3 +1,4 @@
+import {RecruiterSummary} from '../components/Recruiter';
 import {ROLES,useRole,RoleSwitch} from '../lib/role';
 import LiquidMetal from '../components/LiquidMetal';
 import {useMeta} from '../lib/meta';
@@ -27,7 +28,7 @@ export default function HomePreview(){
           <div className="recut-footer"><span>{PROFILE.base}</span><Link to="/#about" className="recut-scroll" aria-label="Scroll to about"><span aria-hidden="true">↓</span></Link><span>Open to backend, MLOps &amp; AI internships</span></div>
         </section>
       </div>
-      <HomeEditorial/>
+      <RecruiterSummary/><HomeEditorial/>
     </main>
   );
 }
