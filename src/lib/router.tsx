@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
-import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
+import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './navigation';
 import {FLAGSHIPS,type Flagship} from '../content';
 import {
   createContext, useCallback, useContext, useEffect, useRef, useState,

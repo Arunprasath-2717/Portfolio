@@ -1,8 +1,8 @@
-import {ClaimChip} from './ClaimChip';
+import Journey from './Journey';
 import {ScrollFloat} from './ScrollTypography';
 import { useEffect, useState, useRef, type FormEvent } from 'react';
 import { Link, useRouter } from '../lib/router';
-import { LINKS, PROFILE, RAIL, JOURNAL } from '../content';
+import { LINKS, PROFILE, JOURNAL } from '../content';
 import { Arrow } from './Icons';
 
 const NAV = [
@@ -24,13 +24,16 @@ export function Nav(){
  const ref=useRef<HTMLElement>(null);
  useEffect(()=>{setOpen(false);},[path]);
  useEffect(()=>{
-  let frame=0;const update=()=>{frame=0;const r=document.querySelector('.journal-lab')?.getBoundingClientRect();const n=ref.current?.getBoundingClientRect();if(ref.current)ref.current.dataset.notebook=String(!!(r&&n&&r.top<n.bottom&&r.bottom>n.top));if(path!=='/')return;
-   let next='';for(const item of NAV){const el=document.getElementById(item.id);if(el&&el.getBoundingClientRect().top<=innerHeight*.38)next=item.id;}
-   setActive(next);
+  if(path!=='/')return;
+  let frame=0,positions:{id:string;y:number}[]=[],current='';
+  const update=()=>{frame=0;const top=scrollY+innerHeight*.38;let next='';for(const item of positions)if(item.y<=top)next=item.id;
+   if(next!==current){current=next;setActive(next);}
   };
+  const measure=()=>{positions=NAV.flatMap(item=>{const el=document.getElementById(item.id);return el?[{id:item.id,y:scrollY+el.getBoundingClientRect().top}]:[];});update();};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);};
+  measure();const ro=new ResizeObserver(measure);const main=document.getElementById('main');const footer=document.querySelector('.studio-footer');if(main)ro.observe(main);if(footer)ro.observe(footer);
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);
+  return()=>{cancelAnimationFrame(frame);ro.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',measure);};
  },[path]);
  useEffect(()=>{
   const links=ref.current?.querySelector<HTMLElement>('.quiet-links');if(!links)return;
@@ -121,9 +124,8 @@ export function ContactStrip() {
 
 export function Footer({year}:{year:number}){
  const {path}=useRouter(),home=path==='/';
- const experience=RAIL.filter(x=>x.kind==='work'),events=RAIL.filter(x=>x.kind==='event');
  return <footer className="journal-footer studio-footer" aria-label="Experience and contact">
- {home&&<section className="studio-section studio-journey" id="path" aria-labelledby="path-heading"><div className="studio-section-top"><span>06 — Journey</span><span>2024 — Present</span></div><div className="studio-heading-row"><ScrollFloat id="path-heading">Learning by building.</ScrollFloat><p>Internships and technical events.</p></div><div className="studio-journey-grid"><div className="studio-experience"><span className="studio-meta">Internships</span>{experience.map(x=><article key={x.what}><span>{x.when}</span><div><h3>{x.what}</h3><p>{x.where}</p><p>{x.detail}</p></div></article>)}</div></div><div className="studio-events"><h3>Beyond coursework</h3><div>{events.map(x=><article key={x.what}><span className="studio-meta">{x.when}</span><h4>{x.what.startsWith('2nd place')?<><ClaimChip id="code-rush"/> — Code Rush</>:x.what}</h4><p>{x.where} — {x.detail}</p></article>)}</div></div></section>}
- <section id="contact" className="studio-contact" aria-labelledby="contact-h"><div className="studio-section"><div className="studio-section-top"><span>{home?'07 — Contact':'Contact'}</span><span>{PROFILE.base}</span></div><div className="studio-contact-layout"><div><ScrollFloat id="contact-h">Let's get to work.</ScrollFloat><p>{JOURNAL.contactIntro}</p><a className="studio-email" href={'mailto:'+PROFILE.email}>{PROFILE.email} ↗</a><div className="studio-actions">{LINKS.filter(l=>l.label!=='Email').map(l=><Link key={l.label} to={l.href}>{l.label} ↗</Link>)}</div></div><div className="journal-compose studio-compose"><h3>Send a message.</h3><p>Opens your email app with the details ready.</p><ContactStrip/></div></div><div className="journal-bottom"><span>© {year} {PROFILE.name}</span><span>{PROFILE.base}</span><ResumeLinks/><Link to="/">Back to top ↑</Link></div></div></section>
+ {home&&<Journey/>}
+ <section id="contact" className="studio-contact" aria-labelledby="contact-h"><div className="studio-section"><div className="studio-section-top"><span>{home?'07 — Contact':'Contact'}</span><span>{PROFILE.base}</span></div><div className="studio-contact-layout"><div><span className="contact-availability"><i aria-hidden="true"/> Open to internships</span><ScrollFloat id="contact-h">Let's build something that matters.</ScrollFloat><p>{JOURNAL.contactIntro}</p><a className="studio-email" href={'mailto:'+PROFILE.email}>{PROFILE.email} ↗</a><div className="studio-actions">{LINKS.filter(l=>l.label!=='Email').map(l=><Link key={l.label} to={l.href}>{l.label} ↗</Link>)}</div></div><div className="journal-compose studio-compose"><h3>Send a message.</h3><p>Opens your email app with the details ready.</p><ContactStrip/></div></div><div className="journal-bottom"><span>© {year} {PROFILE.name}</span><span>{PROFILE.base}</span><ResumeLinks/><Link to="/">Back to top ↑</Link></div></div></section>
  </footer>;
 }

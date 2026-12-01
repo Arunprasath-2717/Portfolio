@@ -49,11 +49,11 @@ export default function ParticlePortrait(){
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(pointer: coarse)');
   let disposed=false,initialized=false,release=()=>{},near=false;
   const allowed=()=>!document.hidden&&!document.documentElement.classList.contains('portfolio-boot')&&!document.documentElement.classList.contains('sakura-project-active');
-  const decoded=img.decode().then(()=>true,()=>false);
+  const decode=()=>img.decode().then(()=>true,()=>false);
   const init=async()=>{
    if(disposed||initialized||motion.matches||touch.matches||!allowed())return;
    initialized=true;
-   if(!await decoded||disposed||!allowed()||motion.matches||touch.matches){initialized=false;return;}
+   if(!await decode()||disposed||!allowed()||motion.matches||touch.matches){initialized=false;return;}
    const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl){initialized=false;return;}
    const shader=(kind:number,src:string)=>{const sh=gl.createShader(kind);if(!sh)return null;gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null;}return sh;};
    const vs=shader(gl.VERTEX_SHADER,vertex),fs=shader(gl.FRAGMENT_SHADER,fragment);
@@ -91,20 +91,21 @@ export default function ParticlePortrait(){
    const blur=()=>{if(pinned){pinned=false;host.setAttribute('aria-pressed','false');}leave();};
    const ro=new ResizeObserver(resize);ro.observe(host);
    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)reset();});io.observe(host);
-   const pause=()=>{if(!allowed())reset();};const gate=new MutationObserver(pause);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',pause);
+   const pause=()=>{if(!allowed())reset();};
+   const onScroll=()=>{if(active||pinned||raf)reset();};window.addEventListener('scroll',onScroll,{passive:true});const gate=new MutationObserver(pause);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',pause);
    const onLost=(e:Event)=>{e.preventDefault();lost=true;reset();setReady(false);};canvas.addEventListener('webglcontextlost',onLost);
    host.addEventListener('pointermove',update,{passive:true});host.addEventListener('pointerleave',leave);host.addEventListener('click',toggle);host.addEventListener('blur',blur);
    resize();canvas.style.opacity='0';host.dataset.points=String(count);host.dataset.warmed='true';host.dataset.effect='counter-rotating-vortex';host.dataset.state='idle';setReady(true);
-   release=()=>{reset();ro.disconnect();io.disconnect();gate.disconnect();document.removeEventListener('visibilitychange',pause);host.removeEventListener('pointermove',update);host.removeEventListener('pointerleave',leave);host.removeEventListener('click',toggle);host.removeEventListener('blur',blur);canvas.removeEventListener('webglcontextlost',onLost);gl.deleteBuffer(buffer);gl.deleteProgram(program);delete host.dataset.warmed;};
+   release=()=>{window.removeEventListener('scroll',onScroll);reset();ro.disconnect();io.disconnect();gate.disconnect();document.removeEventListener('visibilitychange',pause);host.removeEventListener('pointermove',update);host.removeEventListener('pointerleave',leave);host.removeEventListener('click',toggle);host.removeEventListener('blur',blur);canvas.removeEventListener('webglcontextlost',onLost);gl.deleteBuffer(buffer);gl.deleteProgram(program);delete host.dataset.warmed;};
   };
   const prepare=()=>{if(near&&allowed()&&!motion.matches&&!touch.matches)void init();};
-  const observer=new IntersectionObserver(([entry])=>{near=entry.isIntersecting;prepare();},{rootMargin:'650px'});observer.observe(host);
+  const observer=new IntersectionObserver(([entry])=>{near=entry.isIntersecting;prepare();},{rootMargin:'180px'});observer.observe(host);
   const gate=new MutationObserver(prepare);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',prepare);
   const change=()=>{if(motion.matches||touch.matches){release();release=()=>{};initialized=false;setReady(false);}else prepare();};motion.addEventListener('change',change);touch.addEventListener('change',change);
   return()=>{disposed=true;observer.disconnect();gate.disconnect();document.removeEventListener('visibilitychange',prepare);motion.removeEventListener('change',change);touch.removeEventListener('change',change);release();};
  },[]);
  return <figure className="portrait-feature"><button className="portrait-stage" ref={stage} type="button" disabled={!ready} aria-label="Portrait of Arun Prasath P; activate counter-rotating particle effect" aria-pressed={false} tabIndex={ready?0:-1} data-interactive={ready}>
-  <img ref={photo} src="/portrait-720.webp" srcSet="/portrait-360.webp 360w, /portrait-720.webp 720w" sizes="(max-width: 900px) 300px, 400px" alt="Arun Prasath P in a charcoal suit" width="720" height="828" loading="eager" fetchPriority="high" decoding="async"/>
+  <img ref={photo} src="/portrait-720.webp?v=clear-cutout-2" srcSet="/portrait-360.webp?v=clear-cutout-2 360w, /portrait-720.webp?v=clear-cutout-2 720w, /portrait-1004.webp?v=clear-cutout-2 1004w, /portrait-1440.webp?v=clear-cutout-2 1440w" sizes="(max-width: 480px) 160px, (max-width: 900px) 260px, 400px" alt="Arun Prasath P in a charcoal suit" width="720" height="828" loading="eager" fetchPriority="high" decoding="async"/>
   <canvas ref={surface} className="portrait-points" aria-hidden="true"/>
  </button></figure>;
 }

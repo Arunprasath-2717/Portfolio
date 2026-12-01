@@ -1,7 +1,7 @@
 import {startPetalStorm} from '../lib/petalStorm';
 import {useEffect} from 'react';
 import {useRouter} from '../lib/router';
-import {scrollToTop,scrollToTarget,stopScroll,startScroll,ScrollTrigger} from '../lib/smooth';
+import {scrollToTop,scrollToTarget,stopScroll,startScroll} from '../lib/navigation';
 
 export default function CinematicIntro(){
  const {path}=useRouter();
@@ -18,7 +18,7 @@ export default function CinematicIntro(){
    if(!alive)return;
    html.classList.remove('portfolio-boot','portfolio-reveal','cine-opening');
    window.removeEventListener('keydown',onKey);
-   stopStorm();screen.hidden=true;root.inert=false;startScroll();ScrollTrigger.refresh();
+   stopStorm();screen.hidden=true;root.inert=false;startScroll();
    if(window.location.hash){const target=document.getElementById(window.location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant',block:'start'});else if(window.location.hash)scrollToTarget(window.location.hash);}
    else scrollToTop();
   };
@@ -27,18 +27,14 @@ export default function CinematicIntro(){
    if(!window.location.hash)scrollToTop();
    html.classList.add('portfolio-reveal');html.classList.remove('cine-opening');
    setPhase('reveal','Ready');
-   timer=window.setTimeout(finish,reduce.matches?30:300);
+   timer=window.setTimeout(finish,reduce.matches?30:280);
   };
-  // Prepare the two canvas layers under the loader. Start the storm first,
-  // then animate the name only after the leaves have had a visible lead-in.
+  // One shared first-visible phase: title and both petal planes reveal together.
   let started=false,stormReady=false,loaderReady=false;
   const begin=()=>{
    if(!alive||started||!loaderReady||!stormReady)return;started=true;clearTimeout(cap);clearTimeout(readyCap);
-   setPhase('petals','Portfolio ready');
-   timer=window.setTimeout(()=>{
-    if(!alive)return;setPhase('intro','Portfolio ready');
-    timer=window.setTimeout(reveal,reduce.matches?150:650);
-   },reduce.matches?50:220);
+   setPhase('intro','Portfolio ready');
+   timer=window.setTimeout(reveal,reduce.matches?150:780);
   };
   html.dataset.openingMounted='true';
   const ready=()=>{stormReady=true;begin();};

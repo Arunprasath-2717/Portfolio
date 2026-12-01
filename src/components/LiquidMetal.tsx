@@ -77,7 +77,7 @@ export default function LiquidMetal(){
   gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let raf=0,last=0,elapsed=0,frames=0,visible=true,lost=false;
-  let px=.5,py=.5,x=.5,y=.5,amount=0,target=0;
+  let px=.5,py=.5,x=.5,y=.5,amount=0,target=0,scrollTimer=0,scrolling=false;
   const hero=canvas.closest<HTMLElement>('.elite-hero');
   const move=(event:PointerEvent)=>{
     if(reduced.matches||!['mouse','pen'].includes(event.pointerType))return;
@@ -86,9 +86,9 @@ export default function LiquidMetal(){
     if(amount<.01){x=px;y=py;}target=1;
   };
   const leave=()=>{target=0;};
-  const resize=()=>{const area=Math.max(1,canvas.clientWidth*canvas.clientHeight);const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.5,Math.sqrt(1550000/area));canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
-  const blocked=()=>{const c=document.documentElement.classList;return (c.contains('portfolio-boot')&&!c.contains('portfolio-reveal'))||c.contains('sakura-project-active');};
-  const draw=(now:number)=>{raf=0;if(!visible||document.hidden||lost||blocked())return;
+  const resize=()=>{const area=Math.max(1,canvas.clientWidth*canvas.clientHeight);const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.5,Math.sqrt(950000/area));canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
+  const blocked=()=>{const c=document.documentElement.classList;return c.contains('portfolio-boot')||c.contains('sakura-project-active');};
+  const draw=(now:number)=>{raf=0;if(!visible||document.hidden||lost||blocked()||scrolling)return;
     const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!reduced.matches)elapsed+=dt;
     const enabled=!reduced.matches;
     if(!enabled){target=amount=0;}else{const follow=1-Math.exp(-dt*12);x+=(px-x)*follow;y+=(py-y)*follow;amount+=(target-amount)*(1-Math.exp(-dt*9));}
@@ -97,14 +97,16 @@ export default function LiquidMetal(){
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(++frames===1||frames%30===0||reduced.matches){canvas.dataset.ready='true';canvas.dataset.time=elapsed.toFixed(3);canvas.dataset.hover=amount.toFixed(3);}
     if(!reduced.matches)raf=requestAnimationFrame(draw);
   };
-  const wake=()=>{cancelAnimationFrame(raf);last=0;if(visible&&!document.hidden&&!lost&&!blocked())raf=requestAnimationFrame(draw);};
+  const wake=()=>{cancelAnimationFrame(raf);last=0;if(visible&&!document.hidden&&!lost&&!blocked()&&!scrolling)raf=requestAnimationFrame(draw);};
   hero?.addEventListener('pointermove',move,{passive:true});hero?.addEventListener('pointerleave',leave);
+  const onScroll=()=>{if(!visible)return;scrolling=true;cancelAnimationFrame(raf);raf=0;last=0;clearTimeout(scrollTimer);scrollTimer=window.setTimeout(()=>{scrolling=false;wake();},100);};
+  window.addEventListener('scroll',onScroll,{passive:true});
   const gate=new MutationObserver(wake);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   const ro=new ResizeObserver(()=>{resize();wake();});ro.observe(canvas);
   const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)wake();else{target=amount=0;cancelAnimationFrame(raf);}});io.observe(canvas);
   const onLost=(e:Event)=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);delete canvas.dataset.ready;};
   canvas.addEventListener('webglcontextlost',onLost);document.addEventListener('visibilitychange',wake);reduced.addEventListener('change',wake);resize();wake();
-  return()=>{hero?.removeEventListener('pointermove',move);hero?.removeEventListener('pointerleave',leave);cancelAnimationFrame(raf);ro.disconnect();io.disconnect();gate.disconnect();canvas.removeEventListener('webglcontextlost',onLost);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener('change',wake);gl.deleteBuffer(vbo);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
+  return()=>{clearTimeout(scrollTimer);window.removeEventListener('scroll',onScroll);hero?.removeEventListener('pointermove',move);hero?.removeEventListener('pointerleave',leave);cancelAnimationFrame(raf);ro.disconnect();io.disconnect();gate.disconnect();canvas.removeEventListener('webglcontextlost',onLost);document.removeEventListener('visibilitychange',wake);reduced.removeEventListener('change',wake);gl.deleteBuffer(vbo);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);};
  },[]);
  return <div className="liquid-metal" aria-hidden="true"><div className="liquid-metal-fallback"/><canvas ref={ref}/><div className="liquid-metal-veil"/></div>;
 }

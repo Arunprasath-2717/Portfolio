@@ -20,7 +20,7 @@ export const PROFILE = {
   status: 'B.E. CSE, 3rd year',
   cgpa: 7.9,
   base: 'Coimbatore, India',
-  availability: 'Open to backend, MLOps and AI internships',
+  availability: 'Open to backend, cloud, MLOps and AI internships',
   email: 'arunprasath6035@gmail.com',
   github: 'https://github.com/Arunprasath-2717',
   linkedin: 'https://www.linkedin.com/in/arun-prasath-p-6ar01333/',
@@ -202,6 +202,18 @@ export const WORKS: Work[] = [
     year: f.year, href: f.repo, live: f.live, route: `/work/${f.slug}`,
   })),
   {
+    code: 'AQUA', name: 'AquaVerse AI', ink: 'amber', year: '2026',
+    blurb: 'Aquaculture monitoring and risk advisories, combining water-quality records, forecasting and an offline-first mobile app.',
+    stack: ['FastAPI', 'TimescaleDB', 'PostGIS', 'Flutter'],
+    href: 'https://github.com/Arunprasath-2717/AquaVerse',
+  },
+  {
+    code: 'NXCL', name: 'NexusCloud', ink: 'cobalt', year: '2026',
+    blurb: 'Bring-your-own-cloud storage orchestration with presigned transfers and quota-aware routing.',
+    stack: ['FastAPI', 'React', 'AWS S3', 'GCP Cloud Run'],
+    href: 'https://github.com/Arunprasath-2717/NexusCloud-Orchestra',
+  },
+  {
     code: 'DFLW', name: 'Dayflow HRMS', ink: 'cobalt', year: '2026',
     blurb: 'Attendance, leave approvals, payroll, and role dashboards; a Go service flags leave anomalies.',
     stack: ['Next.js', 'FastAPI', 'Supabase', 'Go'],
@@ -257,6 +269,7 @@ export const CAPABILITIES: { title: string; items: string[] }[] = [
   { title: 'Applied AI', items: ['Hugging Face Transformers', 'spaCy NER', 'BERTopic', 'HDBSCAN', 'TF-IDF retrieval', 'scikit-learn'] },
   { title: 'Data', items: ['PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'SQLite', 'Supabase'] },
   { title: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Mapbox GL', 'Cesium', 'HTML/CSS'] },
+  { title: 'Cloud', items: ['AWS S3', 'GCP Cloud Run', 'Presigned URLs', 'Cloud storage orchestration', 'Kubernetes (foundational)'] },
   { title: 'Tooling', items: ['Git', 'Docker Compose', 'GitHub Actions', 'Pytest', 'Ruff', 'Mypy', 'Vercel'] },
   { title: 'Core CS', items: ['Data structures & algorithms', 'DBMS', 'OOP', 'Operating systems', 'Networks'] },
 ];
@@ -277,9 +290,8 @@ export const RAIL: RailItem[] = [
 export const CERTS: Field[] = [
   { k: 'NPTEL', v: 'Python for Data Science' },
   { k: 'NPTEL', v: 'Cloud Computing' },
-  { k: 'Udemy', v: 'JavaScript (ES6+)' },
   { k: 'IBM / Cognizant', v: 'Prompt Engineering' },
-  { k: 'Coursera', v: 'Excel Skills for Business' },
+  { k: 'Cisco Networking Academy', v: 'Networking Basics' },
 ];
 
 export const EVIDENCE_SAMPLE = {
@@ -301,5 +313,5 @@ export const JOURNAL = {
   ],
   traceThreshold: 0.95,
   contactHeading: 'Have a problem to solve?',
-  contactIntro: 'I’m open to backend engineering, MLOps, DevOps and applied AI internships.',
+  contactIntro: 'I’m looking for an internship where I can contribute to dependable backend services, cloud infrastructure and evidence-grounded AI.',
 } as const;

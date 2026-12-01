@@ -1,3 +1,4 @@
+import EngineeringFlow from '../components/EngineeringFlow';
 import {ClaimChip,claimForFact} from '../components/ClaimChip';
 import ParticlePortrait from '../components/ParticlePortrait';
 import {useState} from 'react';
@@ -65,12 +66,12 @@ function ProjectShowcase(){
    </Link>
    <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><dl className="gallery-evidence">{(p.slug==='cadastravision'?[p.facts[3],p.facts[0]]:p.facts.slice(0,2)).map(f=><div key={f.k}><dt>{f.k}</dt><dd><ClaimChip id={claimForFact(p.slug,f.k)} fallback={f.v}/></dd></div>)}</dl><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
   </article>)}</div>
-  <p className="work-cover-caption">Actual project interface screenshots · VerifAI and Atlox AI captured from live sites; CadastraVision rendered locally. UI values are not independently validated performance measurements.</p>
+  <p className="work-cover-caption">Actual project interface screenshots · VerifAI and Atlox AI captured from live sites; CadastraVision rendered locally. UI values are not independently validated performance measurements.</p><EngineeringFlow/>
  </section>;
 }
 
 function SkillsStudio(){
- const groups=[{title:'Backend & APIs',names:['Backend','Languages'],lead:'Python · FastAPI'},{title:'AI & data',names:['Applied AI','Data'],lead:'Transformers · PostgreSQL'},{title:'DevOps & delivery',names:['Tooling'],lead:'Docker · GitHub Actions'},{title:'Frontend & fundamentals',names:['Frontend','Core CS'],lead:'React · TypeScript'}];
+ const groups=[{title:'Backend & APIs',names:['Backend','Languages'],lead:'Python · FastAPI'},{title:'AI & data',names:['Applied AI','Data'],lead:'Transformers · PostgreSQL'},{title:'Cloud & delivery',names:['Cloud','Tooling'],lead:'AWS · Docker · GitHub Actions'},{title:'Frontend & fundamentals',names:['Frontend','Core CS'],lead:'React · TypeScript'}];
  return <section id="skills" className="studio-section studio-skills" aria-labelledby="skills-heading">
   <div className="studio-section-top"><span>04 — Toolkit</span><span>Technical skills</span></div>
   <div className="studio-heading-row"><ScrollFloat id="skills-heading">My engineering stack.</ScrollFloat><p>Tools used across backend services, applied AI projects and deployment workflows.</p></div>
