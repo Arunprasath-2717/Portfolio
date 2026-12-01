@@ -72,3 +72,6 @@ The shared discoverability module provides route-specific titles, descriptions, 
 
 ### Entity identity and answer-friendly evidence
 Build-time HTML is already rendered for all four indexable routes. The shared graph identifies the current CSE student by public handles and profile URLs, uses current college affiliation rather than alumni status, and identifies project source languages. Declarative metric summaries and the generated llms.txt use the same claims registry; reported historical counts are not claimed as live results. The intro is excluded from search snippets. Canonical host remains www.arunprasath.me because the apex redirects there. Google Search Console and Bing Webmaster Tools require verified owner access and sitemap submission after deployment.
+
+### Filled liquid navbar
+The capsule uses a resize-only Snell-inspired displacement map, central convergence and a reversing edge meniscus, applied to the live compositor backdrop in Chromium. Existing WebGL lighting supplies neutral volume reflections and cursor response. Other engines retain a transparent, lightly filtered fallback; arbitrary DOM refraction is not available through WebGL alone. The refraction map is not regenerated on scroll. No dependencies added.

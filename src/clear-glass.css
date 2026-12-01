@@ -45,3 +45,65 @@ body>.claim-evidence-panel a:focus-visible,body>.claim-evidence-panel button:foc
 .evidence-preview-shell .claim-chip:focus-visible{outline:1px solid #d89a2b;outline-offset:4px;border-radius:3px}
 .evidence-preview-shell .claim-chip:focus:not(:focus-visible){outline:none}
 .evidence-preview-shell .work-gallery-copy .project-evidence-summary{font-size:clamp(.84rem,1.05vw,.95rem);line-height:1.6;color:var(--s-muted);letter-spacing:normal;margin:.55rem 0 .85rem}
+
+/* A filled liquid lens: actual background displacement where the browser
+   supports SVG backdrop filters; neutral transmission and meniscus lighting. */
+.nav-refraction-defs{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;overflow:hidden}
+.evidence-preview-shell .quiet-nav,
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ background:linear-gradient(180deg,#ffffff1f 0%,#ffffff08 24%,#08090b18 48%,#08090b2e 73%,#ffffff16 100%);
+ border:1px solid #ffffff47;
+ box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 1px #ffffff28,0 8px 22px #0005;
+ backdrop-filter:blur(.8px) !important;-webkit-backdrop-filter:blur(.8px) !important;
+}
+.evidence-preview-shell .quiet-nav[data-refraction=true]{
+ backdrop-filter:var(--nav-lens) brightness(.84) !important;
+ -webkit-backdrop-filter:var(--nav-lens) brightness(.84) !important;
+}
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ background:linear-gradient(180deg,#ffffff19,#08090b36 43%,#08090b50 75%,#ffffff13);
+}
+.evidence-preview-shell .quiet-nav>.nav-liquid-glass{z-index:-1}
+.evidence-preview-shell .quiet-link,.evidence-preview-shell .quiet-brand,.evidence-preview-shell .quiet-resume{
+ text-shadow:0 1px 3px #000,0 0 7px #000b;
+}
+.evidence-preview-shell .quiet-selector{background:linear-gradient(180deg,#ffffff21,#ffffff0a 48%,#ffffff15);border-color:#ffffff26}
+.evidence-preview-shell .quiet-nav::after{opacity:.25}
+@media(prefers-reduced-motion:reduce){
+ .evidence-preview-shell .quiet-nav{transition:none}
+}
+
+/* Seamless meniscus: one broad optical highlight, no nested outline rings.
+   Keep the original border geometry to avoid changing layout measurements. */
+.evidence-preview-shell .quiet-nav,
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ border:1px solid #ffffff26;
+ background:linear-gradient(180deg,#ffffff16 0%,#ffffff0b 22%,#08090b19 52%,#08090b27 80%,#ffffff0b 100%);
+ box-shadow:inset 0 2px 7px -3px #ffffff38,inset 0 -3px 8px -5px #ffffff25,0 8px 24px #0004;
+}
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ background:linear-gradient(180deg,#ffffff12,#08090b31 42%,#08090b48 78%,#ffffff0a);
+}
+.evidence-preview-shell .quiet-nav::after{display:none}
+.evidence-preview-shell .quiet-selector{
+ border-color:transparent;
+ background:linear-gradient(180deg,#ffffff1b,#ffffff08 65%,#ffffff0d);
+ box-shadow:inset 0 2px 6px -3px #ffffff36;
+}
+.evidence-preview-shell .quiet-resume{
+ border-color:transparent;
+ background:linear-gradient(180deg,#ffffff12,#ffffff07);
+ box-shadow:inset 0 2px 7px -4px #ffffff32;
+}
+.evidence-preview-shell .quiet-resume:hover{border-color:transparent;background:#ffffff1a}
+.evidence-preview-shell .quiet-contact{
+ border:0;
+ background:linear-gradient(180deg,#f6f6f6,#d5d5d5);
+ box-shadow:inset 0 2px 6px #ffffff60,0 2px 6px #0002;
+}
+.evidence-preview-shell .quiet-toggle{border:0;box-shadow:inset 0 2px 6px -4px #ffffff35}
+@media(max-width:820px){
+ .evidence-preview-shell .quiet-links[data-open=true]{border-color:transparent;box-shadow:inset 0 1px 7px -4px #ffffff30,0 14px 30px #0007}
+}
+/* Preserve accessible focus rings; these are interaction indicators, not decoration. */
+.evidence-preview-shell .quiet-nav :focus-visible{outline:2px solid #d89a2b;outline-offset:2px}

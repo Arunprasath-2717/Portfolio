@@ -1,7 +1,7 @@
+import NavRefraction from './NavRefraction';
 import {useEffect,useRef,type RefObject} from 'react';
 
-// Transparent, uncoloured optical capsule. The shader models the curved
-// surface normal of a pill-shaped glass volume. It does not sample the DOM.
+// WebGL volume lighting over the compositor-refracted live backdrop.
 const vertex='attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
 const fragment=`precision mediump float;
 varying vec2 uv;
@@ -13,20 +13,22 @@ void main(){
  float halfSpan=max(0.,aspect*.5-.49);
  vec2 q=p-vec2(clamp(p.x,-halfSpan,halfSpan),0.);
  float r=length(q)/.49;
- float mask=1.-smoothstep(.976,1.003,r);
+ float mask=1.-smoothstep(.91,1.006,r);
  float z=sqrt(max(.001,1.-min(r*r,.999)));
  vec3 n=normalize(vec3(q/.49,z));
  float fres=pow(1.-max(n.z,0.),2.5);
  float bevel=smoothstep(.74,.98,r);
- float edge=exp(-pow((r-.956)*43.,2.));
- float inner=exp(-pow((r-.84)*15.,2.));
+ float edge=exp(-pow((r-.86)*7.5,2.));
+ float inner=exp(-pow((r-.73)*4.5,2.));
  float upper=clamp(n.y*.5+.5,0.,1.);
  float highlight=pow(max(dot(n,normalize(vec3(-.24,.83,.50))),0.),15.);
  float glint=exp(-pow((uv.x-cursor.x)*aspect*.85,2.))*exp(-pow((uv.y-cursor.y)*2.2,2.));
  float ripple=sin(p.x*4.5+p.y*9.-time*4.)*.5+.5;
  float moving=energy*glint*(.5+.5*ripple);
- float light=.09*highlight+.38*edge*(.35+.65*upper)+.20*inner*upper+.18*bevel*fres+.32*moving*(.25+.75*bevel);
- float alpha=mask*(.025+.08*fres+.30*edge+.12*inner+.17*moving);
+ float body=exp(-pow((uv.y-.66)*2.6,2.))*(.74+.26*cos(p.x*.8));
+ float caustic=exp(-pow((uv.y-.22-.035*cos(p.x*1.8))*12.,2.))*(.65+.35*cos(p.x*1.2));
+ float light=.10*highlight+.24*edge*upper+.07*inner*upper+.035*bevel*fres+.18*moving+.19*body+.10*caustic;
+ float alpha=mask*(.055+.11*body+.055*caustic+.025*fres+.14*edge*upper+.025*inner+.10*moving);
  // Neutral reflections, not a blue or frosted tint.
  vec3 colour=vec3(clamp(.25+light*1.7,0.,1.));
  gl_FragColor=vec4(colour,clamp(alpha,0.,.72));
@@ -76,5 +78,5 @@ export default function LiquidGlassNav({host}:{host:RefObject<HTMLElement|null>}
   el.addEventListener('pointermove',move,{passive:true});el.addEventListener('pointerleave',leave);window.addEventListener('scroll',scroll,{passive:true});media.addEventListener('change',change);document.addEventListener('visibilitychange',visibility);canvas.addEventListener('webglcontextlost',contextLost);canvas.addEventListener('webglcontextrestored',contextRestored);
   return()=>{dead=true;cancelAnimationFrame(raf);ro.disconnect();el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);window.removeEventListener('scroll',scroll);media.removeEventListener('change',change);document.removeEventListener('visibilitychange',visibility);canvas.removeEventListener('webglcontextlost',contextLost);canvas.removeEventListener('webglcontextrestored',contextRestored);gl.deleteBuffer(buffer);gl.deleteProgram(program);};
  },[host]);
- return <canvas ref={ref} className="nav-liquid-glass" aria-hidden="true"/>;
+ return <><NavRefraction host={host}/><canvas ref={ref} className="nav-liquid-glass" aria-hidden="true"/></>;
 }
