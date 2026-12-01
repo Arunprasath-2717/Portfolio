@@ -1,0 +1,11 @@
+import {useEffect,useId,useRef,useState} from 'react';
+import claims from '../data/claims.json';
+export const CLAIMS=claims;
+const ids:Record<string,string>={'verifai:Pipeline stages':'verifai-stages','verifai:Backend regression':'verifai-tests','atlox-ai:AI stages':'atlox-stages','atlox-ai:Data APIs':'atlox-apis','atlox-ai:RSS feeds':'atlox-feeds','atlox-ai:Dedup threshold':'atlox-threshold','cadastravision:Backend tests':'cad-tests','cadastravision:Security tests':'cad-security','cadastravision:E2E smoke':'cad-e2e','cadastravision:Audit chain':'cad-chain'};
+export function claimForFact(project:string,label:string){return ids[project+':'+label];}
+export function ClaimChip({id,fallback}:{id?:string;fallback?:string}){
+ const c=CLAIMS.find(c=>c.id===id),uid=useId(),root=useRef<HTMLSpanElement>(null),button=useRef<HTMLButtonElement>(null),[open,setOpen]=useState(false);
+ useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);button.current?.focus();}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);};},[open]);
+ if(!c)return <>{fallback??'Not measured'}</>;
+ return <span className="claim-chip-wrap" ref={root}><button ref={button} type="button" className="claim-chip" aria-expanded={open} aria-controls={open?uid:undefined} onClick={()=>setOpen(v=>!v)}>{c.value}<small aria-hidden="true"> ↗</small><span className="claim-verified">Source checked {c.last_verified}</span></button>{open&&<span id={uid} className="claim-popover" role="region" aria-label={c.claim+' evidence'}><strong>{c.claim}</strong><span>{c.status==='historical'?'Historical reported result; not a current test run.':c.status==='self-reported'?'Résumé-reported; not independently certified.':c.status==='conceptual'?'Conceptual architecture, not a measured result.':'Documented configuration or design.'}</span><span>Verified source on {c.last_verified}</span><a href={c.source_url} target="_blank" rel="noopener noreferrer">Open evidence ↗</a></span>}</span>;
+}

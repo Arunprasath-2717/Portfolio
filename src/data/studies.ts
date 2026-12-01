@@ -1,7 +1,8 @@
+import PROJECTS from './projects.json';
 import type {Flagship} from '../content';
-const v='https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/';
-const a='https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/';
-const c='https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/';
+const v=PROJECTS['verifai'].repo+'/blob/'+PROJECTS['verifai'].revision+'/';
+const a=PROJECTS['atlox-ai'].repo+'/blob/'+PROJECTS['atlox-ai'].revision+'/';
+const c=PROJECTS['cadastravision'].repo+'/blob/'+PROJECTS['cadastravision'].revision+'/';
 type Decision={choice:string;alternative:string;why:string;source:string};
 export type Metric={label:string;value:string;method:string;dataset:string;date:string;source?:string;claimId?:string};
 type Study={role:string;timeline:string;audience:string;constraints:string[];nodes:string[];decisions:Decision[];failure:string;failureSource?:string;metrics:Metric[];links:{label:string;url:string}[];next:string[]};

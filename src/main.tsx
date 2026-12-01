@@ -35,6 +35,7 @@ import './mobile-fit.css';
 import './portrait.css';
 import './responsive-finish.css';
 import './study.css';
+import './evidence.css';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/manrope';

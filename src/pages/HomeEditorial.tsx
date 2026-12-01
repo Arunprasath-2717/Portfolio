@@ -1,3 +1,4 @@
+import {ClaimChip,claimForFact} from '../components/ClaimChip';
 import ParticlePortrait from '../components/ParticlePortrait';
 import {useState} from 'react';
 import {CAPABILITIES,CERTS,FLAGSHIPS,INK_LABEL,JOURNAL,PROFILE,WORKS,type Ink} from '../content';
@@ -62,7 +63,7 @@ function ProjectShowcase(){
     <img src={'/project-covers/'+p.slug+'.webp'} alt={COVER_ALT[p.slug]} width="1424" height="900" loading="lazy" decoding="async"/>
     <span className="work-cover-index">0{i+1} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span className="work-cover-open" aria-hidden="true">↗</span>
    </Link>
-   <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><dl className="gallery-evidence">{(p.slug==='cadastravision'?[p.facts[3],p.facts[0]]:p.facts.slice(0,2)).map(f=><div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
+   <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><dl className="gallery-evidence">{(p.slug==='cadastravision'?[p.facts[3],p.facts[0]]:p.facts.slice(0,2)).map(f=><div key={f.k}><dt>{f.k}</dt><dd><ClaimChip id={claimForFact(p.slug,f.k)} fallback={f.v}/></dd></div>)}</dl><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
   </article>)}</div>
   <p className="work-cover-caption">Actual project interface screenshots · VerifAI and Atlox AI captured from live sites; CadastraVision rendered locally. UI values are not independently validated performance measurements.</p>
  </section>;
@@ -83,7 +84,7 @@ export default function HomeEditorial(){
   <section id="about" className="studio-section studio-about" aria-labelledby="about-heading">
    <div className="studio-section-top"><span>01 — About</span><span>{PROFILE.base}</span></div>
    <div className="studio-about-layout portrait-about-layout"><div className="studio-about-main"><p className="studio-meta">Computer Science & Engineering</p><ScrollFloat id="about-heading">Engineering systems that work.</ScrollFloat><p className="studio-about-lead">{PROFILE.lede}</p><p className="studio-about-purpose">{PROFILE.statement}</p><div className="studio-actions"><Link className="studio-primary" to={PROFILE.github}>GitHub ↗</Link><Link to={PROFILE.linkedin}>LinkedIn ↗</Link><Link to={PROFILE.leetcode}>LeetCode ↗</Link></div><div className="studio-focus"><span className="studio-meta">Current direction</span><h3>Backend. MLOps. <em>Applied AI.</em></h3><p>{JOURNAL.focus}</p></div></div>
-    <div className="studio-about-aside"><ParticlePortrait/><dl className="studio-about-stats"><div><dt>CGPA</dt><dd>{PROFILE.cgpa}<small>/10</small></dd></div><div><dt>Graduation</dt><dd>2028</dd></div></dl><div className="studio-availability"><i aria-hidden="true"/><span>{PROFILE.availability}</span><Link to="/#contact">Contact ↗</Link></div></div>
+    <div className="studio-about-aside"><ParticlePortrait/><dl className="studio-about-stats"><div><dt>CGPA</dt><dd><ClaimChip id="cgpa"/></dd></div><div><dt>Graduation</dt><dd><ClaimChip id="graduation"/></dd></div></dl><div className="studio-availability"><i aria-hidden="true"/><span>{PROFILE.availability}</span><Link to="/#contact">Contact ↗</Link></div></div>
    </div>
   </section>
   <ProjectShowcase/>
