@@ -11,7 +11,7 @@ const rows=[
  {title:'Atlox AI',text:'Real-time news intelligence with NLP, article deduplication, HDBSCAN clustering, sentiment analysis, Transformers and optional Redis. No labelled clustering accuracy or current model deployment version is verified.',url:'/work/atlox-ai#architecture'},
  {title:'CadastraVision',text:'Geospatial parcel records, PostGIS validation, RBAC and hash-linked audit history. Historical README reports test results; actual run date and geometry accuracy need confirmation.',url:'/work/cadastravision#evaluation'}
 ];
-for(const c of claims)rows.push({title:(projects[c.project]?.name||'Profile')+' — '+c.claim,text:c.claim+': '+c.value+'. Source checked '+c.last_verified+'. Evidence status: '+c.status+'.',url:c.source_url});
+for(const c of claims)rows.push({title:(projects[c.project]?.name||'Profile')+' — '+c.claim,text:c.claim+': '+c.value+'. Source checked '+c.last_verified+'. Evidence status: '+c.status+'.',url:c.check&&projects[c.project]?projects[c.project].repo+c.source_url.split('/blob/')[1].replace(/^/,'/blob/'):c.source_url});
 // Approved, curated extracts only: no raw instructions, secrets, contact info, or arbitrary external content.
 await fs.writeFile('server/index.json',JSON.stringify(rows,null,2)+'\n');
 await fs.writeFile('src/data/faq.json',JSON.stringify(rows.slice(0,3),null,2)+'\n');

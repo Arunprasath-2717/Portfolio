@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-01T08:51:43.871Z",
+  "updated": "2026-12-01T08:53:39.287Z",
   "projects": [
     {
       "id": "verifai",
       "name": "VerifAI",
       "repo": "https://github.com/Arunprasath-2717/VerifAI",
       "live": "https://verifai-mauve.vercel.app/",
-      "checkedAt": "2026-12-01T08:51:43.871Z",
-      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "checkedAt": "2026-12-01T08:53:39.287Z",
+      "githubUpdatedAt": "2026-12-01T08:53:39.287Z",
       "stale": false,
       "ci": {
         "name": "Refresh public AI benchmark snapshot",
@@ -19,9 +19,19 @@
       "deployments": [],
       "checks": [
         {
-          "name": "refresh",
+          "name": "Backend Smoke Tests (Python 3.12)",
           "status": "success",
-          "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/46434925095/job/141904242567"
+          "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/42769142267/job/129672568516"
+        },
+        {
+          "name": "Frontend Smoke Tests (Node 22)",
+          "status": "success",
+          "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/42769142267/job/129672568697"
+        },
+        {
+          "name": "Fullstack Verification Status",
+          "status": "success",
+          "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/42769142267/job/129673205901"
         }
       ],
       "history": [
@@ -36,6 +46,12 @@
           "status": "up",
           "ms": 143,
           "code": 200
+        },
+        {
+          "date": "2026-12-01T08:53:39.287Z",
+          "status": "up",
+          "ms": 542,
+          "code": 200
         }
       ],
       "model": {
@@ -43,6 +59,13 @@
         "evaluationDate": null,
         "metric": null,
         "freshness": null
+      },
+      "quality": {
+        "name": "CI — Fullstack Smoke & Build Verification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/Arunprasath-2717/VerifAI/actions/runs/42769142267",
+        "updated": "2026-11-10T06:33:57Z"
       },
       "tests": [
         {
@@ -58,8 +81,8 @@
       "name": "Atlox AI",
       "repo": "https://github.com/Arunprasath-2717/VOILORACLE",
       "live": "https://veiloracle.vercel.app",
-      "checkedAt": "2026-12-01T08:51:43.871Z",
-      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "checkedAt": "2026-12-01T08:53:39.287Z",
+      "githubUpdatedAt": "2026-12-01T08:53:39.287Z",
       "stale": false,
       "ci": null,
       "deployments": [
@@ -107,6 +130,12 @@
           "status": "up",
           "ms": 334,
           "code": 200
+        },
+        {
+          "date": "2026-12-01T08:53:39.287Z",
+          "status": "up",
+          "ms": 168,
+          "code": 200
         }
       ],
       "model": {
@@ -115,6 +144,7 @@
         "metric": null,
         "freshness": null
       },
+      "quality": null,
       "tests": []
     },
     {
@@ -122,8 +152,8 @@
       "name": "CadastraVision",
       "repo": "https://github.com/Arunprasath-2717/CadastraVision",
       "live": null,
-      "checkedAt": "2026-12-01T08:51:43.871Z",
-      "githubUpdatedAt": "2026-12-01T08:51:43.871Z",
+      "checkedAt": "2026-12-01T08:53:39.287Z",
+      "githubUpdatedAt": "2026-12-01T08:53:39.287Z",
       "stale": false,
       "ci": null,
       "deployments": [],
@@ -135,6 +165,7 @@
         "metric": null,
         "freshness": null
       },
+      "quality": null,
       "tests": [
         {
           "label": "Backend tests",

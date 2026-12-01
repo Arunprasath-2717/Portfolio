@@ -20,7 +20,7 @@ A personal portfolio that proves Arun builds real multi-layer systems (AI pipeli
 
 ## Positioning
 
-A third-year CSE student whose public repos are full systems rather than tutorials: a 13-stage news intelligence pipeline (Atlox AI / VOILORACLE), a multi-stage hallucination verification engine (VerifAI), a deterministic explainable notification router (CANE), a PostGIS cadastral platform (CadastraVision). The thread: turning noisy inputs into explained, verifiable decisions.
+A third-year CSE student whose public repos are full systems rather than tutorials: a 13-stage news intelligence pipeline (Atlox AI), a multi-stage hallucination verification engine (VerifAI), a deterministic explainable notification router (CANE), a PostGIS cadastral platform (CadastraVision). The thread: turning noisy inputs into explained, verifiable decisions.
 
 ## Operating Context
 
@@ -40,7 +40,7 @@ From the user's public GitHub (fetched 2026-10-13) and the previous portfolio in
 - Achievements: 2nd place Code Rush (Kanam 2K26, NGP College); Organizer & Event Lead, Render Rush (Kalam 2026); participant Odoo Hackathon, GUVI Buildathon.
 - Certifications: Python for Data Science (NPTEL), JavaScript ES6+ (Udemy), Prompt Engineering (IBM Cognizant), Excel Skills for Business (Coursera).
 - Email: arunprasath6035@gmail.com. GitHub location: Tiruppur.
-- Project facts from READMEs: VOILORACLE/Atlox AI (8 data APIs, 18 RSS feeds, 13-stage AI pipeline, live), VerifAI, CANE, CadastraVision, SmartHR/Dayflow (29/29 tests per README), SeaTrace AI (live), Projexa (live), Titanic prediction (logistic regression 0.8101 accuracy), Netflix EDA.
+- Project facts from READMEs: Atlox AI (8 data APIs, 18 RSS feeds, 13-stage AI pipeline, live), VerifAI, CANE, CadastraVision, SmartHR/Dayflow (29/29 tests per README), SeaTrace AI (live), Projexa (live), Titanic prediction (logistic regression 0.8101 accuracy), Netflix EDA.
 - Absent: resume PDF, testimonials. No personal photo, by the owner's choice. Do not fabricate.
 - Domain: www.arunprasath.me. Contact is mailto only (no SMTP backend).
 
