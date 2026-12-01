@@ -49,7 +49,7 @@ export function Nav(){
   <nav className="quiet-links" id="quiet-links" aria-label="Primary navigation" data-open={open} data-lenis-prevent>
    <span className="quiet-selector" aria-hidden="true"/>
    {NAV.map(item=><Link key={item.id} to={item.to} className="quiet-link" aria-current={path==='/'&&active===item.id?'location':undefined} onClick={()=>setOpen(false)}>{item.label}</Link>)}
-   <a className="quiet-link" href="/ops">Ops</a><ResumeLinks onSelect={()=>setOpen(false)}/>
+   <a className="quiet-link" href="/ops">Ops</a><a className="quiet-link" href="/notes">Notes</a><ResumeLinks onSelect={()=>setOpen(false)}/>
   </nav>
   <Link to="/#contact" className="quiet-contact" onClick={()=>setOpen(false)}>Contact <Arrow dir="out"/></Link>
   <button type="button" className="quiet-toggle" aria-expanded={open} aria-controls="quiet-links" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(v=>!v)}><span/><span/></button>
