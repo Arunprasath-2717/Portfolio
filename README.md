@@ -54,3 +54,9 @@ Deploy the `dist/` output to a static host supporting clean URLs, or import the 
 ## Animation and accessibility
 
 The opening preloads the original dark-cherry leaf textures and renders the storm before introducing the name. Project transitions reuse the same renderer. The About portrait is a transparent half-body crop of the original photograph, with a WebGL point-cloud interaction that is initialized ahead of hover. Both effects retain reduced-motion fallbacks.
+
+## Evidence and résumé
+Project metrics are backed by src/data/claims.json and pinned repository sources. Selecting a value opens the evidence and source-check date; historical counts are not current test runs. Project URLs are configured in src/data/projects.json. Atlox AI (formerly VOILORACLE) retains its existing working repository and demo URLs. The résumé PDF is linked in the navigation and footer. A compact scroll-triggered utility bar provides résumé, GitHub and email access. The optional recruiter-suite features are archived in Git history, not shipped. The scheduled claim-check workflow flags changed README assertions for review; it does not invent replacement results.
+
+### Motion and component polish
+Native scrolling remains enabled. The existing Motion package's mini animation API coordinates one-time viewport reveals, the simultaneous title/petal introduction, and case-study entrance/exit animations. The workflow explorer uses the shadcn/ui Radix Tabs composition adapted to the existing CSS theme (no Tailwind migration). Short-lived, low-resolution WebGL lighting complements the existing canvas petals and is released after each transition. Reduced-motion preferences disable these effects. The certificate grid has no background-filled empty cells and balances four- or five-item collections. No new npm dependencies are required.

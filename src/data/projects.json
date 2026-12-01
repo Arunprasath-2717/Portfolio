@@ -1,0 +1,23 @@
+{
+  "verifai": {
+    "name": "VerifAI",
+    "repo": "https://github.com/Arunprasath-2717/VerifAI",
+    "live": "https://verifai-mauve.vercel.app/",
+    "revision": "c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6",
+    "branch": "main"
+  },
+  "atlox-ai": {
+    "name": "Atlox AI",
+    "repo": "https://github.com/Arunprasath-2717/VOILORACLE",
+    "live": "https://veiloracle.vercel.app",
+    "revision": "cc6229616827a73797de7e59fe1ae3f79d4ab246",
+    "branch": "master"
+  },
+  "cadastravision": {
+    "name": "CadastraVision",
+    "repo": "https://github.com/Arunprasath-2717/CadastraVision",
+    "live": null,
+    "revision": "32c406c014ac4551aef954f5a819fd5a0d3ec71b",
+    "branch": "main"
+  }
+}

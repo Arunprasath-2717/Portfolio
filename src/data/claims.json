@@ -1,0 +1,159 @@
+[
+  {
+    "id": "verifai-tests",
+    "project": "verifai",
+    "claim": "Backend regression",
+    "value": "1,412 passed",
+    "source_url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L498",
+    "last_verified": "2026-12-01",
+    "status": "historical",
+    "check": {
+      "path": "README.md",
+      "contains": "1,412 passed"
+    }
+  },
+  {
+    "id": "verifai-stages",
+    "project": "verifai",
+    "claim": "Conceptual pipeline stages",
+    "value": "5",
+    "source_url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L159-L189",
+    "last_verified": "2026-12-01",
+    "status": "conceptual",
+    "check": {
+      "path": "README.md",
+      "contains": "Verification engine"
+    }
+  },
+  {
+    "id": "atlox-stages",
+    "project": "atlox-ai",
+    "claim": "AI stages",
+    "value": "13",
+    "source_url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40",
+    "last_verified": "2026-12-01",
+    "status": "documented",
+    "check": {
+      "path": "README.md",
+      "contains": "13-stage AI pipeline"
+    }
+  },
+  {
+    "id": "atlox-apis",
+    "project": "atlox-ai",
+    "claim": "Data APIs",
+    "value": "8",
+    "source_url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40",
+    "last_verified": "2026-12-01",
+    "status": "documented",
+    "check": {
+      "path": "README.md",
+      "contains": "8 live data source APIs"
+    }
+  },
+  {
+    "id": "atlox-feeds",
+    "project": "atlox-ai",
+    "claim": "RSS feeds",
+    "value": "18+",
+    "source_url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L122",
+    "last_verified": "2026-12-01",
+    "status": "documented",
+    "check": {
+      "path": "README.md",
+      "contains": "18+ enterprise feeds"
+    }
+  },
+  {
+    "id": "atlox-threshold",
+    "project": "atlox-ai",
+    "claim": "Dedup threshold",
+    "value": "> 0.95",
+    "source_url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L105",
+    "last_verified": "2026-12-01",
+    "status": "documented",
+    "check": {
+      "path": "README.md",
+      "contains": "threshold (>0.95)"
+    }
+  },
+  {
+    "id": "cad-tests",
+    "project": "cadastravision",
+    "claim": "Backend tests",
+    "value": "280 / 280",
+    "source_url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L114-L118",
+    "last_verified": "2026-12-01",
+    "status": "historical",
+    "check": {
+      "path": "README.md",
+      "contains": "280/280 Passed"
+    }
+  },
+  {
+    "id": "cad-security",
+    "project": "cadastravision",
+    "claim": "Security tests",
+    "value": "48 / 48",
+    "source_url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L120-L124",
+    "last_verified": "2026-12-01",
+    "status": "historical",
+    "check": {
+      "path": "README.md",
+      "contains": "48/48 Passed"
+    }
+  },
+  {
+    "id": "cad-e2e",
+    "project": "cadastravision",
+    "claim": "E2E smoke",
+    "value": "8 / 8",
+    "source_url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L132-L142",
+    "last_verified": "2026-12-01",
+    "status": "historical",
+    "check": {
+      "path": "README.md",
+      "contains": "8/8 Passed"
+    }
+  },
+  {
+    "id": "cad-chain",
+    "project": "cadastravision",
+    "claim": "Audit chain",
+    "value": "SHA-256",
+    "source_url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L154",
+    "last_verified": "2026-12-01",
+    "status": "documented",
+    "check": {
+      "path": "README.md",
+      "contains": "SHA-256 hash chaining"
+    }
+  },
+  {
+    "id": "cgpa",
+    "project": "profile",
+    "claim": "CGPA",
+    "value": "7.90 / 10",
+    "source_url": "/Arun_Prasath_P_Resume.pdf",
+    "last_verified": "2026-12-01",
+    "status": "self-reported"
+  },
+  {
+    "id": "graduation",
+    "project": "profile",
+    "claim": "Expected graduation",
+    "value": "2028",
+    "source_url": "/Arun_Prasath_P_Resume.pdf",
+    "last_verified": "2026-12-01",
+    "status": "self-reported"
+  },
+  {
+    "id": "code-rush",
+    "project": "profile",
+    "claim": "Code Rush placement",
+    "value": "2nd place",
+    "source_url": "/Arun_Prasath_P_Resume.pdf",
+    "last_verified": "2026-12-01",
+    "status": "self-reported"
+  }
+]

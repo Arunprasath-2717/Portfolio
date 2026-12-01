@@ -1,0 +1,30 @@
+name: Check documented claims
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-claims.mjs
+      - name: Review changed claims
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="automation/claims-${{ github.run_id }}"
+          git switch -c "$branch"
+          git add src/data/claims.json
+          git commit -m "Flag changed evidence assertions"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" --title 'Review changed evidence claims' --body 'Review the flagged source assertions. No replacement metrics have been inferred.'

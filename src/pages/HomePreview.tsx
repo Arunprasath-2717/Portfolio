@@ -14,7 +14,7 @@ export default function HomePreview(){
           <div className="mv-hero-inner">
             <div className="mv-hero-copy">
               <h1 id="home-heading" className="recut-name"><span className="prism-name">ARUN PRASATH P</span></h1>
-              <p className="elite-specialty">Backend engineering <span>/</span> MLOps <span>/</span> Applied AI</p>
+              <p className="elite-specialty">Backend engineering <span>/</span> Cloud <span>/</span> MLOps <span>/</span> Applied AI</p>
               <p className="recut-description">Building Python backends and intelligent systems, with a focus on MLOps, DevOps and reliable AI deployment.</p>
               <div className="recut-actions">
                 <Link to="/#flagships" className="recut-work">Explore projects <span aria-hidden="true">↗</span></Link>
@@ -22,7 +22,7 @@ export default function HomePreview(){
               </div>
             </div>
           </div>
-          <div className="recut-footer"><span>{PROFILE.base}</span><Link to="/#about" className="recut-scroll" aria-label="Scroll to about"><span aria-hidden="true">↓</span></Link><span>Open to backend, MLOps &amp; AI internships</span></div>
+          <div className="recut-footer"><span>{PROFILE.base}</span><Link to="/#about" className="recut-scroll" aria-label="Scroll to about"><span aria-hidden="true">↓</span></Link><span>{PROFILE.availability}</span></div>
         </section>
       </div>
       <HomeEditorial/>

@@ -1,8 +1,9 @@
+import PROJECTS from './data/projects.json';
 // Single source of truth for every word on the site.
 // Facts come from Arun's public GitHub READMEs and his previous portfolio.
 
 export const SITE_ORIGIN = 'https://www.arunprasath.me';
-export const OG_IMAGE_URL = 'https://files.manuscdn.com/user_upload_by_module/session_file/310519664107230325/yRIzztAUZUJvfzoo.png';
+export const OG_IMAGE_URL = SITE_ORIGIN+'/og-card.png';
 
 export type Ink = 'amber' | 'cobalt' | 'red';
 
@@ -17,18 +18,18 @@ export const PROFILE = {
   short: 'ARUN',
   role: 'Software engineer, backend + applied AI',
   status: 'B.E. CSE, 3rd year',
-  cgpa: 7.8,
+  cgpa: 7.9,
   base: 'Coimbatore, India',
-  availability: 'Open to SWE internships',
+  availability: 'Open to backend, cloud, MLOps and AI internships',
   email: 'arunprasath6035@gmail.com',
   github: 'https://github.com/Arunprasath-2717',
   linkedin: 'https://www.linkedin.com/in/arun-prasath-p-6ar01333/',
   leetcode: 'https://leetcode.com/u/_Arun_Prasath_07_',
-  resume: '' as string, // set to '/resume.pdf' once the file is in public/
+  resume: '/Arun_Prasath_P_Resume.pdf',
   statement:
     'I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.',
   lede:
-    'Third-year CSE student at Sri Shakthi Institute. Most of my work is Python and FastAPI on the backend, React on the front, and an NLP or scoring pipeline somewhere in between.',
+    'I build Python and FastAPI services, React interfaces and NLP pipelines that make complex information useful.',
 };
 
 export const LINKS = [
@@ -68,12 +69,13 @@ export const FLAGSHIPS: Flagship[] = [
     intake: 'Answers from ChatGPT, Claude, Gemini, DeepSeek, Perplexity',
     decides: 'Per-claim verdicts with an audit trail',
     stack: ['Python', 'FastAPI', 'BM25', 'Chrome MV3', 'Pytest', 'Ruff', 'Mypy'],
-    repo: 'https://github.com/Arunprasath-2717/VerifAI',
+    repo: PROJECTS['verifai'].repo,
+    live: PROJECTS['verifai'].live,
     year: '2026',
     problem:
       'LLM answers mix true and invented statements in the same paragraph, and a single "this looks wrong" flag is useless. VerifAI splits an answer into claims and checks each one against evidence.',
     built: [
-      'A five-stage pipeline: claim extraction, taxonomy classification, evidence retrieval, a multi-judge engine, and a decision engine that arbitrates a consensus verdict.',
+      'A claim-level pipeline: claim extraction, taxonomy classification, evidence retrieval, a multi-judge engine, and a decision engine that arbitrates a consensus verdict.',
       'Retrieval that searches a private knowledge base first and only then cascades to live web evidence.',
       'A Chrome Manifest V3 extension that intercepts responses on the major chat platforms, plus a CLI and a REST API.',
       'Hardening: SSRF validation on every ingested URL and prompt-injection text treated as untrusted data rather than instructions.',
@@ -94,7 +96,7 @@ export const FLAGSHIPS: Flagship[] = [
     ],
     facts: [
       { k: 'Pipeline stages', v: '5' },
-      { k: 'Platforms read', v: '5' },
+      { k: 'Backend regression', v: '1,412 passed' },
       { k: 'Fallback', v: 'local BM25' },
       { k: 'Client', v: 'Chrome MV3' },
     ],
@@ -105,17 +107,17 @@ export const FLAGSHIPS: Flagship[] = [
     name: 'Atlox AI',
     ink: 'amber',
     tagline: 'Real-time global news intelligence',
-    intake: '8 news APIs + 18+ RSS feeds',
+    intake: 'News APIs and RSS feeds',
     decides: 'Clustered events, sentiment, anomalies',
     stack: ['FastAPI', 'PyTorch', 'Transformers', 'spaCy', 'BERTopic', 'React', 'Supabase'],
-    repo: 'https://github.com/Arunprasath-2717/VOILORACLE',
-    live: 'https://veiloracle.vercel.app',
+    repo: PROJECTS['atlox-ai'].repo,
+    live: PROJECTS['atlox-ai'].live,
     year: '2026',
     problem:
       'Following world events means reading dozens of outlets that repeat each other. I wanted one stream that groups duplicate coverage into events, scores how much each one matters, and flags when coverage or sentiment spikes.',
     built: [
-      'A streaming pipeline that pulls from 8 data APIs and 18+ RSS feeds and pushes every article through 13 AI stages, using a Redis queue with an in-memory fallback.',
-      'Deduplication by cosine similarity (threshold above 0.95) so one story from five outlets becomes one event.',
+      'A streaming pipeline that collects news APIs and RSS feeds and processes articles through NLP stages, using a Redis queue with an in-memory fallback.',
+      'Deduplication by cosine similarity so repeated coverage can become one event.',
       'An event lifecycle classifier (Emerging, Trending, Peak, Declining) driven by exponential time decay and source credibility weights.',
       'A React dashboard with overview, analytics, sector, entity, search, and live system-status tabs over WebSocket.',
     ],
@@ -149,13 +151,13 @@ export const FLAGSHIPS: Flagship[] = [
     intake: 'Parcel geometry and survey edits',
     decides: 'Validated parcels, conflicts, signed audit log',
     stack: ['FastAPI', 'SQLAlchemy 2', 'PostGIS', 'Alembic', 'React', 'Mapbox GL', 'Docker'],
-    repo: 'https://github.com/Arunprasath-2717/CadastraVision',
+    repo: PROJECTS['cadastravision'].repo,
     year: '2026',
     problem:
       'Land records need parcel geometry that validates, edits that can be traced to a person, and access that stops a viewer from changing a boundary.',
     built: [
       'An async FastAPI backend on PostgreSQL/PostGIS with Alembic migrations and GeoJSON feature endpoints.',
-      'Role-based access for admin, analyst, and viewer; viewer mutations return HTTP 403.',
+      'Role-based access for admin, analyst, and viewer; viewer mutations are rejected.',
       'A tamper-evident audit log where each entry is chained with SHA-256, plus GeoJSON and CSV exports.',
       'A React + Vite + Mapbox GL frontend shipped as a PWA, with Docker Compose bringing up the full stack.',
     ],
@@ -200,6 +202,18 @@ export const WORKS: Work[] = [
     year: f.year, href: f.repo, live: f.live, route: `/work/${f.slug}`,
   })),
   {
+    code: 'AQUA', name: 'AquaVerse AI', ink: 'amber', year: '2026',
+    blurb: 'Aquaculture monitoring and risk advisories, combining water-quality records, forecasting and an offline-first mobile app.',
+    stack: ['FastAPI', 'TimescaleDB', 'PostGIS', 'Flutter'],
+    href: 'https://github.com/Arunprasath-2717/AquaVerse',
+  },
+  {
+    code: 'NXCL', name: 'NexusCloud', ink: 'cobalt', year: '2026',
+    blurb: 'Bring-your-own-cloud storage orchestration with presigned transfers and quota-aware routing.',
+    stack: ['FastAPI', 'React', 'AWS S3', 'GCP Cloud Run'],
+    href: 'https://github.com/Arunprasath-2717/NexusCloud-Orchestra',
+  },
+  {
     code: 'DFLW', name: 'Dayflow HRMS', ink: 'cobalt', year: '2026',
     blurb: 'Attendance, leave approvals, payroll, and role dashboards; a Go service flags leave anomalies.',
     stack: ['Next.js', 'FastAPI', 'Supabase', 'Go'],
@@ -213,7 +227,7 @@ export const WORKS: Work[] = [
   },
   {
     code: 'PRJX', name: 'Projexa', ink: 'cobalt', year: '2026',
-    blurb: 'Academic project submission: a six-step student form and a filterable staff dashboard with CSV export.',
+    blurb: 'Academic project submission: a guided student form and a filterable staff dashboard with CSV export.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     href: 'https://github.com/Arunprasath-2717/Projexa',
   },
@@ -237,13 +251,13 @@ export const WORKS: Work[] = [
   },
   {
     code: 'TTNC', name: 'Titanic Survival', ink: 'red', year: '2026',
-    blurb: 'Compared logistic regression, random forest, and KNN; logistic regression won at 0.81 accuracy.',
+    blurb: 'Compared logistic regression, random forest and KNN on the Titanic dataset.',
     stack: ['Python', 'scikit-learn', 'Pandas'],
     href: 'https://github.com/Arunprasath-2717/titanic-survival-prediction',
   },
   {
     code: 'NFLX', name: 'Netflix EDA', ink: 'red', year: '2026',
-    blurb: 'Cleaned and explored 8,800+ titles; seven chart types and five written findings.',
+    blurb: 'Explored Netflix titles, genres and release trends.',
     stack: ['Python', 'Pandas', 'Seaborn'],
     href: 'https://github.com/Arunprasath-2717/Netflix-EDA',
   },
@@ -255,6 +269,7 @@ export const CAPABILITIES: { title: string; items: string[] }[] = [
   { title: 'Applied AI', items: ['Hugging Face Transformers', 'spaCy NER', 'BERTopic', 'HDBSCAN', 'TF-IDF retrieval', 'scikit-learn'] },
   { title: 'Data', items: ['PostgreSQL', 'PostGIS', 'MongoDB', 'Redis', 'SQLite', 'Supabase'] },
   { title: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Mapbox GL', 'Cesium', 'HTML/CSS'] },
+  { title: 'Cloud', items: ['AWS S3', 'GCP Cloud Run', 'Presigned URLs', 'Cloud storage orchestration', 'Kubernetes (foundational)'] },
   { title: 'Tooling', items: ['Git', 'Docker Compose', 'GitHub Actions', 'Pytest', 'Ruff', 'Mypy', 'Vercel'] },
   { title: 'Core CS', items: ['Data structures & algorithms', 'DBMS', 'OOP', 'Operating systems', 'Networks'] },
 ];
@@ -263,8 +278,8 @@ export type RailItem = { when: string; what: string; where: string; detail: stri
 
 export const RAIL: RailItem[] = [
   { when: '2024', kind: 'edu', what: 'B.E. Computer Science & Engineering', where: 'Sri Shakthi Institute of Engineering and Technology', detail: `2024 to 2028. CGPA ${PROFILE.cgpa} / 10.` },
-  { when: '2025', kind: 'work', what: 'Full Stack Web Development Intern', where: 'Ascentz Technologies, Coimbatore (on-site)', detail: 'Built web app components, wired frontend to backend, worked on APIs and database operations.' },
-  { when: '2025', kind: 'work', what: 'AI & Machine Learning Intern', where: 'Pluto Academy (virtual)', detail: 'Data preprocessing and model training; shipped the Titanic and Netflix studies.' },
+  { when: 'May 2026', kind: 'work', what: 'Full Stack Web Development Intern', where: 'Ascentz Technologies, Coimbatore (on-site)', detail: 'Built web app components, wired frontend to backend, worked on APIs and database operations.' },
+  { when: 'Jul 2026', kind: 'work', what: 'AI & Machine Learning Intern', where: 'Pluto Academy (virtual)', detail: 'Data preprocessing and model training; shipped the Titanic and Netflix studies.' },
   { when: '2025', kind: 'work', what: 'Full Stack Web Development Intern', where: 'Thiranex (virtual)', detail: 'Web modules, frontend-backend communication, responsive layouts, deployment.' },
   { when: '2026', kind: 'event', what: '2nd place, Code Rush', where: 'Kanam 2K26, NGP College', detail: 'Competitive programming contest.' },
   { when: '2026', kind: 'event', what: 'Organizer & event lead, Render Rush', where: 'Kalam 2026, college tech fest', detail: 'Ran a DSA and web development event: structure, rules, judging, volunteers, and registrations.' },
@@ -275,9 +290,8 @@ export const RAIL: RailItem[] = [
 export const CERTS: Field[] = [
   { k: 'NPTEL', v: 'Python for Data Science' },
   { k: 'NPTEL', v: 'Cloud Computing' },
-  { k: 'Udemy', v: 'JavaScript (ES6+)' },
   { k: 'IBM / Cognizant', v: 'Prompt Engineering' },
-  { k: 'Coursera', v: 'Excel Skills for Business' },
+  { k: 'Cisco Networking Academy', v: 'Networking Basics' },
 ];
 
 export const EVIDENCE_SAMPLE = {
@@ -299,5 +313,5 @@ export const JOURNAL = {
   ],
   traceThreshold: 0.95,
   contactHeading: 'Have a problem to solve?',
-  contactIntro: 'I’m open to backend engineering, MLOps, DevOps and applied AI internships.',
+  contactIntro: 'I’m looking for an internship where I can contribute to dependable backend services, cloud infrastructure and evidence-grounded AI.',
 } as const;

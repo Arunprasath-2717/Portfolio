@@ -10,7 +10,7 @@ let frame=0;
 let cleanup:()=>void=()=>{};
 export function initSmoothScroll(){
  if(typeof window==='undefined'||lenis||prefersReducedMotion())return;
- lenis=new Lenis({lerp:.085,smoothWheel:true,syncTouch:false,prevent:node=>!!node.closest('.nav-links[data-open="true"],textarea,select,[data-lenis-prevent]')});
+ lenis=new Lenis({lerp:.12,smoothWheel:true,syncTouch:false,prevent:node=>!!node.closest('.nav-links[data-open="true"],textarea,select,[data-lenis-prevent]')});
  const tick=(t:number)=>{lenis?.raf(t);frame=requestAnimationFrame(tick);};
  const onScroll=(l:Lenis)=>{scrollMotion.velocity=l.velocity;ScrollTrigger.update();};
  lenis.on('scroll',onScroll);frame=requestAnimationFrame(tick);
@@ -21,8 +21,9 @@ export function scrollToTop(){if(lenis)lenis.scrollTo(0,{immediate:true,force:tr
 export function scrollToTarget(target:string|HTMLElement){
  let el:HTMLElement|null=null;try{el=typeof target==='string'?document.querySelector<HTMLElement>(target):target;}catch{return;}
  if(!el)return;
- const offset=el.id==='main'?0:Math.min(0,(parseFloat(getComputedStyle(el).scrollMarginTop)||0)-90);
- if(lenis)lenis.scrollTo(el,{offset,duration:1.15,easing:t=>1-Math.pow(1-t,4),force:true});
+ const nav=document.querySelector<HTMLElement>('.quiet-nav');
+ const offset=el.id==='main'?0:-Math.max(parseFloat(getComputedStyle(el).scrollMarginTop)||0,nav?nav.getBoundingClientRect().bottom+12:16);
+ if(lenis)lenis.scrollTo(window.scrollY+el.getBoundingClientRect().top+offset,{duration:.72,easing:t=>1-Math.pow(1-t,4),force:true});
  else el.scrollIntoView({behavior:prefersReducedMotion()?'instant':'smooth',block:'start'});
 }
 export const stopScroll=()=>lenis?.stop();

@@ -1,14 +1,16 @@
+import {enterTitle,fadeIn,fadeOut,type MotionControl} from '../lib/motionFX';
+import {startTransitionLight} from '../lib/transitionLight';
 import {startPetalStorm} from '../lib/petalStorm';
 import {useEffect} from 'react';
 import {useRouter} from '../lib/router';
-import {scrollToTop,scrollToTarget,stopScroll,startScroll,ScrollTrigger} from '../lib/smooth';
+import {scrollToTop,scrollToTarget,stopScroll,startScroll} from '../lib/navigation';
 
 export default function CinematicIntro(){
  const {path}=useRouter();
  useEffect(()=>{
   const html=document.documentElement,screen=document.getElementById('portfolio-opening'),root=document.getElementById('root');
   if(path!=='/'||!screen||!root||!html.classList.contains('portfolio-boot'))return;
-  let alive=true;let timer=0,cap=0,readyCap=0;let stopStorm=()=>{};
+  let alive=true;let timer=0,cap=0,readyCap=0;let stopStorm=()=>{},stopLight=()=>{};const animations:MotionControl[]=[];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const bootStart=performance.now();
   const status=screen.querySelector<HTMLElement>('.opening-status');
@@ -18,8 +20,8 @@ export default function CinematicIntro(){
    if(!alive)return;
    html.classList.remove('portfolio-boot','portfolio-reveal','cine-opening');
    window.removeEventListener('keydown',onKey);
-   stopStorm();screen.hidden=true;root.inert=false;startScroll();ScrollTrigger.refresh();
-   if(window.location.hash)scrollToTarget(window.location.hash);
+   stopStorm();stopLight();screen.hidden=true;animations.forEach(a=>a.cancel());delete screen.dataset.motion;root.inert=false;startScroll();
+   if(window.location.hash){const target=document.getElementById(window.location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant',block:'start'});else if(window.location.hash)scrollToTarget(window.location.hash);}
    else scrollToTop();
   };
   const reveal=()=>{
@@ -27,33 +29,39 @@ export default function CinematicIntro(){
    if(!window.location.hash)scrollToTop();
    html.classList.add('portfolio-reveal');html.classList.remove('cine-opening');
    setPhase('reveal','Ready');
-   timer=window.setTimeout(finish,reduce.matches?30:950);
+   if(!reduce.matches&&screen.dataset.motion==='true')animations.push(fadeOut(screen,.25));
+   timer=window.setTimeout(finish,reduce.matches?30:280);
   };
-  // Prepare the two canvas layers under the loader. Start the storm first,
-  // then animate the name only after the leaves have had a visible lead-in.
+  // One shared first-visible phase: title and both petal planes reveal together.
   let started=false,stormReady=false,loaderReady=false;
   const begin=()=>{
    if(!alive||started||!loaderReady||!stormReady)return;started=true;clearTimeout(cap);clearTimeout(readyCap);
-   setPhase('petals','Portfolio ready');
-   timer=window.setTimeout(()=>{
-    if(!alive)return;setPhase('intro','Portfolio ready');
-    timer=window.setTimeout(reveal,reduce.matches?550:2850);
-   },reduce.matches?50:580);
+   if(!reduce.matches&&typeof HTMLElement.prototype.animate==='function')screen.dataset.motion='true';
+   setPhase('intro','Portfolio ready');
+   if(screen.dataset.motion==='true'){
+    const intro=screen.querySelector<HTMLElement>('.opening-intro');
+    if(intro)animations.push(enterTitle(intro,.48));
+    screen.querySelectorAll<HTMLElement>('.opening-petals').forEach(el=>animations.push(fadeIn(el,.43)));
+    // Begin on the same frame as the title and petals.
+    stopLight=startTransitionLight(screen);
+   }
+   timer=window.setTimeout(reveal,reduce.matches?150:780);
   };
   html.dataset.openingMounted='true';
   const ready=()=>{stormReady=true;begin();};
   stopStorm=startPetalStorm(screen,ready);
   // CSS leaves remain available if canvas cannot initialize.
-  readyCap=window.setTimeout(ready,1800);
-  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?350:650)-(performance.now()-bootStart)));};
+  readyCap=window.setTimeout(ready,650);
+  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?100:200)-(performance.now()-bootStart)));};
   let fontsDone=false;
   const fontsReady=()=>{if(fontsDone||!alive)return;fontsDone=true;clearTimeout(cap);minLoader();};
   Promise.resolve(document.fonts?.ready).then(fontsReady,fontsReady);
-  cap=window.setTimeout(fontsReady,1800);
+  cap=window.setTimeout(fontsReady,650);
   // No session storage, skip button or scroll-to-dismiss behavior.
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Tab'||e.key==='Escape'||e.key===' '||e.key==='PageDown'||e.key==='PageUp'||e.key==='Home'||e.key==='End'||e.key.startsWith('Arrow'))e.preventDefault();};
   window.addEventListener('keydown',onKey);
-  return()=>{alive=false;stopStorm();clearTimeout(timer);clearTimeout(cap);clearTimeout(readyCap);window.removeEventListener('keydown',onKey);};
+  const onReduce=()=>{if(reduce.matches){animations.forEach(a=>a.cancel());stopLight();delete screen.dataset.motion;}};reduce.addEventListener('change',onReduce);
+  return()=>{reduce.removeEventListener('change',onReduce);alive=false;stopStorm();stopLight();animations.forEach(a=>a.cancel());delete screen.dataset.motion;clearTimeout(timer);clearTimeout(cap);clearTimeout(readyCap);window.removeEventListener('keydown',onKey);};
  },[path]);
  return null;
 }

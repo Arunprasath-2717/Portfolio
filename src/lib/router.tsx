@@ -1,6 +1,9 @@
+import {enterTitle,fadeIn,fadeOut,type MotionControl} from './motionFX';
+import {startTransitionLight} from './transitionLight';
+import {flushSync} from 'react-dom';
 import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
-import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
+import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './navigation';
 import {FLAGSHIPS,type Flagship} from '../content';
 import {
   createContext, useCallback, useContext, useEffect, useRef, useState,
@@ -23,7 +26,18 @@ type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
  const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');let timer=0,shown=false;const show=()=>{if(shown)return;shown=true;clearTimeout(cap);timer=window.setTimeout(()=>{el.dataset.titleReady='true';},420);};const cap=window.setTimeout(show,750);const stop=startPetalStorm(el,show);return()=>{stop();clearTimeout(cap);clearTimeout(timer);delete el.dataset.titleReady;document.documentElement.classList.remove('sakura-project-active');};},[]);
+ useEffect(()=>{
+  const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');
+  const animations:MotionControl[]=[];let shown=false,stopLight=()=>{};
+  const enabled=!prefersReducedMotion()&&!!HTMLElement.prototype.animate;
+  if(enabled){el.dataset.motion='true';animations.push(fadeIn(el,.18));stopLight=startTransitionLight(el);}
+  const show=()=>{if(shown)return;shown=true;clearTimeout(cap);el.dataset.titleReady='true';
+   if(enabled){el.querySelectorAll<HTMLElement>('.project-film-mask>p').forEach((child,i)=>animations.push(enterTitle(child,.36,i*.045)));const rule=el.querySelector<HTMLElement>('.project-film-rule');if(rule)animations.push(fadeIn(rule,.3,.06));}
+  };
+  const cap=window.setTimeout(show,140),stop=startPetalStorm(el,show);
+  return()=>{stop();stopLight();clearTimeout(cap);animations.forEach(a=>a.cancel());delete el.dataset.titleReady;delete el.dataset.motion;document.documentElement.classList.remove('sakura-project-active');};
+ },[]);
+ useEffect(()=>{const el=dialog.current;if(film.phase!=='exit'||!el||el.dataset.motion!=='true')return;const a=fadeOut(el,.22);return()=>a.cancel();},[film.phase]);
  return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
    <div className="project-film-frame" aria-hidden="true"/>
    <ProjectPetals side="back"/>
@@ -47,9 +61,14 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   const cancel=useCallback(()=>{clear();pending.current=null;setFilm(null);startScroll();},[clear]);
   const commit=useCallback(()=>{
     const p=pending.current;if(!p||p.committed)return;
-    p.committed=true;
-    window.location.assign(p.next+'.html'+p.hash);
-  },[]);
+    p.committed=true;clear();
+    history.pushState(null,'',p.next+'.html'+p.hash);
+    // Mount the destination while the fullscreen cover still hides the swap.
+    flushSync(()=>setPath(p.next));scrollToTop();
+    if(p.hash)scrollToHash(p.hash);
+    requestAnimationFrame(()=>{if(pending.current!==p)return;setFilm({project:p.project,phase:'exit'});});
+    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;cancel();document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},240));
+  },[clear,cancel]);
   const finish=useCallback(()=>{
     const p=pending.current;if(!p)return;
     commit();
@@ -58,16 +77,17 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     pending.current=p;
     lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     stopScroll();setFilm({project:p.project,phase:'enter'});
-    const hint=document.createElement('link');hint.rel='prefetch';hint.href=p.next+'.html';document.head.append(hint);
+    const hint=new Image();hint.src='/project-covers/'+p.project.slug+'.webp';
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
-    },2600));
+    },570));
   },[finish]);
   useEffect(() => {
     void preloadPetalTextures();
     const onPop = () => {
       const wasPending=!!pending.current;cancel();
-      setPath(normalizePath(window.location.pathname));
+      const next=normalizePath(window.location.pathname);
+      flushSync(()=>setPath(next));
       if (window.location.hash) scrollToHash(window.location.hash);
       else scrollToTop();
       if(wasPending)requestAnimationFrame(()=>{if(lastFocus.current?.isConnected)lastFocus.current.focus({preventScroll:true});});
@@ -78,16 +98,8 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     const onShow=(e:PageTransitionEvent)=>{
       if(!e.persisted)return;
       cancel();
-      if(normalizePath(window.location.pathname)==='/'){
-        // A cached history return must go through the same first-paint loader.
-        const screen=document.getElementById('portfolio-opening');
-        const root=document.getElementById('root');
-        if(screen){screen.hidden=false;screen.dataset.phase='load';}
-        if(root)root.inert=true;
-        document.documentElement.classList.remove('portfolio-reveal');
-        document.documentElement.classList.add('portfolio-boot','cine-opening');
-        window.location.reload();
-      }
+      // Preserve a browser-cached page and its scroll position.
+      document.getElementById('root')?.removeAttribute('inert');
     };
     window.addEventListener('pageshow',onShow);
     window.addEventListener('popstate', onPop);window.addEventListener('keydown',onKey);media.addEventListener('change',onReduce);
@@ -106,10 +118,9 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
       return;
     }
     const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
-    if(project){if(prefersReducedMotion())window.location.assign(next+'.html'+hash);else play({project,next,hash,committed:false});return;}
-    if(normalizePath(window.location.pathname).startsWith('/work/')){window.location.assign(next+hash);return;}
+    if(project){if(prefersReducedMotion()){history.pushState(null,'',next+'.html'+hash);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);}else play({project,next,hash,committed:false});return;}
     history.pushState(null, '', next + hash);
-    setPath(next);scrollToTop();scrollToHash(hash);
+    flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);
   }, [play]);
 
   return <Ctx.Provider value={{ path, navigate }}><div className="route-content" inert={film!==null}>{children}</div>{film&&<ProjectFilm film={film}/>}</Ctx.Provider>;
