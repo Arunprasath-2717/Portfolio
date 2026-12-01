@@ -28,7 +28,7 @@ export default function CinematicIntro(){
    if(!window.location.hash)scrollToTop();
    html.classList.add('portfolio-reveal');html.classList.remove('cine-opening');
    setPhase('reveal','Ready');
-   timer=window.setTimeout(finish,reduce.matches?30:480);
+   timer=window.setTimeout(finish,reduce.matches?30:300);
   };
   // Prepare the two canvas layers under the loader. Start the storm first,
   // then animate the name only after the leaves have had a visible lead-in.
@@ -38,19 +38,19 @@ export default function CinematicIntro(){
    setPhase('petals','Portfolio ready');
    timer=window.setTimeout(()=>{
     if(!alive)return;setPhase('intro','Portfolio ready');
-    timer=window.setTimeout(reveal,reduce.matches?350:1200);
-   },reduce.matches?50:320);
+    timer=window.setTimeout(reveal,reduce.matches?150:650);
+   },reduce.matches?50:220);
   };
   html.dataset.openingMounted='true';
   const ready=()=>{stormReady=true;begin();};
   stopStorm=startPetalStorm(screen,ready);
   // CSS leaves remain available if canvas cannot initialize.
-  readyCap=window.setTimeout(ready,1800);
-  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?200:350)-(performance.now()-bootStart)));};
+  readyCap=window.setTimeout(ready,650);
+  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?100:200)-(performance.now()-bootStart)));};
   let fontsDone=false;
   const fontsReady=()=>{if(fontsDone||!alive)return;fontsDone=true;clearTimeout(cap);minLoader();};
   Promise.resolve(document.fonts?.ready).then(fontsReady,fontsReady);
-  cap=window.setTimeout(fontsReady,1800);
+  cap=window.setTimeout(fontsReady,650);
   // No session storage, skip button or scroll-to-dismiss behavior.
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Tab'||e.key==='Escape'||e.key===' '||e.key==='PageDown'||e.key==='PageUp'||e.key==='Home'||e.key==='End'||e.key.startsWith('Arrow'))e.preventDefault();};
   window.addEventListener('keydown',onKey);

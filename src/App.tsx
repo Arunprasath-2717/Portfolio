@@ -1,3 +1,4 @@
+import CommandPalette from './components/CommandPalette';
 import Notes from './pages/Notes';
 import {RecruiterBar} from './components/Recruiter';
 import {RoleProvider} from './lib/role';
@@ -53,7 +54,7 @@ function AppFrame({ buildYear }: { buildYear: number }) {
 export default function App({ initialPath = '/', buildYear }: AppProps) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <RoleProvider><AppFrame buildYear={buildYear} /><AskPortfolio/><RecruiterBar/></RoleProvider>
+      <RoleProvider><AppFrame buildYear={buildYear} /><AskPortfolio/><RecruiterBar/><CommandPalette/></RoleProvider>
     </RouterProvider>
   );
 }
