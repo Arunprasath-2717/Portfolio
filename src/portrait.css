@@ -21,4 +21,3 @@
  .portrait-about-layout .studio-about-stats,.portrait-about-layout .studio-availability{width:100%}
 }
 @media(pointer:coarse),(prefers-reduced-motion:reduce){.portrait-stage{cursor:default}.portrait-points{display:none}}
-

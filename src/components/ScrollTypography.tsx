@@ -41,4 +41,3 @@ function Typography({children,as:Tag='h2',id,className='',splitBy='words',stagge
 // React Bits ScrollFloat and ScrollReveal: adapted float, fade and rise modes.
 export function ScrollFloat(props:Props){return <Typography effect="float" splitBy="words" {...props}/>;}
 export function ScrollReveal(props:Props){return <Typography as="p" effect="fade" splitBy="words" {...props}/>;}
-

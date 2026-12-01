@@ -30,4 +30,3 @@ export const STUDIES:Record<string,Study>={
  links:[{label:'Audit service',url:c+'backend/app/services/audit_service.py'},{label:'Security test file',url:c+'backend/tests/test_security.py'},{label:'E2E smoke script',url:c+'scripts/e2e_smoke_test.py'},{label:'Test documentation',url:c+'README.md#L105-L142'}],next:['Publish repeatable CI artifacts and dated test results.','Measure geometry validation against a labelled parcel dataset.']}
 };
 export function getStudy(p:Flagship){return STUDIES[p.slug];}
-

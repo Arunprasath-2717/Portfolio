@@ -50,4 +50,3 @@ export default function SignalSculpture(){
  },[]);
  return <div ref={ref} className="signal-sculpture" aria-hidden="true"><div className="signal-fallback"><i/><i/><i/></div></div>;
 }
-

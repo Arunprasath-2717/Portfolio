@@ -93,7 +93,7 @@ export function ContactStrip() {
 
   return (
     <form className="strip strip--form" onSubmit={submit} noValidate>
-      
+
       <div className="strip-body form-grid">
         <label className="field">
           <span className="field-k">Your name</span>

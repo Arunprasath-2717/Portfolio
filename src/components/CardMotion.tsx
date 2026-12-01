@@ -20,4 +20,3 @@ export default function CardMotion(){
  },[path]);
  return null;
 }
-

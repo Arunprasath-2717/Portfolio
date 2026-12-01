@@ -140,4 +140,3 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
   };
   return <a href={to} {...rest} onClick={handle}>{children}</a>;
 }
-

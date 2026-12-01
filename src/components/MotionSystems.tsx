@@ -23,4 +23,3 @@ export function SkillTabs(){
  {CAPABILITIES.map(group=><Tabs.Content key={group.title} value={group.title} forceMount className="mv-tabpanel" data-star><StarBorder/><p className="chapter-overline">TECHNOLOGY / {group.items.length} ITEMS</p><h3>{group.title}</h3><div>{group.items.map((item,i)=><motion.span key={item} initial={false} whileHover={{y:-3}} transition={{type:'spring',stiffness:350,damping:25}}><small>{String(i+1).padStart(2,'0')}</small>{item}</motion.span>)}</div></Tabs.Content>)}
  </Tabs.Root>
 }
-

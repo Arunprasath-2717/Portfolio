@@ -54,7 +54,7 @@ export function startPetalStorm(host:HTMLElement,onReady?:()=>void){
    if(disposed||!active)return;
    if(!last)last=now;
    const dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;
-   
+
    // Wind accelerates in waves; tumbling uses a continuous phase.
    const gust=.6+.32*Math.sin(elapsed*2.1)+.16*Math.sin(elapsed*4.7);
    for(const p of planes){
@@ -83,4 +83,3 @@ export function startPetalStorm(host:HTMLElement,onReady?:()=>void){
  media.addEventListener('change',change);void start();
  return ()=>{disposed=true;ro.disconnect();media.removeEventListener('change',change);stop();};
 }
-

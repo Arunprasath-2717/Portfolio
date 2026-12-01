@@ -29,4 +29,3 @@ export default function CaseStudy({project:f}:{project:Flagship}){
   </div></div>
  </main>;
 }
-

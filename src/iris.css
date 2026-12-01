@@ -56,4 +56,3 @@
 @media(max-width:360px){.iris-home .mv-hero h1{font-size:3.05rem}.iris-visual{padding:.75rem}.iris-visual-label,.iris-visual-footer{font-size:.55rem}.iris-visual-3{min-height:265px}}
 @media(max-height:560px) and (orientation:landscape){.iris-home .mv-hero{padding-top:5.7rem}.iris-home .mv-hero-copy{padding:1.5rem 0}.iris-home .mv-hero h1{font-size:clamp(3.2rem,7vw,5.2rem);max-width:none}.iris-home .mv-intro{margin-top:.5rem}.iris-home .mv-hero .mv-actions{margin-top:1rem}}
 @media(prefers-reduced-motion:reduce){.iris-home [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.iris-home [data-iris]{clip-path:none!important;transition:none!important}.iris-home .mv-hero-copy{animation:none!important}}
-

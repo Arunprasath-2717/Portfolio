@@ -97,4 +97,3 @@ export default function ParticlePortrait(){
   <canvas ref={surface} className="portrait-points" aria-hidden="true"/>
  </button></figure>;
 }
-
