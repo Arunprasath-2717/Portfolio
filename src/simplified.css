@@ -12,3 +12,22 @@
 .journal-case-facts .claim-chip{font-size:inherit}
 .studio-education .claim-chip{font-size:inherit}
 @media(max-width:740px){.quick-access{right:10px;bottom:max(10px,env(safe-area-inset-bottom))}.quick-access a{min-height:44px;font-size:.72rem}.journal-footer{padding-bottom:64px}.portrait-about-layout .portrait-feature{margin:0 auto}.claim-popover{font-size:.78rem}}
+
+/* Compact editorial education block; education is rendered exactly once. */
+.evidence-preview-shell .studio-content .education-section{padding-block:clamp(2rem,3.8vw,3.8rem);border-top:1px solid var(--amber-rule)}
+.education-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(1.25rem,5vw,4rem);align-items:center;padding-top:clamp(1.4rem,3vw,2.4rem)}
+.education-copy{min-width:0}.education-copy h2{font:700 clamp(2.2rem,4.4vw,4.2rem)/1.05 var(--j-display);letter-spacing:-.045em;margin:0 0 1rem}
+.education-copy h3{font:600 clamp(1.15rem,2vw,1.65rem)/1.35 var(--j-display);margin:0 0 .6rem}
+.education-copy p{line-height:1.55;color:var(--s-muted);margin:.25rem 0}
+.education-dates{font-size:.9rem}.education-metric{min-width:0;padding-left:clamp(1rem,3vw,2.5rem);border-left:1px solid var(--amber-rule);display:grid;gap:.6rem;align-content:center}
+.education-metric>strong{font:650 clamp(2rem,4vw,3.8rem)/1.1 var(--signature-numeric,'Space Grotesk Variable',sans-serif);letter-spacing:-.04em;color:var(--warm-amber)}
+.evidence-preview-shell .studio-journey-grid{grid-template-columns:minmax(0,1fr)}
+.evidence-preview-shell .studio-experience{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.evidence-preview-shell .studio-experience>.studio-meta{grid-column:1/-1}
+.evidence-preview-shell .studio-experience article{display:block;min-width:0;margin:0;padding-top:1rem}
+.evidence-preview-shell .studio-experience article>span{display:block;margin-bottom:.6rem}
+.evidence-preview-shell .studio-experience article h3{overflow-wrap:anywhere}
+.quick-access{animation:quick-access-in .2s ease both}
+@keyframes quick-access-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:740px){.education-layout{grid-template-columns:minmax(0,1fr);gap:1.1rem}.education-metric{border-left:0;border-top:1px solid var(--amber-rule);padding:1rem 0 0}.education-metric>strong{font-size:2.2rem}.evidence-preview-shell .studio-experience{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.quick-access{animation:none}}

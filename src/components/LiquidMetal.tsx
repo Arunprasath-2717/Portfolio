@@ -55,7 +55,7 @@ export default function LiquidMetal(){
  const ref=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{
   const canvas=ref.current;if(!canvas)return;
-  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl)return;
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl)return;
   const compile=(kind:number,src:string)=>{const sh=gl.createShader(kind);if(!sh)return null;gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);return null;}return sh;};
   const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
   if(!vs||!fs){if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);return;}
@@ -70,13 +70,13 @@ export default function LiquidMetal(){
   const time=gl.getUniformLocation(program,'uTime'),aspect=gl.getUniformLocation(program,'uAspect');
   gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let raf=0,last=0,elapsed=0,visible=true,lost=false;
-  const resize=()=>{const dpr=Math.min(devicePixelRatio,innerWidth<700?1:1.5);canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
+  let raf=0,last=0,elapsed=0,frames=0,visible=true,lost=false;
+  const resize=()=>{const area=Math.max(1,canvas.clientWidth*canvas.clientHeight);const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.5,Math.sqrt(1550000/area));canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
   const blocked=()=>{const c=document.documentElement.classList;return (c.contains('portfolio-boot')&&!c.contains('portfolio-reveal'))||c.contains('sakura-project-active');};
   const draw=(now:number)=>{raf=0;if(!visible||document.hidden||lost||blocked())return;
     const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!reduced.matches)elapsed+=dt;
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(time,reduced.matches?0:elapsed);gl.uniform1f(aspect,canvas.width/canvas.height);
-    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);canvas.dataset.ready='true';canvas.dataset.time=elapsed.toFixed(3);
+    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(++frames===1||frames%30===0){canvas.dataset.ready='true';canvas.dataset.time=elapsed.toFixed(3);}
     if(!reduced.matches)raf=requestAnimationFrame(draw);
   };
   const wake=()=>{cancelAnimationFrame(raf);last=0;if(visible&&!document.hidden&&!lost&&!blocked())raf=requestAnimationFrame(draw);};

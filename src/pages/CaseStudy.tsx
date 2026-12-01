@@ -10,7 +10,7 @@ export default function CaseStudy({project:f}:{project:Flagship}){
  useMeta(f.name+': '+f.tagline+' | Arun Prasath P',f.name+': '+f.problem,'/work/'+f.slug);
  return <main id="main" className="editorial-case e-case-page" tabIndex={-1}>
   <div className="journal-section journal-case-opening">
-   <nav className="journal-breadcrumb" aria-label="Breadcrumb"><a href="/#flagships">Selected work</a><span>/</span><span>{f.name}</span></nav>
+   <nav className="journal-breadcrumb" aria-label="Breadcrumb"><Link to="/#flagships">Selected work</Link><span>/</span><span>{f.name}</span></nav>
    <header className="journal-case-hero">
     <div className="journal-index"><span>{number} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span>{INK_LABEL[f.ink]} · {f.year}</span></div>
     <h1 id="case-h">{f.name}</h1>
