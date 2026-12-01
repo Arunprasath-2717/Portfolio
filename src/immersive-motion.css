@@ -61,3 +61,7 @@
 .evidence-sources li{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;padding:.5rem 0;border-top:1px solid var(--amber-rule);overflow-wrap:anywhere}
 .evidence-sources a{font-size:.85rem;color:var(--warm-amber)}
 .evidence-sources li span{font-size:.75rem;color:var(--s-muted)}
+
+/* The Motion entrance begins with the opening crossfade, not after it.
+   Disable the legacy CSS entrance only when the JS controller is present. */
+.chapter-home .elite-hero[data-entrance=motion] .mv-hero-copy>*{animation:none}

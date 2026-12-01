@@ -1,14 +1,16 @@
-import {useEffect} from 'react';
+import {useLayoutEffect} from 'react';
 import {animate} from 'motion/mini';
 import {easeOut,type MotionControl} from '../lib/motionFX';
 
 export default function HeroEntrance(){
- useEffect(()=>{
+ useLayoutEffect(()=>{
   const media=matchMedia('(prefers-reduced-motion: reduce)');if(media.matches||!HTMLElement.prototype.animate)return;
-  const hero=document.querySelector('.elite-hero');if(!hero)return;
+  const hero=document.querySelector<HTMLElement>('.elite-hero');if(!hero)return;
+  hero.dataset.entrance='motion';
   const animations:MotionControl[]=[];let played=false;
   const play=()=>{
-   if(played||media.matches||document.documentElement.classList.contains('portfolio-boot'))return;
+   const root=document.documentElement;
+   if(played||media.matches||(root.classList.contains('portfolio-boot')&&!root.classList.contains('portfolio-reveal')))return;
    played=true;gate.disconnect();
    if(hero.getBoundingClientRect().bottom<=0||location.hash)return;
    const items=hero.querySelectorAll<HTMLElement>('.recut-name,.elite-specialty,.recut-description,.recut-actions,.recut-footer');
@@ -17,7 +19,7 @@ export default function HeroEntrance(){
   const gate=new MutationObserver(play);gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']});play();
   const change=()=>{if(media.matches){gate.disconnect();animations.forEach(a=>a.cancel());}};
   media.addEventListener('change',change);
-  return()=>{gate.disconnect();media.removeEventListener('change',change);animations.forEach(a=>a.cancel());};
+  return()=>{delete hero.dataset.entrance;gate.disconnect();media.removeEventListener('change',change);animations.forEach(a=>a.cancel());};
  },[]);
  return null;
 }

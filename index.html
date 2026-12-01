@@ -31,7 +31,7 @@
   <style>
 html{background:#000}#portfolio-opening{display:none}
 html.portfolio-boot,html.portfolio-boot body{overflow:hidden!important;overscroll-behavior:none}
-html.portfolio-boot:not(.portfolio-reveal) #root{visibility:hidden}
+html.portfolio-boot:not(.portfolio-reveal):not(.portfolio-prewarm) #root{visibility:hidden}
 html.portfolio-boot #portfolio-opening:not([hidden]){display:grid;position:fixed;inset:0;z-index:2147483000;place-items:center;background:#000;color:#f2f4f3;isolation:isolate;overflow:hidden;touch-action:none;pointer-events:auto;font-family:Arial,sans-serif}
 #portfolio-opening .opening-intro,#portfolio-opening .opening-petals,#portfolio-opening .opening-edge,#portfolio-opening .opening-retry{display:none}
 #portfolio-opening .opening-loader{text-align:center}
@@ -46,7 +46,7 @@ html.portfolio-boot #portfolio-opening:not([hidden]){display:grid;position:fixed
 @media(prefers-reduced-motion:reduce){#portfolio-opening .opening-track i{animation:none;width:100%}}
 </style>
 <script>
-(function(){if(!/^\/(?:index\.html)?$/.test(location.pathname))return;var h=document.documentElement;h.classList.add('portfolio-boot','cine-opening');if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);setTimeout(function(){if(!h.classList.contains('portfolio-boot'))return;h.classList.remove('portfolio-boot','portfolio-reveal','cine-opening','navigation-locked');var s=document.getElementById('portfolio-opening'),r=document.getElementById('root');if(s)s.hidden=true;if(r)r.inert=false;},5500);})();
+(function(){if(!/^\/(?:index\.html)?$/.test(location.pathname))return;var h=document.documentElement;h.classList.add('portfolio-boot','cine-opening');if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);setTimeout(function(){if(!h.classList.contains('portfolio-boot'))return;h.classList.remove('portfolio-boot','portfolio-reveal','portfolio-prewarm','cine-opening','navigation-locked');var s=document.getElementById('portfolio-opening'),r=document.getElementById('root');if(s)s.hidden=true;if(r)r.inert=false;},5500);})();
 </script>
   </head>
   <body>
