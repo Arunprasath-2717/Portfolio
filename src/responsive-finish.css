@@ -20,7 +20,6 @@
 .work-cover-link{aspect-ratio:16/10}
 .evidence-preview-shell .work-cover-link img{height:100%;width:100%;object-fit:contain;object-position:center}
 @media (max-width:900px){
- .evidence-preview-shell [data-slide]{transform:none!important;opacity:1!important}
  .evidence-preview-shell .rb-piece{transform:none!important;opacity:1!important;filter:none!important}
  .chapter-home .elite-hero-stage{min-height:100svh}
  .chapter-home .elite-hero{position:relative;height:auto;min-height:100svh}

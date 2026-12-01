@@ -48,3 +48,17 @@ html:not(.navigation-locked):not(.portfolio-boot){scroll-behavior:auto}
  }
 }
 @media(prefers-reduced-motion:reduce){.engineering-steps>button{transition:none}}
+
+/* Credentials: equal-width cards on each row, never a colored empty grid cell. */
+.evidence-preview-shell .studio-content .studio-credentials{display:block;margin-top:clamp(1.7rem,3vw,2.6rem)}
+.evidence-preview-shell .studio-credentials h3{margin:0 0 1rem;font:650 clamp(1.3rem,2.4vw,1.75rem)/1.2 var(--j-display)}
+.evidence-preview-shell .studio-credentials ul{display:flex;flex-wrap:wrap;gap:8px;background:transparent;border:0;padding:0;margin:0}
+.evidence-preview-shell .studio-credentials li{flex:1 1 calc(25% - 8px);min-width:0;box-sizing:border-box;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:.48rem;border:1px solid var(--amber-rule);background:#08090b;padding:clamp(.85rem,1.4vw,1.25rem);transition:border-color .2s ease,background .2s ease}
+.evidence-preview-shell .studio-credentials li span{font:400 .72rem/1.45 var(--j-mono);color:var(--s-muted);overflow-wrap:anywhere}
+.evidence-preview-shell .studio-credentials li strong{font:600 clamp(.95rem,1.15vw,1.1rem)/1.4 var(--j-display);color:var(--warm-amber);overflow-wrap:anywhere}
+@media(hover:hover){.evidence-preview-shell .studio-credentials li:hover{border-color:#d89a2b9a;background:#10100d}}
+@media(max-width:1000px){.evidence-preview-shell .studio-credentials li{flex-basis:calc(50% - 8px);min-height:90px}}
+@media(max-width:340px){.evidence-preview-shell .studio-credentials li{flex-basis:100%;min-height:78px}}
+@media(prefers-reduced-motion:reduce){.evidence-preview-shell .studio-credentials li{transition:none}}
+/* A five-credential collection balances into three and two cards, not four plus one. */
+@media(min-width:1001px){.evidence-preview-shell .studio-credentials ul:has(>li:nth-child(5):last-child)>li{flex-basis:calc(33.333% - 8px)}}

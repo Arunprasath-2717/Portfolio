@@ -1,3 +1,5 @@
+import {enterTitle,fadeIn,fadeOut,type MotionControl} from './motionFX';
+import {startTransitionLight} from './transitionLight';
 import {flushSync} from 'react-dom';
 import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
@@ -24,7 +26,18 @@ type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
  const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');let timer=0,shown=false;const show=()=>{if(shown)return;shown=true;clearTimeout(cap);timer=window.setTimeout(()=>{el.dataset.titleReady='true';},180);};const cap=window.setTimeout(show,250);const stop=startPetalStorm(el,show);return()=>{stop();clearTimeout(cap);clearTimeout(timer);delete el.dataset.titleReady;document.documentElement.classList.remove('sakura-project-active');};},[]);
+ useEffect(()=>{
+  const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');
+  const animations:MotionControl[]=[];let shown=false,stopLight=()=>{};
+  const enabled=!prefersReducedMotion()&&!!HTMLElement.prototype.animate;
+  if(enabled){el.dataset.motion='true';animations.push(fadeIn(el,.18));stopLight=startTransitionLight(el);}
+  const show=()=>{if(shown)return;shown=true;clearTimeout(cap);el.dataset.titleReady='true';
+   if(enabled){el.querySelectorAll<HTMLElement>('.project-film-mask>p').forEach((child,i)=>animations.push(enterTitle(child,.36,i*.045)));const rule=el.querySelector<HTMLElement>('.project-film-rule');if(rule)animations.push(fadeIn(rule,.3,.06));}
+  };
+  const cap=window.setTimeout(show,140),stop=startPetalStorm(el,show);
+  return()=>{stop();stopLight();clearTimeout(cap);animations.forEach(a=>a.cancel());delete el.dataset.titleReady;delete el.dataset.motion;document.documentElement.classList.remove('sakura-project-active');};
+ },[]);
+ useEffect(()=>{const el=dialog.current;if(film.phase!=='exit'||!el||el.dataset.motion!=='true')return;const a=fadeOut(el,.22);return()=>a.cancel();},[film.phase]);
  return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
    <div className="project-film-frame" aria-hidden="true"/>
    <ProjectPetals side="back"/>
@@ -54,7 +67,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     flushSync(()=>setPath(p.next));scrollToTop();
     if(p.hash)scrollToHash(p.hash);
     requestAnimationFrame(()=>{if(pending.current!==p)return;setFilm({project:p.project,phase:'exit'});});
-    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;cancel();document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},230));
+    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;cancel();document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},240));
   },[clear,cancel]);
   const finish=useCallback(()=>{
     const p=pending.current;if(!p)return;
@@ -67,7 +80,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     const hint=new Image();hint.src='/project-covers/'+p.project.slug+'.webp';
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
-    },540));
+    },570));
   },[finish]);
   useEffect(() => {
     void preloadPetalTextures();

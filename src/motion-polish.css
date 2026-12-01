@@ -1,0 +1,23 @@
+/* Balanced certification cards; no opaque grid gutter or oversized orphan cell. */
+.evidence-preview-shell .studio-credentials ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;background:none;border:0}
+.evidence-preview-shell .studio-credentials li{grid-column:span 3;min-height:106px;gap:.5rem;position:relative;overflow:hidden;border:1px solid var(--amber-rule);border-radius:10px;background:linear-gradient(145deg,#101012,#08090b 85%);padding:1rem 1.2rem;box-shadow:none}
+.evidence-preview-shell .studio-credentials li::before{content:"";height:2px;width:24px;background:var(--warm-amber);margin-bottom:.2rem}
+.evidence-preview-shell .studio-credentials li span{font:400 .75rem/1.4 var(--j-mono);color:#b9b9b9}
+.evidence-preview-shell .studio-credentials li strong{font:600 clamp(.95rem,1.35vw,1.15rem)/1.35 var(--j-display);color:#eee;letter-spacing:-.015em}
+.evidence-preview-shell .studio-credentials ul:has(>li:nth-child(5):last-child)>li{grid-column:span 4}
+.evidence-preview-shell .studio-credentials ul:has(>li:nth-child(5):last-child)>li:nth-child(n+4){grid-column:span 6}
+@media(hover:hover){.evidence-preview-shell .studio-credentials li:hover{border-color:#d89a2b99;background:linear-gradient(145deg,#1a140e,#08090b 85%)}}
+@media(max-width:1000px){.evidence-preview-shell .studio-credentials ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evidence-preview-shell .studio-credentials ul>li,.evidence-preview-shell .studio-credentials ul:has(>li:nth-child(5):last-child)>li{grid-column:span 1;min-height:98px;padding:.85rem}.evidence-preview-shell .studio-credentials ul:has(>li:nth-child(5):last-child)>li:nth-child(4){grid-column:span 1}.evidence-preview-shell .studio-credentials ul>li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:340px){.evidence-preview-shell .studio-credentials ul{grid-template-columns:minmax(0,1fr)}.evidence-preview-shell .studio-credentials ul>li{min-height:82px;grid-column:1/-1}}
+/* One transition system owns opacity and transforms; no competing keyframes. */
+#portfolio-opening[data-motion=true],#portfolio-opening[data-motion=true] .opening-intro,#portfolio-opening[data-motion=true] .opening-petals{animation:none!important}
+.project-film[data-motion=true],.project-film[data-motion=true] .project-film-center,.project-film[data-motion=true] .project-film-mask>p,.project-film[data-motion=true] .project-film-rule i{animation:none!important}
+.transition-light{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+#portfolio-opening .transition-light{opacity:.72}
+.project-film .transition-light{z-index:0}
+.ui-tabs-list{display:flex;align-items:center;gap:4px}
+.engineering-flow-switch .ui-tabs-trigger[data-state=active]{background:var(--dark-cherry,#7a0c1e);border-color:var(--warm-amber);color:#fff}
+.ui-tabs-trigger:focus-visible,.ui-tabs-content:focus-visible{outline:2px solid var(--warm-amber);outline-offset:3px}
+.ui-tabs-content{min-width:0}
+.engineering-flow-switch .ui-tabs-trigger{transition:background .2s,border-color .2s,color .2s}
+@media(prefers-reduced-motion:reduce){.transition-light{display:none}.ui-tabs-trigger{transition:none!important}}

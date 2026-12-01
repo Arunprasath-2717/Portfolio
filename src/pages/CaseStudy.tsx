@@ -1,3 +1,5 @@
+import {useEffect,useRef} from 'react';
+import {rise,type MotionControl} from '../lib/motionFX';
 import {ClaimChip,claimForFact} from '../components/ClaimChip';
 import {FLAGSHIPS,INK_LABEL,type Flagship} from '../content';
 import {DEMOS} from '../demos/Demos';
@@ -7,9 +9,19 @@ import {JournalHead,TraceExperiment} from './HomeEditorial';
 
 export default function CaseStudy({project:f}:{project:Flagship}){
  const idx=FLAGSHIPS.findIndex(p=>p.slug===f.slug),next=FLAGSHIPS[(idx+1)%FLAGSHIPS.length],demo=DEMOS[f.slug],number=String(idx+1).padStart(2,'0');
+ const opening=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const el=opening.current,media=matchMedia('(prefers-reduced-motion: reduce)');if(!el||media.matches||typeof HTMLElement.prototype.animate!=='function')return;
+  const animations:MotionControl[]=[];let started=false,frame=0;
+  const play=()=>{if(started||media.matches||document.querySelector('.project-film'))return;started=true;observer.disconnect();
+   frame=requestAnimationFrame(()=>{if(media.matches)return;el.querySelectorAll<HTMLElement>('.journal-case-hero h1,.journal-case-lede,.standalone-project-cover').forEach((child,i)=>animations.push(rise(child,i===2?12:8,.36,i*.045)));});};
+  const observer=new MutationObserver(play);observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});play();
+  const stop=()=>{cancelAnimationFrame(frame);observer.disconnect();animations.forEach(a=>a.cancel());};const change=()=>{if(media.matches)stop();};media.addEventListener('change',change);
+  return()=>{stop();media.removeEventListener('change',change);};
+ },[f.slug]);
  useMeta(f.name+': '+f.tagline+' | Arun Prasath P',f.name+': '+f.problem,'/work/'+f.slug);
  return <main id="main" className="editorial-case e-case-page" tabIndex={-1}>
-  <div className="journal-section journal-case-opening">
+  <div ref={opening} className="journal-section journal-case-opening">
    <nav className="journal-breadcrumb" aria-label="Breadcrumb"><Link to="/#flagships">Selected work</Link><span>/</span><span>{f.name}</span></nav>
    <header className="journal-case-hero">
     <div className="journal-index"><span>{number} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span>{INK_LABEL[f.ink]} · {f.year}</span></div>
