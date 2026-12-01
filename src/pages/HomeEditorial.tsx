@@ -60,7 +60,7 @@ function ProjectShowcase(){
   <div className="studio-heading-row"><ScrollFloat id="flagships-heading">Selected work.</ScrollFloat><p>Three systems exploring news intelligence, AI reliability and geospatial engineering.</p></div>
   <div className="work-gallery-grid">{FLAGSHIPS.map((p,i)=><article className={'work-gallery-item work-gallery-item-'+i} key={p.slug} id={'project-'+p.slug} data-slide={i%2?'right':'left'}>
    <Link className="work-cover-link" to={'/work/'+p.slug+'.html'} aria-label={'Explore '+p.name}>
-    <img src={'/project-covers/'+p.slug+'.webp'} alt={COVER_ALT[p.slug]} width="1424" height="900" loading="lazy" decoding="async"/>
+    <img src={'/project-covers/'+p.slug+'.webp'} alt={COVER_ALT[p.slug]} width={p.slug==='atlox-ai'?1906:1424} height={p.slug==='atlox-ai'?992:900} loading="lazy" decoding="async"/>
     <span className="work-cover-index">0{i+1} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span className="work-cover-open" aria-hidden="true">↗</span>
    </Link>
    <div className="work-gallery-copy"><p className="studio-meta">{INK_LABEL[p.ink]} / {p.year}</p><h3><Link to={'/work/'+p.slug+'.html'}>{p.name}</Link></h3><p>{WORK_SUMMARIES[p.slug]}</p><dl className="gallery-evidence">{(p.slug==='cadastravision'?[p.facts[3],p.facts[0]]:p.facts.slice(0,2)).map(f=><div key={f.k}><dt>{f.k}</dt><dd><ClaimChip id={claimForFact(p.slug,f.k)} fallback={f.v}/></dd></div>)}</dl><div className="work-gallery-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><div className="studio-actions"><Link className="studio-primary" to={'/work/'+p.slug+'.html'}>Explore project <span aria-hidden="true">↗</span></Link><Link to={p.repo}>GitHub ↗</Link>{p.live&&<Link to={p.live}>Live ↗</Link>}</div></div>
