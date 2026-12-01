@@ -27,3 +27,4 @@
 @media(prefers-reduced-motion:no-preference){.standalone-project .journal-case-opening{animation:work-page-enter .65s cubic-bezier(.16,1,.3,1) both}@keyframes work-page-enter{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}}
 @media(max-width:740px){.work-gallery-grid{grid-template-columns:1fr;gap:2rem}.work-gallery-item-0{grid-column:auto;display:flex;align-items:stretch;gap:1.25rem}.work-gallery-item-0 .work-gallery-copy h3{font-size:clamp(2.3rem,8vw,3.5rem)}.work-cover-index{bottom:.6rem;right:.6rem}.work-cover-open{top:.6rem;right:.6rem}.standalone-nav,.standalone-footer{gap:.6rem;padding:.65rem 1rem;font-size:.7rem}.standalone-nav>span{font-size:.8rem}.standalone-footer{flex-wrap:wrap}.standalone-project-cover img{aspect-ratio:5/3}.standalone-project .standalone-trace h2{margin-bottom:1rem}}
 @media(prefers-reduced-motion:reduce){.work-cover-link img,.work-cover-open{transition:none}}
+

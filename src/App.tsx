@@ -23,7 +23,7 @@ function Routes() {
 function AppFrame({ buildYear }: { buildYear: number }) {
   const {path}=useRouter();
   const project=FLAGSHIPS.find(p=>path==='/work/'+p.slug);
-  useEffect(()=>{const reduce=matchMedia('(prefers-reduced-motion:reduce)');const sync=()=>{if(reduce.matches)destroySmoothScroll();else initSmoothScroll();};sync();reduce.addEventListener('change',sync);return()=>{reduce.removeEventListener('change',sync);destroySmoothScroll();};},[]);
+  useEffect(()=>{const reduce=matchMedia('(prefers-reduced-motion:reduce)');const sync=()=>{if(reduce.matches||path!=='/'||matchMedia('(pointer: coarse)').matches)destroySmoothScroll();else initSmoothScroll();};sync();reduce.addEventListener('change',sync);return()=>{reduce.removeEventListener('change',sync);destroySmoothScroll();};},[path]);
   if(project)return <div className="evidence-preview-shell standalone-project">
     <a className="skip" href="#main">Skip to content</a>
     <header className="standalone-nav"><a href="/#flagships" className="standalone-back">← Portfolio</a><span>{project.name}</span><a href={project.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a></header>

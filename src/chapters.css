@@ -176,3 +176,4 @@
 @media(max-width:800px){.folio-intro-bottom{grid-template-columns:1fr;gap:1.5rem}.folio-grid{gap:2.5rem 1.3rem}.folio-cover .iris-visual{min-height:240px}.evidence-preview-shell .e-case-page .folio-case-hero{grid-template-columns:1fr}.folio-case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-case-facts>div:nth-child(2){border-right:0}.folio-case-facts>div:nth-child(-n+2){border-bottom:1px solid #ffffff26}.folio-case-facts>div:nth-child(3){padding-left:0}}
 @media(max-width:600px){.folio-intro h2{font-size:clamp(2.8rem,10vw,4.5rem)}.folio-grid{grid-template-columns:1fr;gap:3rem}.folio-cover .iris-visual{min-height:245px}.folio-cover .iris-visual-3{min-height:280px}.folio-index{grid-template-columns:1fr}.folio-project-name h3{font-size:clamp(2rem,8vw,3.5rem)}.folio-facts strong{font-size:1.3rem}}
 @media(prefers-reduced-motion:reduce){.folio-icon,.folio-cover,.folio-index a{transition:none!important}}
+

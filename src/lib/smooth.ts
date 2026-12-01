@@ -28,3 +28,4 @@ export function scrollToTarget(target:string|HTMLElement){
 export const stopScroll=()=>lenis?.stop();
 export const startScroll=()=>lenis?.start();
 export {gsap,ScrollTrigger};
+

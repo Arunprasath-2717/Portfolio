@@ -57,3 +57,4 @@
 @media(max-width:360px){.mv-hero h1{font-size:3.45rem}.mv-tabpanel>div{grid-template-columns:1fr}.mv-diagram{grid-template-columns:1fr .08fr .85fr .08fr 1fr}.mv-engine strong{font-size:.9rem}}
 @media(max-height:560px) and (orientation:landscape){.mv-hero{min-height:100svh;padding-top:5.5rem}.mv-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);min-height:0}.mv-hero h1{font-size:clamp(3.4rem,8vw,5rem)}.mv-scene,.signal-sculpture{height:280px;min-height:280px}.mv-hero-copy{padding-block:.5rem 1.3rem}.mv-hero-foot{margin-top:1rem}}
 @media(pointer:coarse){.mv-tilt{transform:none!important}.mv-primary:hover,.cr-glass:hover{transform:none}}
+

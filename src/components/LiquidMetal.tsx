@@ -89,3 +89,4 @@ export default function LiquidMetal(){
  },[]);
  return <div className="liquid-metal" aria-hidden="true"><div className="liquid-metal-fallback"/><canvas ref={ref}/><div className="liquid-metal-veil"/></div>;
 }
+

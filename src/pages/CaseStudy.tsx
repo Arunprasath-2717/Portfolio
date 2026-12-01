@@ -7,7 +7,7 @@ import {JournalHead,TraceExperiment} from './HomeEditorial';
 export default function CaseStudy({project:f}:{project:Flagship}){
  const idx=FLAGSHIPS.findIndex(p=>p.slug===f.slug),next=FLAGSHIPS[(idx+1)%FLAGSHIPS.length],demo=DEMOS[f.slug],number=String(idx+1).padStart(2,'0');
  useMeta(f.name+': '+f.tagline+' | Arun Prasath P',f.name+': '+f.problem,'/work/'+f.slug);
- return <main id="main" className="editorial-case e-case-page">
+ return <main id="main" className="editorial-case e-case-page" tabIndex={-1}>
   <div className="journal-section journal-case-opening">
    <nav className="journal-breadcrumb" aria-label="Breadcrumb"><a href="/#flagships">Selected work</a><span>/</span><span>{f.name}</span></nav>
    <header className="journal-case-hero">
@@ -15,7 +15,7 @@ export default function CaseStudy({project:f}:{project:Flagship}){
     <h1 id="case-h">{f.name}</h1>
     <div className="journal-case-lede"><p>{f.tagline}</p><div><p>{f.problem}</p><div className="journal-links"><Link to={f.repo}>Source code ↗</Link>{f.live&&<Link to={f.live}>Live project ↗</Link>}</div></div></div>
    </header>
-   <figure className="standalone-project-cover"><img src={'/project-covers/'+f.slug+'.webp'} alt={f.name+' application interface screenshot'} width="1424" height="900"/><figcaption>{f.slug==='cadastravision'?'Actual frontend screenshot — local build':'Actual interface screenshot — public deployment'} · Displayed UI values are not independently verified metrics.</figcaption></figure>
+   <figure className="standalone-project-cover"><img src={'/project-covers/'+f.slug+'.webp'} alt={f.name+' application interface screenshot'} width={f.slug==='atlox-ai'?1906:1424} height={f.slug==='atlox-ai'?992:900} loading="eager" fetchPriority="high" decoding="async"/><figcaption>{f.slug==='cadastravision'?'Actual frontend screenshot — local build':'Actual interface screenshot — public deployment'} · Displayed UI values are not independently verified metrics.</figcaption></figure>
    <div className="journal-case-architecture" aria-label="System overview">
     <div><span className="journal-mono">01 / INPUT</span><p>{f.intake}</p></div>
     <div><span className="journal-mono">02 / PROCESS</span><p>{f.built[0]}</p></div>

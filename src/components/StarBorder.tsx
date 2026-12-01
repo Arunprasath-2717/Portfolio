@@ -12,3 +12,4 @@ export default function StarBorder(){
  },[]);
  return <svg ref={ref} className="star-border-track" aria-hidden="true"><rect x=".5" y=".5" pathLength="100" fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="18 82" vectorEffect="non-scaling-stroke"/></svg>;
 }
+

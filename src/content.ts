@@ -24,7 +24,7 @@ export const PROFILE = {
   github: 'https://github.com/Arunprasath-2717',
   linkedin: 'https://www.linkedin.com/in/arun-prasath-p-6ar01333/',
   leetcode: 'https://leetcode.com/u/_Arun_Prasath_07_',
-  resume: '' as string, // set to '/resume.pdf' once the file is in public/
+  resume: '/Arun_Prasath_P_Resume.pdf',
   statement:
     'I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.',
   lede:

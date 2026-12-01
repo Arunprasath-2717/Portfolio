@@ -57,3 +57,4 @@ html,body{background:#08090b;color:#f2f4f3;color-scheme:dark}
 @media(max-width:900px){.e-about{grid-template-columns:1fr 1fr}.e-about>.e-label{grid-column:1/-1}}
 @media(max-width:700px){.optical-hero{min-height:calc(100svh - 4.3rem)}.optical-copy h1{font-size:clamp(4rem,15vw,6rem);max-width:8ch}.optical-top,.optical-bottom{font-size:.58rem}.optical-bottom>span:nth-child(2){display:none}.optical-shade{background:linear-gradient(90deg,#08090bd9,#08090b70),linear-gradient(0deg,#08090bb0,transparent 70%)}.e-about,.e-project:nth-child(n),.e-capabilities{grid-template-columns:1fr}.e-project:nth-child(n) .e-project-intro,.e-project:nth-child(n) .e-project-flow{grid-column:auto;grid-row:auto}.evidence-preview-shell .nav-links[data-open=true]{background:#101316}.optical-copy{padding-block:3rem}}
 @media(prefers-reduced-motion:reduce){.optical-copy{animation:none}.optical-actions a{transition:none}}
+

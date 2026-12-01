@@ -17,7 +17,7 @@ function Typography({children,as:Tag='h2',id,className='',splitBy='words',stagge
   const el=ref.current;if(!el)return;
   const pieces=Array.from(el.querySelectorAll<HTMLElement>('.rb-piece'));if(!pieces.length)return;
   const mm=gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)',()=>{
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 901px) and (pointer: fine)',()=>{
    const state={p:0};
    const total=.5+Math.max(0,pieces.length-1)*stagger;
    const ease=gsap.parseEase('power3.out');
@@ -41,3 +41,4 @@ function Typography({children,as:Tag='h2',id,className='',splitBy='words',stagge
 // React Bits ScrollFloat and ScrollReveal: adapted float, fade and rise modes.
 export function ScrollFloat(props:Props){return <Typography effect="float" splitBy="words" {...props}/>;}
 export function ScrollReveal(props:Props){return <Typography as="p" effect="fade" splitBy="words" {...props}/>;}
+

@@ -8,3 +8,4 @@
 @keyframes star-lap{to{stroke-dashoffset:-100}}
 .evidence-preview-shell{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){[data-slide]{transform:none!important;opacity:1!important}.star-border-track rect{animation:none!important}.star-border-track{transition:none}}
+

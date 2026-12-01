@@ -19,7 +19,7 @@ export default function CinematicIntro(){
    html.classList.remove('portfolio-boot','portfolio-reveal','cine-opening');
    window.removeEventListener('keydown',onKey);
    stopStorm();screen.hidden=true;root.inert=false;startScroll();ScrollTrigger.refresh();
-   if(window.location.hash)scrollToTarget(window.location.hash);
+   if(window.location.hash){const target=document.getElementById(window.location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant',block:'start'});else scrollToTarget(window.location.hash);}
    else scrollToTop();
   };
   const reveal=()=>{
@@ -27,7 +27,7 @@ export default function CinematicIntro(){
    if(!window.location.hash)scrollToTop();
    html.classList.add('portfolio-reveal');html.classList.remove('cine-opening');
    setPhase('reveal','Ready');
-   timer=window.setTimeout(finish,reduce.matches?30:950);
+   timer=window.setTimeout(finish,reduce.matches?30:480);
   };
   // Prepare the two canvas layers under the loader. Start the storm first,
   // then animate the name only after the leaves have had a visible lead-in.
@@ -37,15 +37,15 @@ export default function CinematicIntro(){
    setPhase('petals','Portfolio ready');
    timer=window.setTimeout(()=>{
     if(!alive)return;setPhase('intro','Portfolio ready');
-    timer=window.setTimeout(reveal,reduce.matches?550:2850);
-   },reduce.matches?50:580);
+    timer=window.setTimeout(reveal,reduce.matches?350:1200);
+   },reduce.matches?50:320);
   };
   html.dataset.openingMounted='true';
   const ready=()=>{stormReady=true;begin();};
   stopStorm=startPetalStorm(screen,ready);
   // CSS leaves remain available if canvas cannot initialize.
   readyCap=window.setTimeout(ready,1800);
-  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?350:650)-(performance.now()-bootStart)));};
+  const minLoader=()=>{timer=window.setTimeout(()=>{loaderReady=true;begin();},Math.max(0,(reduce.matches?200:350)-(performance.now()-bootStart)));};
   let fontsDone=false;
   const fontsReady=()=>{if(fontsDone||!alive)return;fontsDone=true;clearTimeout(cap);minLoader();};
   Promise.resolve(document.fonts?.ready).then(fontsReady,fontsReady);

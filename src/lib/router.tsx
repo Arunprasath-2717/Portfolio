@@ -1,3 +1,4 @@
+import {flushSync} from 'react-dom';
 import {startPetalStorm,preloadPetalTextures} from './petalStorm';
 import ProjectPetals from '../components/ProjectPetals';
 import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './smooth';
@@ -23,7 +24,7 @@ type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
  const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');let timer=0,shown=false;const show=()=>{if(shown)return;shown=true;clearTimeout(cap);timer=window.setTimeout(()=>{el.dataset.titleReady='true';},420);};const cap=window.setTimeout(show,750);const stop=startPetalStorm(el,show);return()=>{stop();clearTimeout(cap);clearTimeout(timer);delete el.dataset.titleReady;document.documentElement.classList.remove('sakura-project-active');};},[]);
+ useEffect(()=>{const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');let timer=0,shown=false;const show=()=>{if(shown)return;shown=true;clearTimeout(cap);timer=window.setTimeout(()=>{el.dataset.titleReady='true';},180);};const cap=window.setTimeout(show,250);const stop=startPetalStorm(el,show);return()=>{stop();clearTimeout(cap);clearTimeout(timer);delete el.dataset.titleReady;document.documentElement.classList.remove('sakura-project-active');};},[]);
  return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
    <div className="project-film-frame" aria-hidden="true"/>
    <ProjectPetals side="back"/>
@@ -40,6 +41,7 @@ function ProjectFilm({film}:{film:Film}){
 export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
   const [path, setPath] = useState(() => normalizePath(initialPath));
   const [film,setFilm]=useState<Film|null>(null);
+  const currentPath=useRef(path);currentPath.current=path;
   const pending=useRef<Pending|null>(null);
   const timers=useRef<number[]>([]);
   const lastFocus=useRef<HTMLElement|null>(null);
@@ -47,9 +49,14 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   const cancel=useCallback(()=>{clear();pending.current=null;setFilm(null);startScroll();},[clear]);
   const commit=useCallback(()=>{
     const p=pending.current;if(!p||p.committed)return;
-    p.committed=true;
-    window.location.assign(p.next+'.html'+p.hash);
-  },[]);
+    p.committed=true;clear();
+    history.pushState(null,'',p.next+'.html'+p.hash);
+    // Mount the destination while the fullscreen cover still hides the swap.
+    flushSync(()=>setPath(p.next));scrollToTop();
+    if(p.hash)scrollToHash(p.hash);
+    requestAnimationFrame(()=>{if(pending.current!==p)return;setFilm({project:p.project,phase:'exit'});});
+    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;cancel();document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},260));
+  },[clear,cancel]);
   const finish=useCallback(()=>{
     const p=pending.current;if(!p)return;
     commit();
@@ -58,16 +65,18 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     pending.current=p;
     lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     stopScroll();setFilm({project:p.project,phase:'enter'});
-    const hint=document.createElement('link');hint.rel='prefetch';hint.href=p.next+'.html';document.head.append(hint);
+    const hint=new Image();hint.src='/project-covers/'+p.project.slug+'.webp';
     timers.current.push(window.setTimeout(()=>{
       if(pending.current!==p)return;finish();
-    },2600));
+    },680));
   },[finish]);
   useEffect(() => {
     void preloadPetalTextures();
     const onPop = () => {
       const wasPending=!!pending.current;cancel();
-      setPath(normalizePath(window.location.pathname));
+      const next=normalizePath(window.location.pathname);
+      if(next==='/'&&currentPath.current.startsWith('/work/')){window.location.reload();return;}
+      setPath(next);
       if (window.location.hash) scrollToHash(window.location.hash);
       else scrollToTop();
       if(wasPending)requestAnimationFrame(()=>{if(lastFocus.current?.isConnected)lastFocus.current.focus({preventScroll:true});});
@@ -106,7 +115,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
       return;
     }
     const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
-    if(project){if(prefersReducedMotion())window.location.assign(next+'.html'+hash);else play({project,next,hash,committed:false});return;}
+    if(project){if(prefersReducedMotion()){history.pushState(null,'',next+'.html'+hash);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);}else play({project,next,hash,committed:false});return;}
     if(normalizePath(window.location.pathname).startsWith('/work/')){window.location.assign(next+hash);return;}
     history.pushState(null, '', next + hash);
     setPath(next);scrollToTop();scrollToHash(hash);
@@ -130,3 +139,4 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
   };
   return <a href={to} {...rest} onClick={handle}>{children}</a>;
 }
+

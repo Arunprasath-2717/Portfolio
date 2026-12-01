@@ -74,7 +74,8 @@ try {
     const metadata = ssr.getPageMetadata(route);
     if (!metadata) throw new Error(`Missing metadata for route ${route}.`);
     const body = ssr.renderRoute(route, buildYear);
-    const html = buildDocument(template, body, metadata, ssr.OG_IMAGE_URL, ssr.SITE_ORIGIN);
+    const routeTemplate = route === '/' ? template : template.replace(/<link rel="preload" as="image" href="\/(?:portrait-|sakura-petal)[^>]+>\s*/g, '');
+    const html = buildDocument(routeTemplate, body, metadata, ssr.OG_IMAGE_URL, ssr.SITE_ORIGIN);
     const output = route === '/' ? resolve(distRoot, 'index.html') : resolve(distRoot, `${route.slice(1)}.html`);
     await mkdir(resolve(output, '..'), { recursive: true });
     await writeFile(output, html);
