@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Backend projects",
+    "text": "VerifAI is a Python FastAPI backend for evidence-based claim verification. It has isolated regression tests, retrieval and multiple judges. CadastraVision demonstrates PostGIS geometry validation, server-side authorization and tamper-evident audit records.",
+    "url": "/work/verifai#architecture"
+  },
+  {
+    "title": "MLOps and DevOps proof",
+    "text": "VerifAI documents GitHub Actions CI, Ruff, mypy, Pytest and isolated regression tests. Atlox AI uses a Redis queue with an in-memory fallback. The operations page distinguishes deployment and testing evidence from unavailable data.",
+    "url": "/work/verifai#evidence"
+  },
+  {
+    "title": "VerifAI evaluation",
+    "text": "The documented November 2, 2026 isolated SQLite backend regression reported 1,412 passing tests and one PostgreSQL-specific skip. Claim-level accuracy, F1 and p95 latency are not measured in the portfolio.",
+    "url": "/work/verifai#evaluation"
+  }
+]

@@ -1,3 +1,4 @@
+import AskPortfolio from './components/AskPortfolio';
 import CardMotion from './components/CardMotion';
 import {useEffect} from 'react';
 import {initSmoothScroll,destroySmoothScroll} from './lib/smooth';
@@ -46,7 +47,7 @@ function AppFrame({ buildYear }: { buildYear: number }) {
 export default function App({ initialPath = '/', buildYear }: AppProps) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <AppFrame buildYear={buildYear} />
+      <AppFrame buildYear={buildYear} /><AskPortfolio/>
     </RouterProvider>
   );
 }

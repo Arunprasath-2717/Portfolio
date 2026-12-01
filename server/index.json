@@ -1,0 +1,107 @@
+[
+  {
+    "title": "Backend projects",
+    "text": "VerifAI is a Python FastAPI backend for evidence-based claim verification. It has isolated regression tests, retrieval and multiple judges. CadastraVision demonstrates PostGIS geometry validation, server-side authorization and tamper-evident audit records.",
+    "url": "/work/verifai#architecture"
+  },
+  {
+    "title": "MLOps and DevOps proof",
+    "text": "VerifAI documents GitHub Actions CI, Ruff, mypy, Pytest and isolated regression tests. Atlox AI uses a Redis queue with an in-memory fallback. The operations page distinguishes deployment and testing evidence from unavailable data.",
+    "url": "/work/verifai#evidence"
+  },
+  {
+    "title": "VerifAI evaluation",
+    "text": "The documented November 2, 2026 isolated SQLite backend regression reported 1,412 passing tests and one PostgreSQL-specific skip. Claim-level accuracy, F1 and p95 latency are not measured in the portfolio.",
+    "url": "/work/verifai#evaluation"
+  },
+  {
+    "title": "Profile and résumé",
+    "text": "Computer Science and Engineering undergraduate expected to graduate in 2028. Focus: Python, FastAPI, cloud engineering, MLOps and applied AI. NPTEL Cloud Computing and Python for Data Science. Open to backend, cloud, MLOps and AI internships. Experience includes AI and machine learning internship at Pluto Academy in July 2026 and full stack web internship at Ascentz Technologies in May 2026.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "Cloud project",
+    "text": "NexusCloud is a bring-your-own-cloud storage orchestration project using FastAPI, React, AWS S3 and GCP Cloud Run. The résumé describes presigned URLs and quota-aware routing.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "AquaVerse AI",
+    "text": "Aquaculture risk and advisory platform: Python, FastAPI, PostgreSQL, TimescaleDB, PostGIS, offline-first Flutter, dissolved oxygen forecasting and evidence guardrails.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "Atlox AI",
+    "text": "Real-time news intelligence with NLP, article deduplication, HDBSCAN clustering, sentiment analysis, Transformers and optional Redis. No labelled clustering accuracy or current model deployment version is verified.",
+    "url": "/work/atlox-ai#architecture"
+  },
+  {
+    "title": "CadastraVision",
+    "text": "Geospatial parcel records, PostGIS validation, RBAC and hash-linked audit history. Historical README reports test results; actual run date and geometry accuracy need confirmation.",
+    "url": "/work/cadastravision#evaluation"
+  },
+  {
+    "title": "VerifAI — Backend regression",
+    "text": "Backend regression: 1,412 passed. Source checked 2026-12-01. Evidence status: historical.",
+    "url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L498"
+  },
+  {
+    "title": "VerifAI — Conceptual pipeline stages",
+    "text": "Conceptual pipeline stages: 5. Source checked 2026-12-01. Evidence status: conceptual.",
+    "url": "https://github.com/Arunprasath-2717/VerifAI/blob/c96b2e3d1a758a8cf8d5c2b212e3b1376e961ea6/README.md#L159-L189"
+  },
+  {
+    "title": "Atlox AI — AI stages",
+    "text": "AI stages: 13. Source checked 2026-12-01. Evidence status: documented.",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40"
+  },
+  {
+    "title": "Atlox AI — Data APIs",
+    "text": "Data APIs: 8. Source checked 2026-12-01. Evidence status: documented.",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L40"
+  },
+  {
+    "title": "Atlox AI — RSS feeds",
+    "text": "RSS feeds: 18+. Source checked 2026-12-01. Evidence status: documented.",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L122"
+  },
+  {
+    "title": "Atlox AI — Dedup threshold",
+    "text": "Dedup threshold: > 0.95. Source checked 2026-12-01. Evidence status: documented.",
+    "url": "https://github.com/Arunprasath-2717/VOILORACLE/blob/cc6229616827a73797de7e59fe1ae3f79d4ab246/README.md#L105"
+  },
+  {
+    "title": "CadastraVision — Backend tests",
+    "text": "Backend tests: 280 / 280. Source checked 2026-12-01. Evidence status: historical.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L114-L118"
+  },
+  {
+    "title": "CadastraVision — Security tests",
+    "text": "Security tests: 48 / 48. Source checked 2026-12-01. Evidence status: historical.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L120-L124"
+  },
+  {
+    "title": "CadastraVision — E2E smoke",
+    "text": "E2E smoke: 8 / 8. Source checked 2026-12-01. Evidence status: historical.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L132-L142"
+  },
+  {
+    "title": "CadastraVision — Audit chain",
+    "text": "Audit chain: SHA-256. Source checked 2026-12-01. Evidence status: documented.",
+    "url": "https://github.com/Arunprasath-2717/CadastraVision/blob/32c406c014ac4551aef954f5a819fd5a0d3ec71b/README.md#L154"
+  },
+  {
+    "title": "Profile — CGPA",
+    "text": "CGPA: 7.90 / 10. Source checked 2026-12-01. Evidence status: self-reported.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "Profile — Expected graduation",
+    "text": "Expected graduation: 2028. Source checked 2026-12-01. Evidence status: self-reported.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  },
+  {
+    "title": "Profile — Code Rush placement",
+    "text": "Code Rush placement: 2nd place. Source checked 2026-12-01. Evidence status: self-reported.",
+    "url": "/Arun_Prasath_P_Resume.pdf"
+  }
+]
