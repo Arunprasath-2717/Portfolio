@@ -50,7 +50,7 @@ export function Nav(){
  useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);ref.current?.querySelector<HTMLButtonElement>('.quiet-toggle')?.focus();}};const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))setOpen(false);};window.addEventListener('keydown',close);document.addEventListener('pointerdown',outside);return()=>{window.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside);};},[open]);
  return <header className="nav quiet-nav" ref={ref}>
   <LiquidGlassNav host={ref}/>
-  <Link to="/" className="quiet-brand" aria-label="Arun Prasath P, home" onClick={()=>setOpen(false)}>AP<span>.</span></Link>
+  <Link to="/" className="quiet-brand" aria-label="Arun Prasath P, home" onClick={()=>setOpen(false)}><span className="quiet-brand-word">AP<span className="quiet-brand-dot">.</span></span></Link>
   <nav className="quiet-links" id="quiet-links" aria-label="Primary navigation" data-open={open} data-lenis-prevent>
    <span className="quiet-selector" aria-hidden="true"/>
    {NAV.map(item=><Link key={item.id} to={item.to} className="quiet-link" aria-current={path==='/'&&active===item.id?'location':undefined} onClick={()=>setOpen(false)}>{item.label}</Link>)}
