@@ -53,13 +53,13 @@ export function CaneDemo() {
 }
 
 // VerifAI: split an answer into claims, judge each against a tiny evidence base.
-const KB: { test: RegExp; verdict: 'supported' | 'contradicted'; note: string }[] = [
-  { test: /water freezes.*\b(?:0|zero)\s*°?\s*c\b/i, verdict: 'supported', note: 'Matches KB: water freezes at 0 °C at 1 atm.' },
-  { test: /water boils.*\b100\s*°?\s*c\b/i, verdict: 'supported', note: 'Matches KB: water boils at 100 °C at 1 atm.' },
-  { test: /water boils.*\b(?:50|60|70|80|90)\s*°?\s*c\b/i, verdict: 'contradicted', note: 'KB says 100 °C at sea level.' },
-  { test: /great wall.*visible.*(space|moon)/i, verdict: 'contradicted', note: 'KB: not visible to the naked eye from orbit.' },
-  { test: /python.*(created|released).*guido/i, verdict: 'supported', note: 'Matches KB: created by Guido van Rossum.' },
-  { test: /fastapi.*(built on|uses).*starlette/i, verdict: 'supported', note: 'Matches KB: FastAPI is built on Starlette.' },
+const KB: { test: RegExp; verdict: 'supported' | 'contradicted' | 'unverified'; note: string }[] = [
+  { test: /^water freezes at (?:0|zero)\s*°?\s*c(?: at (?:1 atm|sea level))?[.!]?$/i, verdict: 'supported', note: 'Matches KB: pure water freezes at 0 °C at 1 atm.' },
+  { test: /^water boils at 100\s*°?\s*c(?: at (?:1 atm|sea level))?[.!]?$/i, verdict: 'supported', note: 'Matches KB: water boils at 100 °C at 1 atm.' },
+  { test: /^water boils at (?:50|60|70|80|90)\s*°?\s*c at (?:1 atm|sea level)[.!]?$/i, verdict: 'contradicted', note: 'KB says 100 °C at sea level.' },
+  { test: /^the great wall(?: of china)? is visible from (?:space|the moon)[.!]?$/i, verdict: 'unverified', note: 'Visibility depends on altitude, conditions and equipment. This demo cannot resolve that claim.' },
+  { test: /^python was created by guido van rossum[.!]?$/i, verdict: 'supported', note: 'Matches KB: created by Guido van Rossum.' },
+  { test: /^fastapi (?:is built on|uses) starlette[.!]?$/i, verdict: 'supported', note: 'Matches KB: FastAPI is built on Starlette.' },
 ];
 const SAMPLE = 'Water freezes at 0 °C. Water boils at 70 °C at sea level. The Great Wall is visible from space. Python was created by Guido van Rossum.';
 
@@ -73,7 +73,7 @@ export function VerifaiDemo() {
     <div className="demo demo--stack" data-demo="verifai">
       <label className="field field--wide">
         <span className="field-k">LLM answer to check</span>
-        <textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea rows={3} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
       <ol className="claims" aria-live="polite">
         {claims.map((k, i) => (
@@ -166,7 +166,7 @@ export function CadastraDemo() {
           <li key={i} className="chain-row" data-ok={r.ok}>
             <label className="chain-entry">
               <span className="visually-hidden">Audit entry {i + 1}</span>
-              <input value={rows[i]} onChange={(ev) => setRows((rs) => rs.map((x, j) => (j === i ? ev.target.value : x)))} />
+              <input value={rows[i]} maxLength={240} onChange={(ev) => setRows((rs) => rs.map((x, j) => (j === i ? ev.target.value : x)))} />
             </label>
             <span className="chain-hash">{r.h}</span>
             <span className="chain-state">{r.ok ? 'verified' : 'broken'}</span>
@@ -180,7 +180,7 @@ export function CadastraDemo() {
 
 export const DEMOS: Record<string, { title: string; note: string; C: () => JSX.Element }> = {
   'atlox-ai': { title: 'Score an event', note: 'Illustrative: real weights and half-life live in the repo.', C: AtloxDemo },
-  verifai: { title: 'Check an answer, claim by claim', note: 'Illustrative: a six-fact demo KB and regex judges stand in for the real retrieval and judges.', C: VerifaiDemo },
+  verifai: { title: 'Check an answer, claim by claim', note: 'Illustrative: a small set of exact sentence patterns stands in for retrieval and judges. Other wording is unverified; this is not a general fact checker.', C: VerifaiDemo },
   cane: { title: 'Route a message', note: 'Illustrative: a handful of signals stand in for 40+ features and per-user thresholds.', C: CaneDemo },
   cadastravision: { title: 'Tamper with the audit log', note: 'Illustrative: FNV-1a in the browser stands in for SHA-256.', C: CadastraDemo },
 };

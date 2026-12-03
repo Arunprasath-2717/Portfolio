@@ -22,7 +22,7 @@ export function normalizePath(path: string) {
 function scrollToHash(hash: string) {
   if (hash) requestAnimationFrame(() => {scrollToTarget(hash);});
 }
-type Pending = {project:Flagship;next:string;hash:string;committed:boolean};
+type Pending = {project:Flagship;next:string;search:string;hash:string;committed:boolean};
 type Film = {project:Flagship;phase:'enter'|'exit'};
 function ProjectFilm({film}:{film:Film}){
  const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
@@ -63,12 +63,12 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   const commit=useCallback(()=>{
     const p=pending.current;if(!p||p.committed)return;
     p.committed=true;clear();
-    history.pushState(null,'',p.next+p.hash);
+    history.pushState(null,'',p.next+p.search+p.hash);
     // Mount the destination while the fullscreen cover still hides the swap.
     flushSync(()=>setPath(p.next));scrollToTop();
     if(p.hash)scrollToHash(p.hash);
     requestAnimationFrame(()=>{if(pending.current!==p)return;setFilm({project:p.project,phase:'exit'});});
-    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;cancel();document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},240));
+    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;flushSync(cancel);document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},240));
   },[clear,cancel]);
   const finish=useCallback(()=>{
     const p=pending.current;if(!p)return;
@@ -85,6 +85,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   },[finish]);
   useEffect(() => {
     void preloadPetalTextures();
+    const previousRestoration=history.scrollRestoration;history.scrollRestoration='manual';
     const onPop = () => {
       const wasPending=!!pending.current;cancel();
       const next=normalizePath(window.location.pathname);
@@ -105,7 +106,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     window.addEventListener('pageshow',onShow);
     window.addEventListener('popstate', onPop);window.addEventListener('keydown',onKey);media.addEventListener('change',onReduce);
     const hashTimer=window.location.hash?window.setTimeout(()=>scrollToHash(window.location.hash),300):0;
-    return () => {window.removeEventListener('pageshow',onShow);window.removeEventListener('popstate', onPop);window.removeEventListener('keydown',onKey);media.removeEventListener('change',onReduce);window.clearTimeout(hashTimer);clear();pending.current=null;startScroll();};
+    return () => {window.removeEventListener('pageshow',onShow);window.removeEventListener('popstate', onPop);window.removeEventListener('keydown',onKey);media.removeEventListener('change',onReduce);window.clearTimeout(hashTimer);clear();pending.current=null;startScroll();history.scrollRestoration=previousRestoration;};
   }, [cancel,clear,finish]);
 
   const navigate = useCallback((to: string) => {
@@ -113,15 +114,17 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     const url = new URL(to, window.location.origin);
     const next = normalizePath(url.pathname);
     const hash = url.hash;
+    const destination=next+url.search+hash;
     if (next === normalizePath(window.location.pathname)) {
-      if (hash) {history.pushState(null, '', next + hash);scrollToHash(hash);}
+      if(location.pathname+location.search+location.hash!==destination)history.pushState(null,'',destination);
+      if(hash)scrollToHash(hash);
       else scrollToTop();
       return;
     }
     const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
-    if(project){if(prefersReducedMotion()){history.pushState(null,'',next+hash);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);}else play({project,next,hash,committed:false});return;}
-    history.pushState(null, '', next + hash);
-    flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);
+    if(project){if(prefersReducedMotion()){history.pushState(null,'',destination);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);document.getElementById('main')?.focus({preventScroll:true});}else play({project,next,search:url.search,hash,committed:false});return;}
+    history.pushState(null, '', destination);
+    flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);document.getElementById('main')?.focus({preventScroll:true});
   }, [play]);
 
   return <Ctx.Provider value={{ path, navigate }}><div className="route-content" inert={film!==null}>{children}</div>{film&&<ProjectFilm film={film}/>}</Ctx.Provider>;

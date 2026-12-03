@@ -9,7 +9,7 @@ import HomeEditorial from './HomeEditorial';
 export default function HomePreview(){
   useMeta(HOME_TITLE,HOME_DESCRIPTION,'/');
   return (
-    <main id="main" className="e-home mv-home iris-home chapter-home">
+    <main id="main" tabIndex={-1} className="e-home mv-home iris-home chapter-home">
       <div className="elite-hero-stage">
         <section className="mv-hero hero-recut elite-hero" aria-labelledby="home-heading">
           <LiquidMetal/><HeroEntrance/>

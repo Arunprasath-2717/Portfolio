@@ -5,7 +5,7 @@ import { Link } from '../lib/router';
 export default function NotFound() {
   useMeta('Not on the board | Arun Prasath P', 'This page does not exist.', null);
   return (
-    <main id="main" className="e-404-page e-wrap">
+    <main id="main" tabIndex={-1} className="e-404-page e-wrap">
       <EvidenceRails />
       <section className="e-404-file" aria-labelledby="not-found-heading">
         <p className="e-label">404 / Unfiled address</p>
