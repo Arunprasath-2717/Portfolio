@@ -115,3 +115,22 @@ body>.claim-evidence-panel a:focus-visible,body>.claim-evidence-panel button:foc
 .evidence-preview-shell .quiet-nav :focus-visible{outline:2px solid #d89a2b;outline-offset:2px}
 
 @media(max-width:820px){.evidence-preview-shell .quiet-resume{font-size:.85rem}}
+
+/* Continuous liquid volume: keep the optical surface above the capsule fill,
+   underneath the interactive navigation content. */
+.evidence-preview-shell .quiet-nav{isolation:isolate}
+.evidence-preview-shell .quiet-nav>.nav-liquid-glass{z-index:0}
+.evidence-preview-shell .quiet-nav>.quiet-links,
+.evidence-preview-shell .quiet-nav>.quiet-brand,
+.evidence-preview-shell .quiet-nav>.quiet-contact,
+.evidence-preview-shell .quiet-nav>.quiet-toggle{z-index:1}
+.evidence-preview-shell .quiet-nav,
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ border:1px solid #ffffff26;
+ background:linear-gradient(180deg,#ffffff0a,#08090b12 45%,#08090b22 75%,#ffffff08);
+ box-shadow:inset 0 1px 6px -3px #ffffff30,0 8px 24px #0004;
+}
+.evidence-preview-shell .quiet-nav[data-scrolled=true]{
+ background:linear-gradient(180deg,#ffffff09,#08090b36 48%,#08090b49 80%,#ffffff08);
+}
+.evidence-preview-shell .quiet-resume{color:var(--warm-amber)}
