@@ -1,42 +1,51 @@
-import {QuickAccess} from './components/QuickAccess';
-import CardMotion from './components/CardMotion';
-import CinematicIntro from './components/CinematicIntro';
 import { RouterProvider, useRouter, Link } from './lib/router';
-import { FLAGSHIPS } from './content';
-import { Nav, Footer } from './components/Chrome';
-import HomePreview from './pages/HomePreview';
+import { FLAGSHIPS, PROFILE } from './content';
+import { ChapterRail } from './cinema/ChapterRail';
+import { Intro } from './cinema/Intro';
+import { Film } from './cinema/Film';
+import { Secrets } from './cinema/Secrets';
+import { SiteNav } from './components/Nav';
+import { Cursor } from './components/Cursor';
+import Home from './pages/Home';
 import CaseStudy from './pages/CaseStudy';
 import NotFound from './pages/NotFound';
 
 export type AppProps = { initialPath?: string; buildYear: number };
 
+
 function Routes() {
   const { path } = useRouter();
-  if (path === '/') return <HomePreview />;
-  const match = path.match(/^\/work\/([a-z0-9-]+)$/);
-  const project = match && FLAGSHIPS.find((item) => item.slug === match[1]);
+  if (path === '/') return <Home />;
+  const project = FLAGSHIPS.find((p) => path === '/work/' + p.slug);
   if (project) return <CaseStudy key={project.slug} project={project} />;
   return <NotFound />;
 }
 
-function AppFrame({ buildYear }: { buildYear: number }) {
-  const {path}=useRouter();
-  const project=FLAGSHIPS.find(p=>path==='/work/'+p.slug);
-  if(project)return <div className="evidence-preview-shell standalone-project">
-    <a className="skip" href="#main">Skip to content</a>
-    <header className="standalone-nav"><Link to="/#flagships" className="standalone-back">← Portfolio</Link><span>{project.name}</span><a href={project.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a></header>
-    <CaseStudy key={project.slug} project={project}/>
-    <footer className="standalone-footer"><Link to="/#flagships">← All selected projects</Link><span>© {buildYear} Arun Prasath P</span><Link to="/#contact">Contact ↗</Link></footer>
-    <CardMotion/>
-  </div>;
+function Frame({ buildYear }: { buildYear: number }) {
+  const { path } = useRouter();
   return (
-    <div className="evidence-preview-shell">
-      <a className="skip" href="#main">Skip to content</a>
-      <Nav />
+    <div className="site">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      {path === '/' && <Intro />}
+      <Film key={'film' + path} />
+      <Cursor />
+      <Secrets />
+      <SiteNav />
+      {path === '/' && <ChapterRail key={path} />}
       <Routes />
-      <Footer year={buildYear} />
-      <CardMotion/>
-      <CinematicIntro />
+      <footer className="site-foot">
+        <span>
+          © {buildYear} {PROFILE.name}
+        </span>
+        <a href={`mailto:${PROFILE.email}`} className="u-link">
+          {PROFILE.email}
+        </a>
+        <Link to={PROFILE.github} className="u-link">
+          GitHub ↗
+        </Link>
+      </footer>
     </div>
   );
 }
@@ -44,7 +53,7 @@ function AppFrame({ buildYear }: { buildYear: number }) {
 export default function App({ initialPath = '/', buildYear }: AppProps) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <AppFrame buildYear={buildYear} /><QuickAccess/>
+      <Frame buildYear={buildYear} />
     </RouterProvider>
   );
 }

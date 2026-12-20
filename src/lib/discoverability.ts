@@ -1,9 +1,9 @@
 import claims from '../data/claims.json';
 import {FLAGSHIPS,PROFILE,SITE_ORIGIN,RAIL,CAPABILITIES,CERTS,type Flagship} from '../content';
 
-export const HOME_TITLE='Arun Prasath P — Backend, Cloud, MLOps & Applied AI Portfolio';
-export const HOME_DESCRIPTION='Arun Prasath P, CSE undergraduate in Coimbatore, builds Python/FastAPI, cloud and AI systems. Explore VerifAI, Atlox AI and CadastraVision.';
-export const HOME_INTRO='I’m Arun Prasath P, a Computer Science and Engineering undergraduate at Sri Shakthi Institute of Engineering and Technology. I build Python and FastAPI backends, cloud services and applied AI systems.';
+export const HOME_TITLE='Arun Prasath P — AI Engineering, Cloud & Backend Portfolio';
+export const HOME_DESCRIPTION='Arun Prasath P, CSE undergraduate in Coimbatore, builds AI systems, cloud services and Python/FastAPI backends. Explore VerifAI, Atlox AI and CadastraVision.';
+export const HOME_INTRO='I’m Arun Prasath P, a Computer Science and Engineering undergraduate at Sri Shakthi Institute of Engineering and Technology. I build AI systems, cloud services and Python and FastAPI backends.';
 const summaries:Record<string,string>={
  verifai:'VerifAI is an evidence-backed AI claim verification system that retrieves supporting sources and produces claim-level verdicts using Python and FastAPI.',
  'atlox-ai':'Atlox AI is a news intelligence platform that collects news, deduplicates similar articles and clusters coverage into events using NLP.',
@@ -13,13 +13,13 @@ export const projectSummary=(project:Flagship)=>summaries[project.slug]??project
 const absolute=(path:string)=>SITE_ORIGIN+path;
 const personId=absolute('/#person'),siteId=absolute('/#website');
 export function pageInfo(path:string){
- if(path==='/')return {path,title:HOME_TITLE,description:HOME_DESCRIPTION,canonical:absolute('/'),image:absolute('/og-card.png'),width:1200,height:630,alt:'Arun Prasath P — Backend, Cloud, MLOps and Applied AI portfolio'};
+ if(path==='/')return {path,title:HOME_TITLE,description:HOME_DESCRIPTION,canonical:absolute('/'),image:absolute('/og-card.png'),width:1200,height:630,alt:'Arun Prasath P — AI Engineering, Cloud and Backend portfolio'};
  const p=FLAGSHIPS.find(p=>path==='/work/'+p.slug);if(!p)return null;
  return {path,title:p.name+' | '+({verifai:'AI Claim Verification','atlox-ai':'News Intelligence',cadastravision:'Geospatial Engineering'}[p.slug]??p.tagline)+' | Arun Prasath P',description:projectSummary(p),canonical:absolute(path),image:absolute('/og/'+p.slug+'.jpg'),width:1200,height:630,alt:p.name+' project interface and case study'};
 }
 export function pageGraph(path:string){
  const info=pageInfo(path);if(!info)return null;
- const person={'@type':'Person','@id':personId,name:PROFILE.name,url:absolute('/'),description:HOME_DESCRIPTION,image:absolute('/portrait-1004.webp'),alternateName:['Arun Prasath','Arunprasath-2717','_Arun_Prasath_07_'],identifier:{'@type':'PropertyValue',propertyID:'GitHub',value:'Arunprasath-2717'},sameAs:[PROFILE.github,PROFILE.linkedin,PROFILE.leetcode],address:{'@type':'PostalAddress',addressLocality:'Coimbatore',addressRegion:'Tamil Nadu',addressCountry:'IN'},affiliation:{'@type':'CollegeOrUniversity',name:RAIL.find(x=>x.kind==='edu')?.where},knowsAbout:['Python','FastAPI','Backend engineering','Cloud computing','MLOps','Applied AI','React','PostgreSQL']};
+ const person={'@type':'Person','@id':personId,name:PROFILE.name,url:absolute('/'),description:HOME_DESCRIPTION,image:absolute('/portrait-1004.webp'),alternateName:['Arun Prasath','Arunprasath-2717','_Arun_Prasath_07_'],identifier:{'@type':'PropertyValue',propertyID:'GitHub',value:'Arunprasath-2717'},sameAs:[PROFILE.github,PROFILE.linkedin,PROFILE.leetcode],address:{'@type':'PostalAddress',addressLocality:'Coimbatore',addressRegion:'Tamil Nadu',addressCountry:'IN'},affiliation:{'@type':'CollegeOrUniversity',name:RAIL.find(x=>x.kind==='edu')?.where},knowsAbout:['AI engineering','Applied AI','Cloud computing','Python','FastAPI','Backend engineering','DevOps','PostgreSQL']};
  const site={'@type':'WebSite','@id':siteId,name:PROFILE.name+' — Engineering portfolio',url:absolute('/'),inLanguage:'en',publisher:{'@id':personId}};
  const pageId=info.canonical+'#webpage';
  if(path==='/')return {'@context':'https://schema.org','@graph':[person,site,{'@type':'ProfilePage','@id':pageId,url:info.canonical,name:info.title,description:info.description,inLanguage:'en',isPartOf:{'@id':siteId},mainEntity:{'@id':personId},primaryImageOfPage:{'@type':'ImageObject',url:info.image,width:info.width,height:info.height},hasPart:FLAGSHIPS.map(p=>({'@type':'WebPage','@id':absolute('/work/'+p.slug+'#webpage'),url:absolute('/work/'+p.slug),name:p.name}))}]};

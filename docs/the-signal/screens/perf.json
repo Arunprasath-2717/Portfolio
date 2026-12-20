@@ -1,0 +1,27 @@
+{
+  "measured": "2026-12-19, production preview build (vite preview), headless Chromium 156 with SwiftShader WebGL",
+  "mobile_390x844_cpu4x": {
+    "runs": 2,
+    "fcpMs": [244, 252],
+    "lcpMs": [2764, 2776],
+    "cls": 0,
+    "blockingMs": [500, 426],
+    "longTasks": 4,
+    "domContentLoadedMs": [302, 322],
+    "transferKB": { "js": 303, "css": 9, "fonts": 122, "images": 150 },
+    "sceneFps": [44.5, 45],
+    "tier": "low"
+  },
+  "desktop_1440x900": {
+    "note": "Paint timings not captured: the headless first-navigation timings were invalid and the in-app browser ran as a background page. Values below are from the in-app browser on the same build.",
+    "cls": 0,
+    "longTasks": 0,
+    "domContentLoadedMs": 111,
+    "transferKB": { "js": 303, "fonts": 122, "images": 119 }
+  },
+  "bundle": {
+    "initialJsGzipKB": { "react": 68.9, "gsap": 59.9, "app": 22.4 },
+    "lazyEngineGzipKB": 156,
+    "cssGzipKB": 8.8
+  }
+}

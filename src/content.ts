@@ -16,11 +16,11 @@ export const INK_LABEL: Record<Ink, string> = {
 export const PROFILE = {
   name: 'Arun Prasath P',
   short: 'ARUN',
-  role: 'Software engineer, backend + applied AI',
+  role: 'Software engineer, AI engineering + cloud',
   status: 'B.E. CSE, 3rd year',
   cgpa: 7.9,
   base: 'Coimbatore, India',
-  availability: 'Open to backend, cloud, MLOps and AI internships',
+  availability: 'Open to AI engineering, cloud and backend internships',
   email: 'arunprasath6035@gmail.com',
   github: 'https://github.com/Arunprasath-2717',
   linkedin: 'https://www.linkedin.com/in/arun-prasath-p-6ar01333/',
@@ -303,7 +303,7 @@ export const EVIDENCE_SAMPLE = {
 
 export const JOURNAL = {
   aboutHeading: 'I build systems that make evidence usable.',
-  focus: 'My current focus is MLOps and DevOps: testing, packaging and deploying Python services and ML pipelines reliably.',
+  focus: 'My current focus is AI engineering and cloud: building, testing and deploying Python AI services and pipelines reliably.',
   workHeading: 'Selected work',
   workIntro: 'Three systems, each built around a concrete decision. Read how they work, what I chose, and what the repository documents.',
   traceIntro: 'Atlox AI groups articles by meaning rather than exact wording. Try the cosine-similarity decision with a small, synthetic example.',
@@ -315,3 +315,60 @@ export const JOURNAL = {
   contactHeading: 'Have a problem to solve?',
   contactIntro: 'I’m looking for an internship where I can contribute to dependable backend services, cloud infrastructure and evidence-grounded AI.',
 } as const;
+
+/** Short focus line shown under the hero statement. */
+/** The phrase the hero statement marks with the reviewer's pen (must occur in PROFILE.statement). */
+export const STATEMENT_MARK = 'trace back to evidence';
+
+export const FOCUS_AREAS = ['AI engineering', 'Cloud', 'Backend', 'DevOps'] as const;
+
+export const NAV = [
+  { label: 'About', href: '/#about' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Stack', href: '/#stack' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Activity', href: '/#activity' },
+  { label: 'Contact', href: '/#contact' },
+] as const;
+
+/** Experience chapter: matches the current résumé (Thiranex stays in RAIL only). */
+export const EXPERIENCE: RailItem[] = RAIL.filter(
+  (r) =>
+    r.kind === 'edu' ||
+    (r.kind === 'work' && !r.where.startsWith('Thiranex')) ||
+    r.what.startsWith('2nd place') ||
+    r.what.startsWith('Organizer'),
+);
+
+export const WORK_LINES: Record<string, string> = {
+  verifai: 'Evidence-backed verification of AI-generated claims.',
+  'atlox-ai': 'Real-time news, organized into meaningful events.',
+  cadastravision: 'Spatial records, validated boundaries and auditable edits.',
+};
+
+export const COVER_ALT: Record<string, string> = {
+  verifai: 'VerifAI live landing page screenshot',
+  'atlox-ai': 'Atlox AI global intelligence landing page screenshot',
+  cadastravision: 'CadastraVision locally rendered landing page screenshot',
+};
+
+/** First sentence of a project's problem: the one-line "Problem" on the home page. */
+export const problemLine = (p: { problem: string }) => p.problem.split(/(?<=[.!?])\s/)[0];
+
+/** Technical skills exactly as the résumé lists them (nothing added). */
+export const RESUME_SKILLS: { title: string; items: string[] }[] = [
+  { title: 'AI engineering', items: ['LLMs', 'PyTorch', 'Hugging Face Transformers', 'scikit-learn', 'spaCy', 'BERTopic', 'HDBSCAN', 'BM25', 'TF-IDF'] },
+  { title: 'DevOps', items: ['Docker', 'Docker Compose', 'GitHub Actions (CI/CD)', 'Kubernetes (foundational)', 'Linux', 'Git', 'pytest', 'Ruff', 'mypy'] },
+  { title: 'Cloud', items: ['GCP Cloud Run', 'AWS S3'] },
+  { title: 'Backend', items: ['FastAPI', 'REST API design', 'WebSockets', 'SQLAlchemy'] },
+  { title: 'Data stores', items: ['PostgreSQL', 'Redis', 'TimescaleDB', 'PostGIS', 'MongoDB', 'Supabase'] },
+  { title: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'C++', 'C'] },
+  { title: 'CS core', items: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'Operating Systems', 'Database Management Systems', 'Computer Networks'] },
+];
+
+/** Which of the three case studies use a skill (matched against each project's own stack list). */
+export function skillProjects(skill: string): string[] {
+  const norm = (s: string) => s.toLowerCase().replace(/\s*\(.*\)$/, '').replace(/^hugging face /, '');
+  const k = norm(skill);
+  return FLAGSHIPS.filter((f) => f.stack.some((s) => norm(s) === k)).map((f) => f.name);
+}

@@ -1,0 +1,615 @@
+/* EVIDENCE — cinematic layer. All of it is UI: the ground never moves. */
+
+/* ── opening slate: odometer 0 to 100, then the hero pulls into focus ──── */
+.intro-slate {
+  display: none;
+}
+.intro .intro-slate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
+}
+.intro .intro-slate[data-leaving] {
+  animation: slate-out 0.95s var(--ease-cine) forwards;
+}
+.intro body {
+  overflow: hidden;
+}
+.intro-meta {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.intro-meta--tl {
+  left: var(--gutter);
+  top: 1.6rem;
+}
+.intro-meta--tr {
+  right: var(--gutter);
+  top: 1.6rem;
+}
+.intro-checks {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font: 400 var(--fs-micro) var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+  text-align: right;
+}
+.intro-checks li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  transition: color 0.4s var(--ease-settle);
+}
+.intro-checks i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid currentColor;
+  transition:
+    background 0.4s var(--ease-settle),
+    transform 0.4s var(--ease-settle);
+}
+.intro-checks li[data-done] {
+  color: var(--fg);
+}
+.intro-checks li[data-done] i {
+  background: var(--acc);
+  border-color: var(--acc);
+  transform: rotate(45deg) scale(0.9);
+}
+.intro-count {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 3.2rem;
+  display: flex;
+  align-items: flex-end;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 75;
+  font-size: clamp(9rem, 34vw, 34rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.intro-pct {
+  font-size: 0.16em;
+  font-weight: 300;
+  color: var(--fg-dim);
+  margin: 0 0 0.3em 0.2em;
+}
+.odo {
+  display: inline-flex;
+}
+.odo-col {
+  display: block;
+  height: 0.84em;
+  width: 0.5em;
+  overflow: clip;
+  text-align: center;
+}
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.odo-strip b {
+  display: block;
+  height: 0.84em;
+  line-height: 0.84;
+  font-weight: inherit;
+}
+.intro-bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 2rem;
+  height: 1px;
+  background: var(--line);
+}
+.intro-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+@keyframes slate-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+/* the hero name is soft until the slate lifts, then pulls into focus */
+.hero-name {
+  transition: filter 1.5s var(--ease-settle);
+}
+.intro .hero-name {
+  filter: blur(26px);
+}
+.js.intro .hero-name .k-c {
+  transform: translateY(108%);
+  transition: none !important;
+}
+.js.intro .hero [data-reveal] {
+  opacity: 0;
+  transition: none !important;
+}
+
+/* ── chapter rail ──────────────────────────────────────────────────────── */
+.chapter-rail {
+  position: fixed;
+  left: var(--gutter);
+  bottom: 1.6rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.rail-num,
+.rail-label {
+  display: block;
+  height: 1.4em;
+  line-height: 1.4;
+  overflow: clip;
+}
+.rail-num {
+  color: var(--acc);
+}
+.rail-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.7s var(--ease-settle);
+}
+.rail-roll b {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.rail-line {
+  width: 2.4rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+@media (max-width: 1100px) {
+  .chapter-rail {
+    display: none;
+  }
+}
+
+/* ── labels that decode ────────────────────────────────────────────────── */
+.scramble span {
+  font-variant-numeric: tabular-nums;
+}
+.project-no {
+  color: var(--acc);
+  margin-right: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-slate {
+    display: none !important;
+  }
+}
+
+/* ── project title slate ───────────────────────────────────────────────── */
+.pintro-slate {
+  display: none;
+}
+.pintro .pintro-slate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  background: var(--ground);
+}
+.pintro .pintro-slate[data-leaving] {
+  animation: slate-out 0.9s var(--ease-cine) forwards;
+}
+.pintro body {
+  overflow: hidden;
+}
+.pintro-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 75;
+  font-size: clamp(3rem, 14vw, 15rem);
+  line-height: 0.82;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  text-align: center;
+  max-width: 94vw;
+  overflow-wrap: anywhere;
+}
+.pintro-year {
+  font-family: var(--display);
+  font-weight: 300;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.6rem, 4.4vw, 4.4rem);
+  line-height: 0.84;
+  color: var(--fg-dim);
+}
+
+/* ── project slate extras: screenshot behind, letters rising, stack, progress ── */
+.pintro .pintro-slate {
+  overflow: hidden;
+  isolation: isolate;
+}
+.pintro-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.1;
+  filter: grayscale(1) blur(2px);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 80%);
+  animation: pintro-cover 3s var(--ease-settle) both;
+}
+@keyframes pintro-cover {
+  from {
+    opacity: 0;
+    scale: 1.18;
+    clip-path: inset(50% 0 50% 0);
+  }
+  40% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.pintro-corner {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 0 solid var(--acc);
+  animation: pintro-corner 0.9s var(--ease-settle) 0.15s both;
+}
+.pintro-corner--tl {
+  left: 1.2rem;
+  top: 3.4rem;
+  border-width: 4px 0 0 4px;
+}
+.pintro-corner--br {
+  right: 1.2rem;
+  bottom: 1.6rem;
+  border-width: 0 4px 4px 0;
+}
+@keyframes pintro-corner {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.pintro-name span {
+  display: inline-block;
+  animation: pintro-char 0.9s var(--ease-settle) both;
+  animation-delay: calc(0.1s + var(--i) * 45ms);
+}
+@keyframes pintro-char {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) rotate(6deg);
+    color: var(--acc);
+  }
+  60% {
+    color: var(--acc);
+  }
+}
+.pintro-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pintro-stack li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--fg-dim);
+  font: 500 0.78rem var(--mono);
+  animation: pintro-tag 0.7s var(--ease-settle) both;
+  animation-delay: calc(0.5s + var(--i) * 90ms);
+}
+@keyframes pintro-tag {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    border-color: var(--acc);
+  }
+}
+.pintro-index {
+  position: absolute;
+  left: 50%;
+  bottom: 2.6rem;
+  display: flex;
+  gap: 0.5rem;
+  translate: -50% 0;
+}
+.pintro-index i {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.pintro-index i[data-on] {
+  width: 44px;
+  background: var(--acc);
+}
+.pintro-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+}
+.pintro-progress i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transform-origin: left;
+  animation: pintro-progress var(--roll, 1.9s) var(--ease-cine) 0.2s both;
+}
+@keyframes pintro-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── film layer: grain, vignette, letterbox ────────────────────────────── */
+.film > span {
+  position: fixed;
+  pointer-events: none;
+}
+.film-grain {
+  inset: -50%;
+  z-index: 70;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: film-grain 0.9s steps(6) infinite;
+}
+@keyframes film-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -7%); }
+  60% { transform: translate(-3%, 8%); }
+  80% { transform: translate(7%, 3%); }
+  100% { transform: translate(-4%, -5%); }
+}
+.film-vignette {
+  inset: 0;
+  z-index: 69;
+  background: radial-gradient(ellipse 120% 95% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+}
+.film-bar {
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 11vh;
+  background: #000;
+  animation: film-part 1.5s var(--ease-cine) 0.25s both;
+}
+.film-bar--top {
+  top: 0;
+  transform-origin: top;
+}
+.film-bar--bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+@keyframes film-part {
+  0%,
+  25% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+/* the bars wait behind an intro slate and part once it lifts */
+.intro .film-bar,
+.pintro .film-bar {
+  animation-play-state: paused;
+}
+.rail-rec {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: rail-rec 1.6s steps(2, jump-none) infinite;
+}
+@keyframes rail-rec {
+  50% { opacity: 0.2; }
+}
+.rail-tc {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  margin-right: 0.4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .rail-rec {
+    animation: none;
+  }
+  .film-bar {
+    display: none;
+  }
+}
+
+/* ── hidden scenes ─────────────────────────────────────────────────────── */
+.secret-leak {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 50%, rgba(204, 255, 0, 0.55), transparent 70%),
+    radial-gradient(ellipse 30% 50% at 50% 40%, rgba(255, 170, 60, 0.35), transparent 70%);
+  animation: secret-leak 2.6s var(--ease-cine) forwards;
+}
+@keyframes secret-leak {
+  0% { opacity: 0; transform: translateX(-70%) scaleX(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(70%) scaleX(1.4); }
+}
+.secret-clap {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.55);
+  animation: secret-fade 2.2s ease both;
+}
+@keyframes secret-fade {
+  0% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.clap {
+  width: min(420px, 80vw);
+  animation: clap-in 0.6s var(--ease-settle) both;
+}
+@keyframes clap-in {
+  from { transform: translateY(40px) rotate(-6deg); opacity: 0; }
+}
+.clap-stick,
+.clap-stripes {
+  height: 46px;
+  background: repeating-linear-gradient(-55deg, #eef3f7 0 26px, #08090a 26px 52px);
+  border: 3px solid #eef3f7;
+}
+.clap-stick {
+  border-radius: 6px 6px 0 0;
+  transform-origin: 3% 100%;
+  animation: clap-snap 0.9s cubic-bezier(0.6, 0, 0.9, 0.4) 0.35s both;
+}
+@keyframes clap-snap {
+  0% { transform: rotate(-28deg); }
+  85% { transform: rotate(0); }
+  92% { transform: rotate(-3deg); }
+  100% { transform: rotate(0); }
+}
+.clap-board {
+  background: #08090a;
+  border: 3px solid #eef3f7;
+  border-top: 0;
+}
+.clap-board dl {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  margin: 0;
+}
+.clap-board dl > div {
+  padding: 0.8rem 1rem;
+  border-top: 2px solid #eef3f7;
+}
+.clap-board dl > div + div {
+  border-left: 2px solid #eef3f7;
+}
+.clap-board dt {
+  font: 500 0.65rem var(--mono);
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.clap-board dd {
+  margin: 0.2rem 0 0;
+  font: 700 1.4rem var(--display);
+  color: var(--acc);
+}
+.secret-credits {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  animation: secret-credits-in 0.8s ease both;
+}
+@keyframes secret-credits-in {
+  from { opacity: 0; }
+}
+.credits-roll {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: min(36rem, 86vw);
+  translate: -50% 0;
+  display: grid;
+  gap: 0.5rem;
+  text-align: center;
+  animation: credits-roll 15s linear 0.6s both;
+}
+@keyframes credits-roll {
+  to { transform: translateY(calc(-100% - 100vh)); }
+}
+.credits-k {
+  color: var(--fg-dim);
+  font: 500 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.credits-name {
+  font: 800 clamp(2.4rem, 7vw, 4.6rem) / 1 var(--display);
+  font-variation-settings: 'wdth' 70;
+  text-transform: uppercase;
+  margin-bottom: 4rem;
+}
+.credits-block {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 3.4rem;
+}
+.credits-title {
+  font: 700 1.8rem var(--display);
+  color: var(--acc);
+}
+.credits-stack {
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+.credits-end {
+  margin-top: 4rem;
+  font: italic 2rem var(--note);
+}
+@media (prefers-reduced-motion: reduce) {
+  .secret-leak,
+  .clap,
+  .clap-stick {
+    animation: none;
+  }
+  .secret-leak {
+    display: none;
+  }
+  .credits-roll {
+    animation: none;
+    top: 50%;
+    translate: -50% -50%;
+  }
+}
