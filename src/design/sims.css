@@ -1,0 +1,683 @@
+/* Project simulations: a stage rail, a live view, and a caption that walks through each step. */
+
+.sim {
+  --sim-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground-2);
+  overflow: hidden;
+}
+.sim-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.sim-stages li + li {
+  border-left: 1px solid var(--line);
+}
+.sim-stages button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: none;
+  border: 0;
+  color: var(--fg-dim);
+  font: 600 0.85rem var(--text);
+  text-align: left;
+  transition: color 0.5s var(--sim-ease);
+}
+.sim-stages button::after {
+  /* the stage fills as the simulation reaches it */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--sim-ease);
+}
+.sim-stage-n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font: 500 0.7rem var(--mono);
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+.sim-stages [data-state] button {
+  color: var(--fg);
+}
+.sim-stages [data-state] button::after {
+  transform: scaleX(1);
+}
+.sim-stages [data-state='on'] .sim-stage-n {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on-acc);
+}
+.sim-stages button:hover {
+  color: var(--acc);
+}
+
+.sim-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+}
+.sim-view {
+  position: relative;
+  min-height: 22rem;
+  padding: 1.4rem;
+  background: var(--ground);
+  overflow: hidden;
+}
+.sim-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.4rem;
+  border-left: 1px solid var(--line);
+}
+.sim-count {
+  color: var(--fg-dim);
+  font: 500 var(--fs-micro) var(--mono);
+}
+.sim-caption {
+  animation: sim-caption 0.7s var(--sim-ease) both;
+}
+.sim-caption h3 {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.sim-caption p {
+  margin-top: 0.5rem;
+  color: var(--fg-dim);
+  line-height: 1.55;
+}
+@keyframes sim-caption {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.sim-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.sim-controls button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong, rgba(238, 243, 247, 0.32));
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: 600 0.85rem var(--text);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.sim-controls button:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+.sim-controls .sim-play {
+  flex: 1;
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on-acc);
+}
+.sim-controls .sim-play:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--on-acc);
+}
+.sim-progress {
+  display: flex;
+  gap: 4px;
+}
+.sim-progress i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background-color 0.6s var(--sim-ease);
+}
+.sim-progress i[data-on] {
+  background: var(--acc);
+}
+
+/* ── VerifAI ── */
+.vsim-answer {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--fg);
+  line-height: 1.6;
+  transition: opacity 0.8s var(--sim-ease);
+}
+.vsim-answer span {
+  transition: background-color 0.6s, color 0.6s;
+  transition-delay: calc(var(--k) * 0.15s);
+}
+.vsim-answer[data-split] {
+  opacity: 0.45;
+}
+.vsim-answer[data-split] span {
+  background: rgba(204, 255, 0, 0.12);
+  box-shadow: inset 0 -1px 0 var(--acc);
+}
+.vsim-claims {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vsim-claims li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'id text verdict'
+    'id meta meta';
+  gap: 0.35rem 0.8rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ground-2);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.8s var(--sim-ease) calc(var(--k) * 0.14s),
+    transform 0.8s var(--sim-ease) calc(var(--k) * 0.14s),
+    border-color 0.6s;
+}
+.vsim-claims li[data-in] {
+  opacity: 1;
+  transform: none;
+}
+.vsim-id {
+  grid-area: id;
+  color: var(--acc);
+  font: 600 0.8rem var(--mono);
+}
+.vsim-text {
+  grid-area: text;
+  font-size: 0.92rem;
+}
+.vsim-chip,
+.vsim-src,
+.vsim-judges {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.6s var(--sim-ease) calc(var(--k) * 0.12s),
+    transform 0.6s var(--sim-ease) calc(var(--k) * 0.12s);
+}
+.vsim-chip[data-in],
+.vsim-src[data-in],
+.vsim-judges[data-in] {
+  opacity: 1;
+  transform: none;
+}
+.vsim-chip,
+.vsim-src {
+  grid-row: 2;
+  justify-self: start;
+  font: 500 0.7rem var(--mono);
+  color: var(--fg-dim);
+}
+.vsim-chip {
+  grid-column: 2;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+.vsim-src {
+  grid-column: 2;
+  margin-left: 7.5rem;
+}
+.vsim-src[data-state='found'] {
+  color: var(--acc);
+}
+.vsim-src[data-state='miss'] {
+  animation: sim-blink 1s ease-in-out infinite;
+}
+@keyframes sim-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.vsim-judges {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.vsim-bar {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  color: var(--fg-dim);
+}
+.vsim-bar em {
+  font-style: normal;
+}
+.vsim-bar i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--acc);
+  transform-origin: left;
+  transition: transform 1.2s var(--sim-ease) calc(var(--k) * 0.15s);
+}
+.vsim-verdict {
+  grid-area: verdict;
+  font: 700 0.72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.vsim-claims li[data-v='supported'] {
+  border-color: var(--acc);
+}
+.vsim-claims li[data-v='supported'] .vsim-verdict {
+  color: var(--acc);
+}
+.vsim-claims li[data-v='contradicted'] {
+  border-color: #ff6b5a;
+}
+.vsim-claims li[data-v='contradicted'] .vsim-verdict {
+  color: #ff6b5a;
+}
+.vsim-claims li[data-v='unverified'] .vsim-verdict {
+  color: var(--fg-dim);
+}
+
+/* ── Atlox AI ── */
+.asim {
+  position: absolute;
+  inset: 1.4rem;
+}
+.asim-queue {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 2rem;
+  width: 18%;
+  display: flex;
+  justify-content: space-between;
+  border-right: 1px dashed var(--line);
+  color: var(--fg-dim);
+  font: 500 0.65rem var(--mono);
+}
+.asim-plane {
+  position: absolute;
+  left: 18%;
+  right: 0;
+  top: 0;
+  bottom: 2rem;
+  background-image: radial-gradient(rgba(238, 243, 247, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.asim-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--fg);
+  transition:
+    left 1.4s var(--sim-ease) calc(var(--k) * 0.07s),
+    top 1.4s var(--sim-ease) calc(var(--k) * 0.07s),
+    background-color 0.8s,
+    opacity 0.8s,
+    transform 0.8s var(--sim-ease);
+}
+.asim-dot em {
+  position: absolute;
+  left: 16px;
+  top: -3px;
+  white-space: nowrap;
+  font: 500 0.62rem var(--mono);
+  font-style: normal;
+  color: var(--fg-dim);
+  transition: opacity 0.5s;
+}
+.asim-dot[data-dup] {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.asim-dot[data-grouped] {
+  background: var(--acc);
+}
+.asim-dot[data-grouped] em,
+.asim-dot[data-dup] em {
+  opacity: 0;
+}
+.asim-dot[data-out] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--fg-dim);
+}
+.asim-event {
+  position: absolute;
+  width: calc(var(--r) * 2%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1.5px solid var(--acc);
+  border-radius: 50%;
+  background: rgba(204, 255, 0, calc(var(--w) * 0.12));
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 1s var(--sim-ease) calc(var(--k) * 0.18s),
+    scale 1.2s var(--sim-ease) calc(var(--k) * 0.18s);
+}
+.asim-event[data-in] {
+  opacity: 1;
+  scale: 1;
+}
+.asim-event b {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  background: var(--acc);
+  color: var(--on-acc);
+  font: 600 0.65rem var(--mono);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.6s calc(var(--k) * 0.15s);
+}
+.asim-event b[data-in] {
+  opacity: 1;
+}
+.asim-merge {
+  position: absolute;
+  translate: -110% 60%;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--acc);
+  border-radius: 4px;
+  color: var(--acc);
+  font: 600 0.62rem var(--mono);
+  opacity: 0;
+  transition: opacity 0.6s 0.5s;
+}
+.asim-merge[data-in] {
+  opacity: 1;
+}
+.asim-tally {
+  position: absolute;
+  left: 18%;
+  bottom: 0;
+  padding-left: 0.6rem;
+  color: var(--fg-dim);
+  font: 500 0.75rem var(--mono);
+}
+
+/* ── CadastraVision ── */
+.csim {
+  display: grid;
+  gap: 1rem;
+}
+.csim-map {
+  width: 100%;
+  color: rgba(238, 243, 247, 0.12);
+}
+.csim-map text {
+  fill: var(--fg-dim);
+  font: 500 5px var(--mono);
+  text-anchor: middle;
+}
+.csim-parcel {
+  fill: rgba(238, 243, 247, 0.04);
+  stroke: var(--fg-dim);
+  stroke-width: 0.6;
+  transition: fill 0.6s, stroke 0.6s;
+}
+.csim-parcel[data-hit] {
+  stroke: #ff6b5a;
+}
+.csim-parcel[data-locked] {
+  fill: rgba(255, 107, 90, 0.08);
+}
+.csim-edit {
+  fill: rgba(204, 255, 0, 0.12);
+  stroke: var(--acc);
+  stroke-width: 0.9;
+  transition: d 1.4s var(--sim-ease), fill 0.6s;
+}
+.csim-edit[data-moving] {
+  stroke-dasharray: 2 1.2;
+  animation: csim-ants 1.2s linear infinite;
+}
+@keyframes csim-ants {
+  to {
+    stroke-dashoffset: -6.4;
+  }
+}
+.csim-overlap {
+  fill: rgba(255, 107, 90, 0.35);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.csim-overlap[data-in] {
+  opacity: 1;
+  animation: sim-blink 1.1s ease-in-out infinite;
+}
+.csim-stamp {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.6) rotate(-8deg);
+  transition: opacity 0.4s, transform 0.6s var(--sim-ease);
+}
+.csim-stamp[data-in] {
+  opacity: 1;
+  transform: rotate(-8deg);
+}
+.csim-stamp rect {
+  fill: none;
+  stroke: #ff6b5a;
+  stroke-width: 0.8;
+}
+.csim .csim-stamp text {
+  fill: #ff6b5a;
+  font-weight: 700;
+  font-size: 6px;
+}
+.csim-log {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ground-2);
+  font: 500 0.75rem/1.4 var(--mono);
+}
+.csim-log li {
+  color: var(--fg-dim);
+  opacity: 0.18;
+  transform: translateX(-6px);
+  transition: opacity 0.6s var(--sim-ease), transform 0.6s var(--sim-ease), color 0.6s;
+}
+.csim-log li[data-in] {
+  opacity: 1;
+  transform: none;
+  color: var(--fg);
+}
+.csim-log li[data-in][data-ok='false'] {
+  color: #ff6b5a;
+}
+.csim-log li[data-in][data-who='audit'] {
+  color: var(--acc);
+}
+
+@media (max-width: 900px) {
+  .sim-body {
+    grid-template-columns: 1fr;
+  }
+  .sim-side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .sim-stages button {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.7rem 0.3rem;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  .vsim-src {
+    grid-column: 2;
+    grid-row: 2;
+    margin-left: 6.5rem;
+  }
+  .asim-dot em {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim *,
+  .sim *::after {
+    transition-duration: 0.01s !important;
+    animation: none !important;
+  }
+}
+
+/* the simulation takes the full width under its heading */
+.case-section.case-sim > .case-h {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+}
+.case-section.case-sim > .case-note {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  align-self: end;
+}
+.case-section.case-sim > .sim {
+  grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+  .case-section.case-sim > .case-h,
+  .case-section.case-sim > .case-note {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+
+/* ── flood: on hover a card fills with lime, growing smoothly out of the point the pointer entered.
+   The card's own colour tokens are registered, so every line of text and every rule inside it
+   eases to graphite at the same pace instead of snapping. ─────────────── */
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #eef3f7;
+}
+@property --fg-dim {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9ea7ae;
+}
+@property --acc {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ccff00;
+}
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(238, 243, 247, 0.14);
+}
+@property --line-strong {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(238, 243, 247, 0.32);
+}
+.flood {
+  --flood-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition:
+    --fg 0.9s var(--flood-ease),
+    --fg-dim 0.9s var(--flood-ease),
+    --acc 0.9s var(--flood-ease),
+    --line 0.9s var(--flood-ease),
+    --line-strong 0.9s var(--flood-ease),
+    border-color 0.9s var(--flood-ease);
+}
+.flood::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ccff00;
+  clip-path: circle(0 at var(--mx, 0) var(--my, 100%));
+  transition: clip-path 1.1s var(--flood-ease);
+}
+.flood:hover::before,
+.flood:focus-within::before {
+  clip-path: circle(150% at var(--mx, 0) var(--my, 100%));
+}
+.flood:hover,
+.flood:focus-within {
+  --fg: #08090a;
+  --fg-dim: rgba(8, 9, 10, 0.72);
+  --acc: #08090a;
+  --line: rgba(8, 9, 10, 0.2);
+  --line-strong: rgba(8, 9, 10, 0.45);
+  border-color: #ccff00;
+}
+/* the buttons and links inside read the same tokens; the primary button turns graphite */
+.flood:hover .btn:not(.btn--line),
+.flood:focus-within .btn:not(.btn--line) {
+  --btn-bg: #08090a;
+  --btn-fg: #ccff00;
+  --btn-shadow: rgba(8, 9, 10, 0.3);
+  --btn-fill: #eef3f7;
+  --btn-fill-fg: #08090a;
+}
+.case-next a.flood {
+  margin-top: 1.6rem;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  color: var(--fg);
+}
+.case-next-go {
+  position: absolute;
+  right: clamp(1.6rem, 4vw, 3rem);
+  top: clamp(1.6rem, 4vw, 3rem);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  color: var(--acc);
+  transition: transform 0.9s var(--ease-settle);
+}
+.case-next a:hover .case-next-go {
+  transform: translate(6px, -6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flood,
+  .flood::before {
+    transition-duration: 0.01s;
+  }
+}

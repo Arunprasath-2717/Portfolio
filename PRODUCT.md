@@ -29,7 +29,7 @@ Visitors open the link on a laptop during screening or on a phone from LinkedIn,
 ## Capabilities and Constraints
 
 - Links: GitHub https://github.com/Arunprasath-2717, LinkedIn https://www.linkedin.com/in/arun-prasath-p-6ar01333/, LeetCode https://leetcode.com/u/_Arun_Prasath_07_
-- LeetCode: link only. Never show LeetCode stats, counts, ratings, or badges (explicit user instruction).
+- LeetCode: the Activity section shows a build-time snapshot of the public submission calendar and solved counts (user request, Dec 2026). No ratings or badges.
 - More details (resume, other facts) come later from the user; all content lives in one editable module.
 
 ## Evidence on Hand

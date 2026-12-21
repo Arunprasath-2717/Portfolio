@@ -1,15 +1,17 @@
-import {coverProps} from '../components/ProjectCover';
-import {enterTitle,fadeIn,fadeOut,type MotionControl} from './motionFX';
-import {startTransitionLight} from './transitionLight';
-import {flushSync} from 'react-dom';
-import {startPetalStorm,preloadPetalTextures} from './petalStorm';
-import ProjectPetals from '../components/ProjectPetals';
-import {scrollToTarget,scrollToTop,stopScroll,startScroll,prefersReducedMotion} from './navigation';
-import {FLAGSHIPS,type Flagship} from '../content';
+import { flushSync } from 'react-dom';
 import {
-  createContext, useCallback, useContext, useEffect, useRef, useState,
-  type AnchorHTMLAttributes, type MouseEvent, type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type AnchorHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
 } from 'react';
+import { DURATION, EASE } from '../motion/config';
+import { prefersReducedMotion, scrollToTarget, scrollToTop, scrollToY, startScroll, stopScroll } from '../motion/scroll';
 
 type RouterCtx = { path: string; navigate: (to: string) => void };
 const Ctx = createContext<RouterCtx>({ path: '/', navigate: () => {} });
@@ -19,115 +21,228 @@ export function normalizePath(path: string) {
   const clean = path.replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase();
   return clean === '' || clean === '/index' ? '/' : clean;
 }
-function scrollToHash(hash: string) {
-  if (hash) requestAnimationFrame(() => {scrollToTarget(hash);});
-}
-type Pending = {project:Flagship;next:string;search:string;hash:string;committed:boolean};
-type Film = {project:Flagship;phase:'enter'|'exit'};
-function ProjectFilm({film}:{film:Film}){
- const p=film.project,index=FLAGSHIPS.indexOf(p)+1;
- const dialog=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  const el=dialog.current;if(!el)return;el.focus({preventScroll:true});document.documentElement.classList.add('sakura-project-active');
-  const animations:MotionControl[]=[];let shown=false,stopLight=()=>{};
-  const enabled=!prefersReducedMotion()&&!!HTMLElement.prototype.animate;
-  if(enabled){el.dataset.motion='true';animations.push(fadeIn(el,.18));stopLight=startTransitionLight(el);}
-  const show=()=>{if(shown)return;shown=true;clearTimeout(cap);el.dataset.titleReady='true';
-   if(enabled){el.querySelectorAll<HTMLElement>('.project-film-mask>p').forEach((child,i)=>animations.push(enterTitle(child,.36,i*.045)));const rule=el.querySelector<HTMLElement>('.project-film-rule');if(rule)animations.push(fadeIn(rule,.3,.06));}
+
+const focusMain = () => document.getElementById('main')?.focus({ preventScroll: true });
+const saveScroll = () => {
+  try {
+    history.replaceState({ ...(history.state ?? {}), y: window.scrollY }, '');
+  } catch {
+    /* state may be frozen in some embedded browsers */
+  }
+};
+
+type Flight = { finish: () => void; cleanup: () => void };
+
+const ms = (s: number) => s * 1000;
+/** Run a Web Animation and resolve when it ends (or is cancelled). */
+const play = (el: Element, frames: Keyframe[], o: KeyframeAnimationOptions, track: Animation[]) => {
+  const a = el.animate(frames, { fill: 'forwards', ...o });
+  track.push(a);
+  return a.finished.catch(() => undefined);
+};
+
+/**
+ * Shared-element flight: the clicked screenshot (and its title) lift off the
+ * gallery, the page behind dissolves into obsidian, the destination mounts
+ * underneath, and both elements land in their case-study positions.
+ */
+function flyToCase(slug: string, commit: () => void): Flight | null {
+  const source = document.querySelector<HTMLElement>(`[data-flip="${slug}"]`);
+  const sourceImg = source?.querySelector('img');
+  const sourceTitle = document.querySelector<HTMLElement>(`[data-flip-title="${slug}"]`);
+  if (!source || !sourceImg) return null;
+  const r = source.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return null;
+
+  const veil = document.createElement('div');
+  veil.className = 'route-veil';
+  const img = document.createElement('img');
+  img.className = 'route-flight';
+  img.src = sourceImg.currentSrc || sourceImg.src;
+  img.alt = '';
+  Object.assign(img.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  let title: HTMLElement | null = null;
+  let tr: DOMRect | null = null;
+  if (sourceTitle) {
+    tr = sourceTitle.getBoundingClientRect();
+    title = sourceTitle.cloneNode(true) as HTMLElement;
+    title.removeAttribute('id');
+    title.className = sourceTitle.className + ' route-flight-title';
+    Object.assign(title.style, { left: tr.left + 'px', top: tr.top + 'px', width: tr.width + 'px', fontSize: getComputedStyle(sourceTitle).fontSize });
+  }
+  document.body.append(veil, img);
+  if (title) document.body.append(title);
+  document.documentElement.classList.add('route-flying');
+  stopScroll();
+
+  const cleanup = () => {
+    veil.remove();
+    img.remove();
+    title?.remove();
+    document.documentElement.classList.remove('route-flying');
+    document.querySelectorAll('.flight-pending').forEach((n) => n.classList.remove('flight-pending'));
+    startScroll();
   };
-  const cap=window.setTimeout(show,140),stop=startPetalStorm(el,show);
-  return()=>{stop();stopLight();clearTimeout(cap);animations.forEach(a=>a.cancel());delete el.dataset.titleReady;delete el.dataset.motion;document.documentElement.classList.remove('sakura-project-active');};
- },[]);
- useEffect(()=>{const el=dialog.current;if(film.phase!=='exit'||!el||el.dataset.motion!=='true')return;const a=fadeOut(el,.22);return()=>a.cancel();},[film.phase]);
- return <div className={'project-film project-film--'+film.phase} data-project={p.slug} ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={'Opening '+p.name} data-lenis-prevent>
-   <div className="project-film-frame" aria-hidden="true"/>
-   <ProjectPetals side="back"/>
-   <div className="project-film-top" aria-hidden="true"><span>Selected work</span><span>0{index} / 0{FLAGSHIPS.length}</span></div>
-   <div className="project-film-center">
-     <div className="project-film-mask"><p className="project-film-kicker">{p.code} <span>/</span> {p.year}</p></div>
-     <div className="project-film-mask"><p className="project-film-title">{p.name}</p></div>
-     <div className="project-film-mask"><p className="project-film-tagline">{p.tagline}</p></div>
-     <div className="project-film-rule" aria-hidden="true"><i/></div>
-   </div>
-   <ProjectPetals side="front"/>
- </div>;
+
+  const anims: Animation[] = [];
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    anims.forEach((a) => a.finish());
+    if (!committed) commitNow();
+    cleanup();
+  };
+  let committed = false;
+  let dest: HTMLElement | null = null;
+  let destTitle: HTMLElement | null = null;
+  const commitNow = () => {
+    committed = true;
+    commit();
+    dest = document.querySelector<HTMLElement>('[data-flip-target]');
+    destTitle = document.querySelector<HTMLElement>('[data-flip-title-target]');
+    dest?.classList.add('flight-pending');
+    destTitle?.classList.add('flight-pending');
+  };
+  (async () => {
+    await Promise.all([
+      play(veil, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: EASE.cssUi }, anims),
+      play(img, [{ transform: 'scale(1)' }, { transform: 'scale(1.015)' }], { duration: 380, easing: EASE.cssUi }, anims),
+    ]);
+    if (done) return;
+    commitNow();
+    const d = (dest as HTMLElement | null)?.getBoundingClientRect();
+    const legs: Promise<unknown>[] = [];
+    const o = { duration: ms(DURATION.route), easing: EASE.cssCine };
+    if (d)
+      legs.push(
+        play(img, [{ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'scale(1.015)' }, { left: d.left + 'px', top: d.top + 'px', width: d.width + 'px', height: d.height + 'px', transform: 'scale(1)' }], o, anims),
+      );
+    else legs.push(play(img, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }, anims));
+    const dt = (destTitle as HTMLElement | null)?.getBoundingClientRect();
+    if (title && tr && dt) {
+      const k = dt.width / tr.width;
+      title.style.transformOrigin = '0 0';
+      legs.push(play(title, [{ transform: 'none' }, { transform: `translate(${dt.left - tr.left}px, ${dt.top - tr.top}px) scale(${k})` }], o, anims));
+    } else if (title) legs.push(play(title, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }, anims));
+    legs.push(play(veil, [{ opacity: 1 }, { opacity: 0 }], { duration: 560, delay: ms(DURATION.route) * 0.55, easing: EASE.cssUi }, anims));
+    await Promise.all(legs);
+    if (done) return;
+    (dest as HTMLElement | null)?.classList.remove('flight-pending');
+    (destTitle as HTMLElement | null)?.classList.remove('flight-pending');
+    await Promise.all([img, title].filter((n): n is HTMLElement => !!n).map((n) => play(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }, anims)));
+    if (!done) {
+      done = true;
+      cleanup();
+    }
+  })();
+  return { finish, cleanup };
 }
+
+function veilSwap(commit: () => void): Flight {
+  const veil = document.createElement('div');
+  veil.className = 'route-veil';
+  document.body.append(veil);
+  const anims: Animation[] = [];
+  let done = false,
+    committed = false;
+  const cleanup = () => veil.remove();
+  const finish = () => {
+    if (done) return;
+    done = true;
+    anims.forEach((a) => a.finish());
+    if (!committed) commit();
+    cleanup();
+  };
+  (async () => {
+    await play(veil, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE.cssUi }, anims);
+    if (done) return;
+    committed = true;
+    commit();
+    await play(veil, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: EASE.cssUi }, anims);
+    if (!done) {
+      done = true;
+      cleanup();
+    }
+  })();
+  return { finish, cleanup };
+}
+
 export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
   const [path, setPath] = useState(() => normalizePath(initialPath));
-  const [film,setFilm]=useState<Film|null>(null);
-  const pending=useRef<Pending|null>(null);
-  const timers=useRef<number[]>([]);
-  const lastFocus=useRef<HTMLElement|null>(null);
-  const clear=useCallback(()=>{timers.current.forEach(t=>window.clearTimeout(t));timers.current=[];},[]);
-  const cancel=useCallback(()=>{clear();pending.current=null;setFilm(null);startScroll();},[clear]);
-  const commit=useCallback(()=>{
-    const p=pending.current;if(!p||p.committed)return;
-    p.committed=true;clear();
-    history.pushState(null,'',p.next+p.search+p.hash);
-    // Mount the destination while the fullscreen cover still hides the swap.
-    flushSync(()=>setPath(p.next));scrollToTop();
-    if(p.hash)scrollToHash(p.hash);
-    requestAnimationFrame(()=>{if(pending.current!==p)return;setFilm({project:p.project,phase:'exit'});});
-    timers.current.push(window.setTimeout(()=>{if(pending.current!==p)return;flushSync(cancel);document.querySelector<HTMLElement>('#main')?.focus({preventScroll:true});},240));
-  },[clear,cancel]);
-  const finish=useCallback(()=>{
-    const p=pending.current;if(!p)return;
-    commit();
-  },[commit]);
-  const play=useCallback((p:Pending)=>{
-    pending.current=p;
-    lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
-    stopScroll();setFilm({project:p.project,phase:'enter'});
-    const hint=new Image();const cover=coverProps(p.project.slug,false,true);hint.fetchPriority='high';if(cover.sizes)hint.sizes=cover.sizes;if(cover.srcSet)hint.srcset=cover.srcSet;hint.src=cover.src;
-    timers.current.push(window.setTimeout(()=>{
-      if(pending.current!==p)return;finish();
-    },570));
-  },[finish]);
+  const flight = useRef<Flight | null>(null);
+
+  const land = useCallback(() => {
+    const f = flight.current;
+    flight.current = null;
+    f?.finish();
+  }, []);
+
   useEffect(() => {
-    void preloadPetalTextures();
-    const previousRestoration=history.scrollRestoration;history.scrollRestoration='manual';
-    const onPop = () => {
-      const wasPending=!!pending.current;cancel();
-      const next=normalizePath(window.location.pathname);
-      flushSync(()=>setPath(next));
-      if (window.location.hash) scrollToHash(window.location.hash);
-      else scrollToTop();
-      if(wasPending)requestAnimationFrame(()=>{if(lastFocus.current?.isConnected)lastFocus.current.focus({preventScroll:true});});
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) window.setTimeout(() => scrollToTarget(location.hash, true), 60);
+    const onPop = (e: PopStateEvent) => {
+      land();
+      const next = normalizePath(location.pathname);
+      const y = typeof e.state?.y === 'number' ? e.state.y : 0;
+      const apply = () => {
+        flushSync(() => setPath(next));
+        if (location.hash && !e.state?.y) scrollToTarget(location.hash, true);
+        else scrollToY(y);
+      };
+      if (prefersReducedMotion()) apply();
+      else flight.current = veilSwap(apply);
     };
-    const media=matchMedia('(prefers-reduced-motion: reduce)');
-    const onReduce=()=>{if(media.matches&&pending.current)finish();};
-    const onKey=(e:KeyboardEvent)=>{if(!pending.current)return;if(e.key==='Escape'){e.preventDefault();finish();}else if(e.key==='Tab'){e.preventDefault();document.querySelector<HTMLDivElement>('.project-film')?.focus({preventScroll:true});}};
-    const onShow=(e:PageTransitionEvent)=>{
-      if(!e.persisted)return;
-      cancel();
-      // Preserve a browser-cached page and its scroll position.
-      document.getElementById('root')?.removeAttribute('inert');
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) land();
     };
-    window.addEventListener('pageshow',onShow);
-    window.addEventListener('popstate', onPop);window.addEventListener('keydown',onKey);media.addEventListener('change',onReduce);
-    const hashTimer=window.location.hash?window.setTimeout(()=>scrollToHash(window.location.hash),300):0;
-    return () => {window.removeEventListener('pageshow',onShow);window.removeEventListener('popstate', onPop);window.removeEventListener('keydown',onKey);media.removeEventListener('change',onReduce);window.clearTimeout(hashTimer);clear();pending.current=null;startScroll();history.scrollRestoration=previousRestoration;};
-  }, [cancel,clear,finish]);
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('pageshow', onShow);
+      land();
+    };
+  }, [land]);
 
-  const navigate = useCallback((to: string) => {
-    if(pending.current)return;
-    const url = new URL(to, window.location.origin);
-    const next = normalizePath(url.pathname);
-    const hash = url.hash;
-    const destination=next+url.search+hash;
-    if (next === normalizePath(window.location.pathname)) {
-      if(location.pathname+location.search+location.hash!==destination)history.pushState(null,'',destination);
-      if(hash)scrollToHash(hash);
-      else scrollToTop();
-      return;
-    }
-    const project=FLAGSHIPS.find(p=>next==='/work/'+p.slug);
-    if(project){if(prefersReducedMotion()){history.pushState(null,'',destination);flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);document.getElementById('main')?.focus({preventScroll:true});}else play({project,next,search:url.search,hash,committed:false});return;}
-    history.pushState(null, '', destination);
-    flushSync(()=>setPath(next));scrollToTop();scrollToHash(hash);document.getElementById('main')?.focus({preventScroll:true});
-  }, [play]);
+  const navigate = useCallback(
+    (to: string) => {
+      const url = new URL(to, location.origin);
+      const next = normalizePath(url.pathname);
+      const dest = next + url.search + url.hash;
+      // a second click while a flight is running lands it immediately
+      if (flight.current) land();
+      if (next === normalizePath(location.pathname)) {
+        if (location.pathname + location.search + location.hash !== dest) history.pushState({}, '', dest);
+        if (url.hash) scrollToTarget(url.hash);
+        else scrollToTop();
+        return;
+      }
+      saveScroll();
+      const commit = () => {
+        history.pushState({ y: 0 }, '', dest);
+        flushSync(() => setPath(next));
+        scrollToTop();
+        if (url.hash) requestAnimationFrame(() => scrollToTarget(url.hash, true));
+        focusMain();
+      };
+      const slug = next.match(/^\/work\/([a-z0-9-]+)$/)?.[1];
+      if (prefersReducedMotion()) return commit();
+      // every project visit plays its title slate behind a veil swap
+      const seen = false;
+      if (slug && seen) {
+        const f = flyToCase(slug, commit);
+        if (f) {
+          flight.current = f;
+          return;
+        }
+      }
+      flight.current = veilSwap(commit);
+    },
+    [land],
+  );
 
-  return <Ctx.Provider value={{ path, navigate }}><div className="route-content" inert={film!==null}>{children}</div>{film&&<ProjectFilm film={film}/>}</Ctx.Provider>;
+  return <Ctx.Provider value={{ path, navigate }}>{children}</Ctx.Provider>;
 }
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string };
@@ -136,12 +251,21 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
   const external = /^(https?:|mailto:)/.test(to);
   if (external) {
     const ext = to.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-    return <a href={to} {...ext} {...rest} onClick={onClick}>{children}</a>;
+    return (
+      <a href={to} {...ext} {...rest} onClick={onClick}>
+        {children}
+      </a>
+    );
   }
   const handle = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.target==='_blank' || rest.download) return;
-    event.preventDefault();navigate(to);
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.target === '_blank' || rest.download) return;
+    event.preventDefault();
+    navigate(to);
   };
-  return <a href={to} {...rest} onClick={handle}>{children}</a>;
+  return (
+    <a href={to} {...rest} onClick={handle}>
+      {children}
+    </a>
+  );
 }

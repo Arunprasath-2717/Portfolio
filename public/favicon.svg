@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath>
-    <path id="ap" fill-rule="evenodd" d="M7 46 17.5 18h7L35 46h-7.5l-2.3-6.8h-8.4L14.5 46H7Zm11.8-12.8h4.5L21 25.9l-2.2 7.3ZM37 18h10.1c6.8 0 10.9 3.8 10.9 10s-4.1 10-10.9 10H44v8h-7V18Zm7 6v8h3.1c2.5 0 3.9-1.4 3.9-4s-1.4-4-3.9-4H44Z"/>
-    <linearGradient id="spill" x1="0" y1="0" x2="0.25" y2="1"><stop stop-color="#7a0c1e"/><stop offset="1" stop-color="#520713" stop-opacity="0"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#7a0c1e" stop-opacity=".55"/><stop offset="1" stop-color="#7a0c1e" stop-opacity="0"/></radialGradient>
-    <clipPath id="letters"><use href="#ap" clip-rule="evenodd"/></clipPath>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="#050506"/>
-    <ellipse cx="35" cy="48" rx="31" ry="17" fill="url(#glow)"/>
-    <use href="#ap" fill="#fff"/>
-    <g clip-path="url(#letters)">
-      <path d="M2 40C12 35 18 44 29 39S46 31 63 36V51H2Z" fill="url(#spill)"/>
-      <path d="M2 40C12 35 18 44 29 39S46 31 63 36" stroke="#8f1528" stroke-width="1.1" fill="none"/>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#08090a"/><path d="M8 24V8h16M56 40v16H40" fill="none" stroke="#ccff00" stroke-width="5"/><path d="M25.5 15h13L49 49h-9.2l-1.9-7H26.1l-1.9 7H15zm2.6 20h7.8L32 21.6z" fill="#eef3f7"/></svg>

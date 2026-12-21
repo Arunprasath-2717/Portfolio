@@ -18,7 +18,7 @@ export {pageGraph,llmsDirectory};
 
 export function getNotFoundMetadata() {
   return {
-    title: `Not on the board | ${PROFILE.name}`,
+    title: `Not found | ${PROFILE.name}`,
     description: 'This page does not exist.',
   };
 }

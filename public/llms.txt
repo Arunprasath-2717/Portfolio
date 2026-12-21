@@ -1,11 +1,11 @@
 # Arun Prasath P — Engineering portfolio
 
-> Arun Prasath P, CSE undergraduate in Coimbatore, builds Python/FastAPI, cloud and AI systems. Explore VerifAI, Atlox AI and CadastraVision.
+> Arun Prasath P, CSE undergraduate in Coimbatore, builds AI systems, cloud services and Python/FastAPI backends. Explore VerifAI, Atlox AI and CadastraVision.
 
-I’m Arun Prasath P, a Computer Science and Engineering undergraduate at Sri Shakthi Institute of Engineering and Technology. I build Python and FastAPI backends, cloud services and applied AI systems.
+I’m Arun Prasath P, a Computer Science and Engineering undergraduate at Sri Shakthi Institute of Engineering and Technology. I build AI systems, cloud services and Python and FastAPI backends.
 I build systems that take noisy input (news feeds, AI answers, land records) and turn it into decisions you can trace back to evidence.
 
-Current education status: undergraduate. Availability: Open to backend, cloud, MLOps and AI internships.
+Current education status: undergraduate. Availability: Open to AI engineering, cloud and backend internships.
 
 ## Official profile links
 - [Portfolio](https://www.arunprasath.me/)

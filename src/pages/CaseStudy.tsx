@@ -1,49 +1,171 @@
-import {projectSummary,projectEvidenceSummary} from '../lib/discoverability';
-import {CLAIMS,claimSource,claimStatus} from '../components/ClaimChip';
-import ProjectCover from '../components/ProjectCover';
-import {useEffect,useRef} from 'react';
-import {rise,type MotionControl} from '../lib/motionFX';
-import {ClaimChip,claimForFact} from '../components/ClaimChip';
-import {FLAGSHIPS,INK_LABEL,type Flagship} from '../content';
-import {DEMOS} from '../demos/Demos';
-import {useMeta} from '../lib/meta';
-import {Link} from '../lib/router';
-import {JournalHead,TraceExperiment} from './HomeEditorial';
+import { useRef } from 'react';
+import { ButtonLink } from '../components/Button';
+import Frame from '../components/Frame';
+import { ProjectIntro } from '../cinema/ProjectIntro';
+import { TraceExperiment } from '../components/TraceExperiment';
+import { CLAIMS, ClaimChip, claimForFact, claimSource, claimStatus } from '../components/ClaimChip';
+import { COVER_ALT, FLAGSHIPS, INK_LABEL, type Flagship } from '../content';
+import { DEMOS } from '../demos/Demos';
+import { SIMS } from '../sims/Simulations';
+import { projectEvidenceSummary, projectSummary } from '../lib/discoverability';
+import { useMeta } from '../lib/meta';
+import { Link } from '../lib/router';
+import { floodOrigin } from '../motion/flood';
+import { Kinetic, Reveal as Rise, useEntryDirection, useReveal } from '../motion/kinetic';
 
-export default function CaseStudy({project:f}:{project:Flagship}){
- const idx=FLAGSHIPS.findIndex(p=>p.slug===f.slug),next=FLAGSHIPS[(idx+1)%FLAGSHIPS.length],demo=DEMOS[f.slug],number=String(idx+1).padStart(2,'0');
- const opening=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  const el=opening.current,media=matchMedia('(prefers-reduced-motion: reduce)');if(!el||media.matches||typeof HTMLElement.prototype.animate!=='function')return;
-  const animations:MotionControl[]=[];let started=false,frame=0;
-  const play=()=>{if(started||media.matches||document.querySelector('.project-film'))return;started=true;observer.disconnect();
-   frame=requestAnimationFrame(()=>{if(media.matches)return;el.querySelectorAll<HTMLElement>('.journal-case-hero h1,.journal-case-lede,.standalone-project-cover').forEach((child,i)=>animations.push(rise(child,i===2?28:20,.52,i*.075)));});};
-  const observer=new MutationObserver(play);observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});play();
-  const stop=()=>{cancelAnimationFrame(frame);observer.disconnect();animations.forEach(a=>a.cancel());};const change=()=>{if(media.matches)stop();};media.addEventListener('change',change);
-  return()=>{stop();media.removeEventListener('change',change);};
- },[f.slug]);
- useMeta(f.name+': '+f.tagline+' | Arun Prasath P',f.name+': '+f.problem,'/work/'+f.slug);
- return <main id="main" className="editorial-case e-case-page" tabIndex={-1}>
-  <div ref={opening} className="journal-section journal-case-opening">
-   <nav className="journal-breadcrumb" aria-label="Breadcrumb"><Link to="/#flagships">Selected work</Link><span>/</span><span>{f.name}</span></nav>
-   <header className="journal-case-hero">
-    <div className="journal-index"><span>{number} / {String(FLAGSHIPS.length).padStart(2,'0')}</span><span>{INK_LABEL[f.ink]} · {f.year}</span></div>
-    <h1 id="case-h">{f.name}</h1>
-    <div className="journal-case-lede"><p>{f.tagline}</p><div><p>{projectSummary(f)}</p><p>{f.problem}</p><div className="journal-links"><Link to={f.repo}>GitHub ↗</Link>{f.live&&<Link to={f.live}>Live ↗</Link>}</div></div></div>
-   </header>
-   <figure className="standalone-project-cover"><ProjectCover slug={f.slug} alt={f.name+' application interface screenshot'} caseStudy/><figcaption>{f.slug==='cadastravision'?'Actual frontend screenshot — local build':'Actual interface screenshot — public deployment'} · Displayed UI values are not independently verified metrics.</figcaption></figure>
-   <div className="journal-case-architecture" aria-label="System overview">
-    <div><span className="journal-mono">01 / INPUT</span><p>{f.intake}</p></div>
-    <div><span className="journal-mono">02 / PROCESS</span><p>{f.built[0]}</p></div>
-    <div><span className="journal-mono">03 / OUTPUT</span><p>{f.decides}</p></div>
-   </div>
-   <p className="journal-case-stack"><span className="journal-mono">STACK</span>{f.stack.join(' / ')}</p>
-  </div>
-  <section className="journal-section journal-case-build" aria-labelledby="built-h"><JournalHead number="01" label="Implementation" title="What I built." id="built-h"/><ol className="journal-build-list">{f.built.map((s,i)=><li key={s}><span>0{i+1}</span><p>{s}</p></li>)}</ol></section>
-  {demo&&<section className="journal-case-experiment e-case-demo" aria-labelledby="demo-h"><div className="journal-section"><JournalHead number="02" label="Interactive example" title={demo.title} id="demo-h" detail={demo.note}/><div className="journal-demo-body"><demo.C/></div></div></section>}
-  {f.slug==='atlox-ai'&&<section className="journal-section studio-lab standalone-trace" aria-labelledby="dedup-h"><h2 id="dedup-h">Try the deduplication decision.</h2><TraceExperiment/></section>}
-  <section className="journal-section journal-case-decisions" aria-labelledby="dec-h"><JournalHead number="03" label="Trade-offs" title="Decisions worth defending." id="dec-h"/><div className="journal-decision-list">{f.decisions.map((d,i)=><article key={d.title}><span className="journal-mono">0{i+1}</span><h3>{d.title}</h3><p>{d.body}</p></article>)}</div></section>
-  <section className="journal-section journal-case-evidence" aria-labelledby="facts-h"><JournalHead number="04" label="Evidence" title="From the repository." id="facts-h" detail="Documented metrics — select a value to inspect its source."/><dl className="journal-case-facts">{f.facts.map(fact=><div key={fact.k}><dt>{fact.k}</dt><dd><ClaimChip id={claimForFact(f.slug,fact.k)} fallback={fact.v}/></dd></div>)}</dl><p className="evidence-context">{projectEvidenceSummary(f.slug)}</p><p className="evidence-context">These figures describe documented configurations and historical test results, not current production performance. Source dates and links are available below.</p><details className="evidence-sources"><summary>View evidence sources</summary><ul>{CLAIMS.filter(c=>c.project===f.slug).map(c=><li key={c.id}><a href={claimSource(c)} target="_blank" rel="noopener noreferrer">{c.claim}: {c.value} ↗</a><span>{claimStatus(c)} · Source checked {c.last_verified}</span></li>)}</ul></details><div className="journal-links"><Link to={f.repo}>Inspect repository ↗</Link></div></section>
-  <div className="journal-section journal-case-next"><Link to={'/work/'+next.slug}><span className="journal-mono">NEXT PROJECT / {next.code}</span><div><h2>{next.name}</h2><span aria-hidden="true">↗</span></div><p>{next.tagline}</p></Link></div>
- </main>;
+export default function CaseStudy({ project: f }: { project: Flagship }) {
+  const idx = FLAGSHIPS.findIndex((p) => p.slug === f.slug);
+  const next = FLAGSHIPS[(idx + 1) % FLAGSHIPS.length];
+  const demo = DEMOS[f.slug];
+  const sim = SIMS[f.slug];
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref, [f.slug]);
+  useEntryDirection(ref);
+  useMeta(f.name + ': ' + f.tagline + ' | Arun Prasath P', f.name + ': ' + f.problem, '/work/' + f.slug);
+
+  return (
+    <main ref={ref} id="main" tabIndex={-1} className={'case case--' + f.slug}>
+      <ProjectIntro slug={f.slug} />
+      <header className="case-hero">
+        <nav className="case-crumbs" aria-label="Breadcrumb">
+          <Link to="/#work" className="u-link">
+            Selected work
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{f.name}</span>
+        </nav>
+        <h1 className="case-title" data-flip-title-target="">
+          <Kinetic text={f.name} variant="chars" />
+        </h1>
+        <p className="case-tagline">
+          {f.tagline} <span aria-hidden="true">·</span> {INK_LABEL[f.ink]} <span aria-hidden="true">·</span> {f.year}
+        </p>
+        <div className="case-lede">
+          <p>{projectSummary(f)}</p>
+          <p>{f.problem}</p>
+          <p className="case-links">
+            <ButtonLink to={f.repo} label="Source code" icon="↗" />
+            {f.live && (
+              <Link to={f.live} className="u-link">
+                Live deployment ↗
+              </Link>
+            )}
+          </p>
+        </div>
+      </header>
+
+      <figure className="case-figure">
+        <Frame slug={f.slug} alt={COVER_ALT[f.slug] ?? f.name + ' interface screenshot'} caseStudy flipTarget />
+        <figcaption>
+          {f.slug === 'cadastravision' ? 'Actual frontend screenshot, local build.' : 'Actual interface screenshot, public deployment.'} Displayed UI values are not independently verified metrics.
+        </figcaption>
+      </figure>
+
+      <section className="case-flow" aria-label="System overview">
+        <Rise className="case-flow-step">
+          <h2>Takes in</h2>
+          <p>{f.intake}</p>
+        </Rise>
+        <Rise className="case-flow-step" delay={0.08}>
+          <h2>Works through</h2>
+          <p>{f.built[0]}</p>
+        </Rise>
+        <Rise className="case-flow-step" delay={0.16}>
+          <h2>Decides</h2>
+          <p>{f.decides}</p>
+        </Rise>
+        <p className="case-stack">{f.stack.join(' · ')}</p>
+      </section>
+
+      {sim && (
+        <section className="case-section case-sim" aria-labelledby="sim-h">
+          <Kinetic as="h2" id="sim-h" className="case-h" variant="mark" text={sim.title} />
+          <p className="case-note">{sim.note}</p>
+          <sim.C />
+        </section>
+      )}
+
+      <section className="case-section" aria-labelledby="built-h">
+        <Kinetic as="h2" id="built-h" className="case-h" variant="mark" text={'What I built'} />
+        <ol className="case-built">
+          {f.built.map((s) => (
+            <Rise as="li" key={s}>
+              {s}
+            </Rise>
+          ))}
+        </ol>
+      </section>
+
+      {demo && (
+        <section className="case-section case-demo" aria-labelledby="demo-h">
+          <Kinetic as="h2" id="demo-h" className="case-h" variant="mark" text={demo.title} />
+          <p className="case-note">{demo.note}</p>
+          <div className="case-demo-body">
+            <demo.C />
+          </div>
+        </section>
+      )}
+      {f.slug === 'atlox-ai' && (
+        <section className="case-section case-demo" aria-labelledby="dedup-h">
+          <Kinetic as="h2" id="dedup-h" className="case-h" variant="mark" text={'Try the deduplication decision'} />
+          <TraceExperiment />
+        </section>
+      )}
+
+      <section className="case-section" aria-labelledby="dec-h">
+        <Kinetic as="h2" id="dec-h" className="case-h" variant="mark" text={'Decisions worth defending'} />
+        <div className="case-decisions">
+          {f.decisions.map((d) => (
+            <Rise as="article" key={d.title}>
+              <h3>{d.title}</h3>
+              <p>{d.body}</p>
+            </Rise>
+          ))}
+        </div>
+      </section>
+
+      <section className="case-section" aria-labelledby="facts-h">
+        <Kinetic as="h2" id="facts-h" className="case-h" variant="mark" text={'From the repository'} />
+        <p className="case-note">Documented metrics. Select a value to inspect its source.</p>
+        <dl className="case-facts">
+          {f.facts.map((fact) => (
+            <div key={fact.k}>
+              <dt>{fact.k}</dt>
+              <dd>
+                <ClaimChip id={claimForFact(f.slug, fact.k)} fallback={fact.v} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="case-note">{projectEvidenceSummary(f.slug)}</p>
+        <p className="case-note">These figures describe documented configurations and historical test results, not current production performance.</p>
+        <details className="evidence-sources">
+          <summary>View evidence sources</summary>
+          <ul>
+            {CLAIMS.filter((c) => c.project === f.slug).map((c) => (
+              <li key={c.id}>
+                <a href={claimSource(c)} target="_blank" rel="noopener noreferrer">
+                  {c.claim}: {c.value} ↗
+                </a>
+                <span className="provenance">
+                  {claimStatus(c)} · source checked {c.last_verified}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      <nav className="case-next" aria-label="Next project">
+        <Link to={'/work/' + next.slug} className="flood" onPointerEnter={floodOrigin}>
+          <span className="case-next-k">Next project</span>
+          <span className="case-next-name">{next.name}</span>
+          <span className="case-next-line">{next.tagline}</span>
+          <span className="case-next-go" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+      </nav>
+    </main>
+  );
 }
